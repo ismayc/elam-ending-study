@@ -138,7 +138,13 @@ def prepare(df: pl.DataFrame) -> pl.DataFrame:
                   .otherwise(pl.col("scoreAway")).cast(pl.Int32, strict=False),
     ).filter(pl.col("secs_left").is_not_null()).sort(
         ["gameId", "period", "secs_left", "actionNumber"],
-        descending=[False, False, True, False])
+        descending=[False, False, True, False],
+        # Stable: rows that share all four keys (a block logged under its
+        # shot's actionNumber, as in 0022300056 at 3:54 of Q1) keep the
+        # feed's order. Before November 28, 2026 the sort was unstable and
+        # swapped about 4,600 such rows, which R/01_import.R (a stable
+        # arrange) exposed; no output table changed.
+        maintain_order=True)
     # Running maximum, not a forward fill. Scoring rows that share one clock
     # reading are not always in actionNumber order: in 0022300055 at 3:54 of
     # Q4, Mitchell's technical free throw (#655, stamped 124) sorts after his
@@ -235,8 +241,10 @@ def home_away(events: pl.DataFrame) -> pl.DataFrame:
     side = (events.filter(pl.col("location").is_in(["h", "v"]) & (pl.col("teamId") != "0")
                           & (pl.col("teamId") != ""))
             .group_by("gameId", "location").agg(pl.col("teamId").mode().first()))
+    # Fixed column order: pivot orders the new columns by first appearance.
     return (side.pivot(on="location", index="gameId", values="teamId")
-            .rename({"h": "home_team_id", "v": "away_team_id"}))
+            .rename({"h": "home_team_id", "v": "away_team_id"})
+            .select("gameId", "away_team_id", "home_team_id"))
 
 
 def live_scores(game_ids: list[str]) -> tuple[pl.DataFrame, pl.DataFrame]:

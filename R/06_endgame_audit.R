@@ -1,6 +1,7 @@
 # Tier 3, the endgame audit: the R implementation, written from the
-# definitions in python/06_endgame_audit.py's docstring. python/03_reconcile.py
-# compares the outputs.
+# definitions in python/06_endgame_audit.py's docstring. It reads R's own
+# event and game tables (R/01_import.R) and the raw liveData files, never a
+# table Python built. python/03_reconcile.py compares the outputs.
 #
 # Run from the repo root:  Rscript R/06_endgame_audit.R
 
@@ -11,10 +12,10 @@ suppressPackageStartupMessages({
 
 WALL_MAX <- 3600
 
-events <- nanoparquet::read_parquet("data/events.parquet") |>
+events <- nanoparquet::read_parquet("data/events_r.parquet") |>
   select(gameId, seq, period, secs_left, actionType, subType, location, score_h, score_a)
-games <- read_csv("output/games.csv", col_types = cols(gameId = col_character(),
-                                                       .default = col_guess()))
+games <- read_csv("output/games_r.csv", col_types = cols(gameId = col_character(),
+                                                         .default = col_guess()))
 
 last2 <- function(period, secs) period > 4 | (period == 4 & secs <= 120)
 endgame <- function(period, secs) period > 4 | (period == 4 & secs <= 240)
@@ -41,6 +42,8 @@ pts <- sc |>
             endgame_ft_pts = sum(pts[endgame(period, secs_left) & is_ft]),
             q1_q3_pts = sum(pts[period <= 3]),
             q1_q3_ft_pts = sum(pts[period <= 3 & is_ft]),
+            q1_q3_last4_pts = sum(pts[period <= 3 & secs_left <= 240]),
+            q1_q3_last4_ft_pts = sum(pts[period <= 3 & secs_left <= 240 & is_ft]),
             last_score_ft = is_ft[which.max(seq)],
             .groups = "drop")
 
@@ -118,6 +121,7 @@ summ_by <- function(frame, ...) {
       games_with_trailing_take = mean(take_fouls_trailing_last2 > 0),
       endgame_ft_share = sum(endgame_ft_pts) / sum(endgame_pts),
       q1_q3_ft_share = sum(q1_q3_ft_pts) / sum(q1_q3_pts),
+      q1_q3_last4_ft_share = sum(q1_q3_last4_ft_pts) / sum(q1_q3_last4_pts),
       last_score_ft_rate = mean(last_score_ft),
       decided_late_rate = mean(decided_late),
       wall_games = sum(!is.na(real_secs_q4_last2)),
@@ -144,7 +148,7 @@ write_csv(marg, "output/endgame_by_margin_r.csv", na = "")
 
 write_csv(pg |> select(gameId, overtime, margin_at_2min, take_fouls_last2,
                        take_fouls_trailing_last2, endgame_pts, endgame_ft_pts, q1_q3_pts,
-                       q1_q3_ft_pts, last_score_ft, decided_late, real_secs_q4_last2,
+                       q1_q3_ft_pts, q1_q3_last4_pts, q1_q3_last4_ft_pts, last_score_ft, decided_late, real_secs_q4_last2,
                        real_secs_q3_mid2), "output/endgame_games_r.csv", na = "")
 write_csv(summ, "output/endgame_summary_r.csv", na = "")
 cat("wrote output/endgame_games_r.csv and output/endgame_summary_r.csv\n")

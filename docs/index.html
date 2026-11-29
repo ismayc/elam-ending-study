@@ -270,22 +270,27 @@ at the first dead ball with under four minutes left in the fourth quarter,
 and the first team to reach the leading score plus 8 wins. This study asks
 what that rule would have done to the last three seasons of both leagues:
 4,866 games, every regular-season and playoff game of NBA 2023-24 to 2025-26
-and WNBA 2024 to 2026. The short answer: it would change the winner of a few
-close games, barely move the odds of the team ahead, and cut the slowest
-minutes in basketball.</p>
+and WNBA 2024 to 2026. The short answer: under the TBT settings it would
+barely move the odds of the team ahead, and it would remove the
+clock-driven endings in which the last two minutes of a close NBA game take
+a median of 10.2 real minutes. How many winners it would change, this data
+cannot pin down: a literal replay of the real play-by-play changes 3.0% of
+NBA regular-season games, and treating the Elam ending as independent of
+the real one changes 14.5%. In the replay, the changes fall on games that
+were close at the trigger.</p>
 <div class="tiles">
-<div class="tile"><div class="label">Winners changed</div>
+<div class="tile"><div class="label">Winners changed, literal replay</div>
 <div class="value">3.0%</div>
-<div class="sub">NBA regular-season games whose real play-by-play, read under the rule, crowns the other team (111 of 3,690).</div></div>
+<div class="sub">NBA regular-season games whose real play-by-play, read under the rule, crowns the other team (111 of 3,690; 95% interval 2.5% to 3.6%). The replay cannot decide 38% of games; among the rest, 4.8% change winner.</div></div>
 <div class="tile"><div class="label">Leader's odds</div>
 <div class="value">90.7 vs 90.6</div>
-<div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model.</div></div>
+<div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model. Difference -0.2 points, 95% interval -1.0 to +0.7.</div></div>
 <div class="tile"><div class="label">Model check</div>
 <div class="value">9,092</div>
-<div class="sub">Real races to leader + 8 inside games; the model is within 1.3 points of the observed rate everywhere.</div></div>
+<div class="sub">Real races to leader + 8 inside games; the model is within 1.3 points of the observed rate in every bin, though above it in 6 of 6.</div></div>
 <div class="tile"><div class="label">Close-game endings</div>
 <div class="value">10.2 min</div>
-<div class="sub">Median real minutes for the last 2:00 of an NBA game within 5 points, against 4.6 otherwise.</div></div>
+<div class="sub">Median real minutes for the last 2:00 of an NBA regular-season game within 5 points (95% interval 9.9 to 10.4), against 4.6 otherwise.</div></div>
 </div>
 
 <div class="eyebrow beat" id="the-question">The question</div>
@@ -297,8 +302,9 @@ hold for the last shot, and call timeouts to set up a play. So the question
 gets three answers, each with an honest claim attached.</p>
 <p>The first is a literal replay. Each game's real play-by-play is read from
 the trigger on, and the first team whose real score reaches the target wins.
-That keeps every clock-driven decision the teams actually made, so it is a
-bound, not a forecast.</p>
+That keeps every clock-driven decision the teams actually made, so it is one
+reading of the rule, not a forecast, and not a bound on the true answer
+either.</p>
 <p>The second is a model of the race to the target. From the score and
 possession at the trigger, it computes the exact chance that each team gets
 there first, using how often possessions score 0, 1, 2, 3, or 4 points when
@@ -309,29 +315,47 @@ and third quarters.</p>
 to stop the clock, the free-throw share of late points, and how long the
 last two minutes really take.</p>
 <figure class="figure-card diagram-card"><div class="dg-wrap"><div class="dg-has-narrow"><div class="dg-wide"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 760 420" role="img" aria-label="How 3,690 NBA regular-season games flow through the study: the replay decides 2,297 and leaves 1,393 open, and the race model gives every game a chance"><title>How 3,690 NBA regular-season games flow through the study: the replay decides 2,297 and leaves 1,393 open, and the race model gives every game a chance</title><defs><marker id="dg-arrow-35de824689" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-f-ink3"/></marker></defs><rect x="24" y="108" width="14" height="230" class="dg-f-ink2"/><rect x="560" y="108" width="14" height="230" class="dg-f-accent"/><path d="M38.0,108.0 C169.0,108.0 169.0,92.0 300.0,92.0 L300.0,228.3 C169.0,228.3 169.0,244.3 38.0,244.3 Z" stroke-width="1.5" class="dg-f-nba" opacity="0.3"/><rect x="300" y="92" width="14" height="136.255" class="dg-f-nba"/><path d="M38.0,244.3 C169.0,244.3 169.0,244.3 300.0,244.3 L300.0,251.2 C169.0,251.2 169.0,251.2 38.0,251.2 Z" stroke-width="1.5" class="dg-f-c8" opacity="0.54"/><rect x="300" y="244.255" width="14" height="6.9187" class="dg-f-c8"/><path d="M38.0,251.2 C169.0,251.2 169.0,267.2 300.0,267.2 L300.0,354.0 C169.0,354.0 169.0,338.0 38.0,338.0 Z" stroke-width="1.5" class="dg-f-ink3" opacity="0.27"/><rect x="300" y="267.173" width="14" height="86.8266" class="dg-f-ink3"/><path d="M314.0,92.0 C437.0,92.0 437.0,108.0 560.0,108.0 L560.0,244.3 C437.0,244.3 437.0,228.3 314.0,228.3 Z" stroke-width="1.5" class="dg-f-nba" opacity="0.175"/><path d="M314.0,244.3 C437.0,244.3 437.0,244.3 560.0,244.3 L560.0,251.2 C437.0,251.2 437.0,251.2 314.0,251.2 Z" stroke-width="1.5" class="dg-f-c8" opacity="0.315"/><path d="M314.0,267.2 C437.0,267.2 437.0,251.2 560.0,251.2 L560.0,338.0 C437.0,338.0 437.0,354.0 314.0,354.0 Z" stroke-width="1.5" class="dg-f-ink3" opacity="0.1575"/><text x="24" y="24" font-size="16" class="dg-f-ink dg-text" font-weight="600">3,690 NBA regular-season games, 2023-24 to 2025-26</text><text x="24" y="46" font-size="14" class="dg-f-ink2 dg-text">Trigger: first dead ball under 4:00 of Q4. Target: leading score + 8.</text><text x="24" y="86" font-size="15" class="dg-f-ink dg-text" font-weight="600">All games</text><text x="300" y="86" font-size="15" class="dg-f-ink dg-text" font-weight="600">1  Literal replay</text><text x="560" y="86" font-size="15" class="dg-f-ink dg-text" font-weight="600">2  Race model</text><text x="322" y="165.127" font-size="14" class="dg-f-nba dg-text" font-weight="600">2,186 same winner</text><text x="322" y="252.714" font-size="14" class="dg-f-c8 dg-text" font-weight="600">111 winner changes</text><text x="322" y="315.587" font-size="14" class="dg-f-ink2 dg-text" font-weight="600">1,393 left open</text><text x="322" y="184.127" font-size="14" class="dg-f-ink3 dg-text">decided at the target</text><text x="322" y="334.587" font-size="14" class="dg-f-ink3 dg-text">no team reaches it</text><text x="584" y="126" font-size="14" class="dg-f-ink dg-text" font-weight="600">a chance for</text><text x="584" y="146" font-size="14" class="dg-f-ink dg-text" font-weight="600">all 3,690 games,</text><text x="584" y="166" font-size="14" class="dg-f-ink dg-text" font-weight="600">open or decided</text><text x="584" y="206" font-size="14" class="dg-f-ink3 dg-text">checked first on</text><text x="584" y="226" font-size="14" class="dg-f-ink3 dg-text">9,092 real races</text><text x="584" y="246" font-size="14" class="dg-f-ink3 dg-text">inside games</text><text x="24" y="390" font-size="14" class="dg-f-ink2 dg-text">3  Endgame audit, alongside: overtime, take fouls, free throws, and real minutes</text><text x="24" y="408" font-size="14" class="dg-f-ink2 dg-text">after the trigger, the parts of a real ending the rule would remove.</text></svg></div><div class="dg-narrow"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 360 520" role="img" aria-label="How 3,690 NBA regular-season games flow through the study: the replay decides 2,297 and leaves 1,393 open, and the race model gives every game a chance"><title>How 3,690 NBA regular-season games flow through the study: the replay decides 2,297 and leaves 1,393 open, and the race model gives every game a chance</title><defs><marker id="dg-arrow-1b941577a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-f-ink3"/></marker></defs><rect x="30" y="96" width="300" height="12" class="dg-f-ink2"/><rect x="30" y="386" width="300" height="12" class="dg-f-accent"/><path d="M30.0,108.0 C30.0,172.0 16.0,172.0 16.0,236.0 L193.7,236.0 C193.7,172.0 207.7,172.0 207.7,108.0 Z" stroke-width="1.5" class="dg-f-nba" opacity="0.3"/><rect x="16" y="236" width="177.724" height="12" class="dg-f-nba"/><path d="M207.7,108.0 C207.7,172.0 207.7,172.0 207.7,236.0 L216.7,236.0 C216.7,172.0 216.7,172.0 216.7,108.0 Z" stroke-width="1.5" class="dg-f-c8" opacity="0.54"/><rect x="207.724" y="236" width="9.02439" height="12" class="dg-f-c8"/><path d="M216.7,108.0 C216.7,172.0 230.7,172.0 230.7,236.0 L344.0,236.0 C344.0,172.0 330.0,172.0 330.0,108.0 Z" stroke-width="1.5" class="dg-f-ink3" opacity="0.27"/><rect x="230.748" y="236" width="113.252" height="12" class="dg-f-ink3"/><path d="M16.0,248.0 C16.0,317.0 30.0,317.0 30.0,386.0 L207.7,386.0 C207.7,317.0 193.7,317.0 193.7,248.0 Z" stroke-width="1.5" class="dg-f-nba" opacity="0.175"/><path d="M207.7,248.0 C207.7,317.0 207.7,317.0 207.7,386.0 L216.7,386.0 C216.7,317.0 216.7,317.0 216.7,248.0 Z" stroke-width="1.5" class="dg-f-c8" opacity="0.315"/><path d="M230.7,248.0 C230.7,317.0 216.7,317.0 216.7,386.0 L330.0,386.0 C330.0,317.0 344.0,317.0 344.0,248.0 Z" stroke-width="1.5" class="dg-f-ink3" opacity="0.1575"/><text x="16" y="30" font-size="13" class="dg-f-ink dg-text" font-weight="600">3,690 NBA regular-season games</text><text x="16" y="48" font-size="12" class="dg-f-ink2 dg-text">trigger under 4:00 of Q4, target lead + 8</text><text x="16" y="76" font-size="13" class="dg-f-ink dg-text" font-weight="600">1  Literal replay splits them:</text><text x="20" y="210" font-size="12" class="dg-f-nba dg-text" font-weight="600">2,186 same winner</text><text x="212.236" y="228" font-size="12" class="dg-f-c8 dg-text" text-anchor="middle" font-weight="600">111 winner changes</text><text x="340" y="210" font-size="12" class="dg-f-ink2 dg-text" text-anchor="end" font-weight="600">1,393 left open</text><text x="16" y="290" font-size="13" class="dg-f-ink dg-text" font-weight="600">2  Race model: a chance for</text><text x="16" y="308" font-size="13" class="dg-f-ink dg-text" font-weight="600">all 3,690 games, open or decided</text><text x="16" y="420" font-size="12" class="dg-f-ink3 dg-text">Checked first on 9,092 real races</text><text x="16" y="438" font-size="12" class="dg-f-ink3 dg-text">inside games.</text><text x="16" y="474" font-size="12" class="dg-f-ink2 dg-text">3  Endgame audit, alongside: overtime,</text><text x="16" y="492" font-size="12" class="dg-f-ink2 dg-text">take fouls, free throws, and real minutes</text><text x="16" y="510" font-size="12" class="dg-f-ink2 dg-text">after the trigger.</text></svg></div></div></div><figcaption>How the NBA regular season's games flow through the three answers; each band's width is a count of games. The literal replay decides most games and leaves the rest open. Every game, decided or open, flows on to the race model, which was checked first on real races inside games. The audit sits alongside and measures what the clock adds after the trigger.</figcaption></figure>
-<p>Every result was computed twice, in Python and in R, and the two agree on
-every cell. Final scores were checked against the league's game logs (all
-4,866 match) and late-game scores against a second play-by-play feed.</p>
+<p>Every result was computed twice, in Python and in R, each starting from the
+raw play-by-play files, and the two agree on every cell; interval endpoints
+that come from random resampling agree within a tenth of the interval's
+width. Final scores were checked against the league's game logs (all 4,866
+match) and late-game scores against a second play-by-play feed. Intervals
+resample whole games.</p>
 <div class="eyebrow beat" id="literal-replay">Literal replay</div>
 
-<h2>A few close games change hands</h2>
+<h2>A few close games change hands in the replay</h2>
 <p>The replay stops each game the moment a team reaches the target, so a
 real comeback after that moment no longer counts. The game with the latest
 such finish shows how that changes a winner: the Lakers reached the target
 first, and the Bulls won the real game at the buzzer.</p>
-<figure class="figure-card diagram-card"><div class="dg-wrap"><div class="dg-has-narrow"><div class="dg-wide"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 760 262" role="img" aria-label="Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play"><title>Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play</title><defs><marker id="dg-arrow-24ae32caef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-f-ink3"/></marker></defs><text x="24" y="26" font-size="17" class="dg-f-ink dg-text" font-weight="600">Los Angeles Lakers at Chicago Bulls, March 27, 2025</text><text x="24" y="76" font-size="15" class="dg-f-ink dg-text" font-weight="600">Trigger, 1:43 left</text><text x="24" y="96" font-size="14" class="dg-f-ink3 dg-text">first dead ball under 4:00</text><rect x="24" y="104" width="180" height="76" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="38" y="134" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="190" y="134" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">109</text><text x="38" y="164" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="190" y="164" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">103</text><text x="24" y="202" font-size="14" class="dg-f-ink dg-text" font-weight="600">Target: 109 + 8 = 117</text><line x1="212" y1="142" x2="292" y2="142" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-24ae32caef)"/><text x="252" y="132" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">race</text><text x="252" y="164" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">to 117</text><text x="300" y="76" font-size="15" class="dg-f-ink dg-text" font-weight="600">Elam ends, 0:03.3 left</text><text x="300" y="96" font-size="14" class="dg-f-ink3 dg-text">LAL reaches 117 first</text><rect x="300" y="104" width="180" height="76" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><rect x="304" y="112" width="172" height="30" class="dg-f-accent" rx="4" opacity="0.14"/><text x="314" y="134" font-size="16" class="dg-f-ink dg-text" font-weight="600">LAL</text><text x="466" y="134" font-size="18" class="dg-f-ink dg-display" text-anchor="end">117</text><text x="314" y="164" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="466" y="164" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">116</text><text x="300" y="202" font-size="14" class="dg-f-accent dg-text" font-weight="600">Elam winner: LAL</text><line x1="488" y1="142" x2="568" y2="142" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-24ae32caef)"/><text x="528" y="132" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">clock</text><text x="528" y="164" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">runs on</text><text x="576" y="76" font-size="15" class="dg-f-ink dg-text" font-weight="600">Real buzzer, 0:00</text><text x="576" y="96" font-size="14" class="dg-f-ink3 dg-text">the clock runs out</text><rect x="576" y="104" width="180" height="76" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="590" y="134" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="742" y="134" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">117</text><rect x="580" y="142" width="172" height="30" class="dg-f-c8" rx="4" opacity="0.14"/><text x="590" y="164" font-size="16" class="dg-f-ink dg-text" font-weight="600">CHI</text><text x="742" y="164" font-size="18" class="dg-f-ink dg-display" text-anchor="end">119</text><text x="576" y="202" font-size="14" class="dg-f-c8 dg-text" font-weight="600">Real winner: CHI</text><text x="24" y="246" font-size="14" class="dg-f-ink3 dg-text">Under the rule the game ends the moment a team reaches 117; the 3.3 seconds after it never happen.</text></svg></div><div class="dg-narrow"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 360 568" role="img" aria-label="Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play"><title>Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play</title><defs><marker id="dg-arrow-8755187cb8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-f-ink3"/></marker></defs><text x="16" y="24" font-size="15" class="dg-f-ink dg-text" font-weight="600">Los Angeles Lakers at</text><text x="16" y="44" font-size="15" class="dg-f-ink dg-text" font-weight="600">Chicago Bulls, March 27, 2025</text><text x="16" y="81" font-size="14" class="dg-f-ink dg-text" font-weight="600">Trigger, 1:43 left</text><text x="16" y="100" font-size="13" class="dg-f-ink3 dg-text">first dead ball under 4:00</text><rect x="16" y="108" width="240" height="74" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="30" y="137" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="242" y="137" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">109</text><text x="30" y="166" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="242" y="166" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">103</text><text x="16" y="203" font-size="13" class="dg-f-ink dg-text" font-weight="600">Target: 109 + 8 = 117</text><line x1="278" y1="118" x2="278" y2="228" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-8755187cb8)"/><text x="288" y="148" font-size="13" class="dg-f-ink3 dg-text">race to</text><text x="288" y="165" font-size="13" class="dg-f-ink3 dg-text">117</text><text x="16" y="231" font-size="14" class="dg-f-ink dg-text" font-weight="600">Elam ends, 0:03.3 left</text><text x="16" y="250" font-size="13" class="dg-f-ink3 dg-text">LAL reaches 117 first</text><rect x="16" y="258" width="240" height="74" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><rect x="20" y="266" width="232" height="29" class="dg-f-accent" rx="4" opacity="0.14"/><text x="30" y="287" font-size="15" class="dg-f-ink dg-text" font-weight="600">LAL</text><text x="242" y="287" font-size="17" class="dg-f-ink dg-display" text-anchor="end">117</text><text x="30" y="316" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="242" y="316" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">116</text><text x="16" y="353" font-size="13" class="dg-f-accent dg-text" font-weight="600">Elam winner: LAL</text><line x1="278" y1="268" x2="278" y2="378" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-8755187cb8)"/><text x="288" y="298" font-size="13" class="dg-f-ink3 dg-text">clock runs</text><text x="288" y="315" font-size="13" class="dg-f-ink3 dg-text">on</text><text x="16" y="381" font-size="14" class="dg-f-ink dg-text" font-weight="600">Real buzzer, 0:00</text><text x="16" y="400" font-size="13" class="dg-f-ink3 dg-text">the clock runs out</text><rect x="16" y="408" width="240" height="74" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="30" y="437" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="242" y="437" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">117</text><rect x="20" y="445" width="232" height="29" class="dg-f-c8" rx="4" opacity="0.14"/><text x="30" y="466" font-size="15" class="dg-f-ink dg-text" font-weight="600">CHI</text><text x="242" y="466" font-size="17" class="dg-f-ink dg-display" text-anchor="end">119</text><text x="16" y="503" font-size="13" class="dg-f-c8 dg-text" font-weight="600">Real winner: CHI</text><text x="16" y="538" font-size="13" class="dg-f-ink3 dg-text">The game ends the moment a team reaches</text><text x="16" y="556" font-size="13" class="dg-f-ink3 dg-text">117; the 3.3 seconds after it never happen.</text></svg></div></div></div><figcaption>One real game read under the rule. At the trigger the Lakers led, which set the target. They reached it first, so the Elam game ends there with the Lakers winning; the seconds the Bulls used to win the real game are never played. The game is picked by rule: the NBA regular-season flip with the latest finish.</figcaption></figure>
-<p>Under a literal replay, 3.0% of NBA regular-season games and 3.0% of WNBA
-regular-season games crown the other team. Most of them were close at the
-trigger: 16% of NBA games tied at the trigger change winner, and no
-game with a lead of more than 15 does.</p>
-<figure class="figure-card"><iframe src="figures/fig1_replay_margin_py.html" loading="lazy" style="height:436px" title="Replay margin"></iframe><figcaption>Share of games whose winner changes under a literal replay, by the margin at the trigger. Close games change hands most often; no NBA or WNBA game led by more than 15 does.</figcaption></figure>
+<figure class="figure-card diagram-card"><div class="dg-wrap"><div class="dg-has-narrow"><div class="dg-wide"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 760 262" role="img" aria-label="Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play"><title>Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play</title><defs><marker id="dg-arrow-24ae32caef" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-f-ink3"/></marker></defs><text x="24" y="26" font-size="17" class="dg-f-ink dg-text" font-weight="600">Los Angeles Lakers at Chicago Bulls, March 27, 2025</text><text x="24" y="76" font-size="15" class="dg-f-ink dg-text" font-weight="600">Trigger, 1:43 left</text><text x="24" y="96" font-size="14" class="dg-f-ink3 dg-text">first dead ball under 4:00</text><rect x="24" y="104" width="180" height="76" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="38" y="134" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="190" y="134" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">109</text><text x="38" y="164" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="190" y="164" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">103</text><text x="24" y="202" font-size="14" class="dg-f-ink dg-text" font-weight="600">Target: 109 + 8 = 117</text><line x1="212" y1="142" x2="292" y2="142" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-24ae32caef)"/><text x="252" y="132" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">race</text><text x="252" y="164" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">to 117</text><text x="300" y="76" font-size="15" class="dg-f-ink dg-text" font-weight="600">Elam ends, 0:03.3 left</text><text x="300" y="96" font-size="14" class="dg-f-ink3 dg-text">LAL reaches 117 first</text><rect x="300" y="104" width="180" height="76" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><rect x="304" y="112" width="172" height="30" class="dg-f-accent" rx="4" opacity="0.14"/><text x="314" y="134" font-size="16" class="dg-f-ink dg-text" font-weight="600">LAL</text><text x="466" y="134" font-size="18" class="dg-f-ink dg-display" text-anchor="end">117</text><text x="314" y="164" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="466" y="164" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">116</text><text x="300" y="202" font-size="14" class="dg-f-accent dg-text" font-weight="600">Elam winner: LAL</text><line x1="488" y1="142" x2="568" y2="142" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-24ae32caef)"/><text x="528" y="132" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">clock</text><text x="528" y="164" font-size="14" class="dg-f-ink3 dg-text" text-anchor="middle">runs on</text><text x="576" y="76" font-size="15" class="dg-f-ink dg-text" font-weight="600">Real buzzer, 0:00</text><text x="576" y="96" font-size="14" class="dg-f-ink3 dg-text">the clock runs out</text><rect x="576" y="104" width="180" height="76" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="590" y="134" font-size="16" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="742" y="134" font-size="18" class="dg-f-ink2 dg-display" text-anchor="end">117</text><rect x="580" y="142" width="172" height="30" class="dg-f-c8" rx="4" opacity="0.14"/><text x="590" y="164" font-size="16" class="dg-f-ink dg-text" font-weight="600">CHI</text><text x="742" y="164" font-size="18" class="dg-f-ink dg-display" text-anchor="end">119</text><text x="576" y="202" font-size="14" class="dg-f-c8 dg-text" font-weight="600">Real winner: CHI</text><text x="24" y="246" font-size="14" class="dg-f-ink3 dg-text">Under the rule the game ends the moment a team reaches 117; the 3.3 seconds after it never happen.</text></svg></div><div class="dg-narrow"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 360 568" role="img" aria-label="Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play"><title>Los Angeles Lakers at Chicago Bulls, March 27, 2025: the Elam rule read on the real play-by-play</title><defs><marker id="dg-arrow-8755187cb8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="dg-f-ink3"/></marker></defs><text x="16" y="24" font-size="15" class="dg-f-ink dg-text" font-weight="600">Los Angeles Lakers at</text><text x="16" y="44" font-size="15" class="dg-f-ink dg-text" font-weight="600">Chicago Bulls, March 27, 2025</text><text x="16" y="81" font-size="14" class="dg-f-ink dg-text" font-weight="600">Trigger, 1:43 left</text><text x="16" y="100" font-size="13" class="dg-f-ink3 dg-text">first dead ball under 4:00</text><rect x="16" y="108" width="240" height="74" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="30" y="137" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="242" y="137" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">109</text><text x="30" y="166" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="242" y="166" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">103</text><text x="16" y="203" font-size="13" class="dg-f-ink dg-text" font-weight="600">Target: 109 + 8 = 117</text><line x1="278" y1="118" x2="278" y2="228" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-8755187cb8)"/><text x="288" y="148" font-size="13" class="dg-f-ink3 dg-text">race to</text><text x="288" y="165" font-size="13" class="dg-f-ink3 dg-text">117</text><text x="16" y="231" font-size="14" class="dg-f-ink dg-text" font-weight="600">Elam ends, 0:03.3 left</text><text x="16" y="250" font-size="13" class="dg-f-ink3 dg-text">LAL reaches 117 first</text><rect x="16" y="258" width="240" height="74" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><rect x="20" y="266" width="232" height="29" class="dg-f-accent" rx="4" opacity="0.14"/><text x="30" y="287" font-size="15" class="dg-f-ink dg-text" font-weight="600">LAL</text><text x="242" y="287" font-size="17" class="dg-f-ink dg-display" text-anchor="end">117</text><text x="30" y="316" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">CHI</text><text x="242" y="316" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">116</text><text x="16" y="353" font-size="13" class="dg-f-accent dg-text" font-weight="600">Elam winner: LAL</text><line x1="278" y1="268" x2="278" y2="378" stroke-width="1.6" class="dg-s-ink3 dg-arrowed" marker-end="url(#dg-arrow-8755187cb8)"/><text x="288" y="298" font-size="13" class="dg-f-ink3 dg-text">clock runs</text><text x="288" y="315" font-size="13" class="dg-f-ink3 dg-text">on</text><text x="16" y="381" font-size="14" class="dg-f-ink dg-text" font-weight="600">Real buzzer, 0:00</text><text x="16" y="400" font-size="13" class="dg-f-ink3 dg-text">the clock runs out</text><rect x="16" y="408" width="240" height="74" class="dg-f-surface dg-s-rule" rx="6" stroke-width="1"/><text x="30" y="437" font-size="15" class="dg-f-ink2 dg-text" font-weight="600">LAL</text><text x="242" y="437" font-size="17" class="dg-f-ink2 dg-display" text-anchor="end">117</text><rect x="20" y="445" width="232" height="29" class="dg-f-c8" rx="4" opacity="0.14"/><text x="30" y="466" font-size="15" class="dg-f-ink dg-text" font-weight="600">CHI</text><text x="242" y="466" font-size="17" class="dg-f-ink dg-display" text-anchor="end">119</text><text x="16" y="503" font-size="13" class="dg-f-c8 dg-text" font-weight="600">Real winner: CHI</text><text x="16" y="538" font-size="13" class="dg-f-ink3 dg-text">The game ends the moment a team reaches</text><text x="16" y="556" font-size="13" class="dg-f-ink3 dg-text">117; the 3.3 seconds after it never happen.</text></svg></div></div></div><figcaption>One real game read under the rule. At the trigger the Lakers led, which set the target. They reached it first, so the Elam game ends there with the Lakers winning; the seconds the Bulls used to win the real game are never played. The game is picked by rule: among NBA regular-season flips decided in regulation with no overtime, the one whose target was reached latest.</figcaption></figure>
+<p>Under a literal replay, 3.0% of NBA regular-season games (95% interval 2.5%
+to 3.6%) and 3.0% of WNBA regular-season games crown the other team. Most of
+them were close at the trigger: 16% of NBA games tied at the trigger
+(regular season and playoffs together) change winner, and no game with a
+lead of more than 15 does.</p>
+<figure class="figure-card"><iframe src="figures/fig1_replay_margin_py.html" loading="lazy" style="height:436px" title="Replay margin"></iframe><figcaption>Share of games whose winner changes under a literal replay, by the margin at the trigger, regular season and playoffs together. Close games change hands most often; no NBA or WNBA game led by more than 15 does. The margin bins are not equal in width.</figcaption></figure>
 <p>The replay cannot decide every game. In 38% of NBA regular-season games
 neither team reaches the target before the real final buzzer. Those games
-are mostly lopsided: 57% of NBA games led by 16 or more at the trigger end
-that way, against 13% of one-point games. The race model below covers them.</p>
+are mostly lopsided: 57% of NBA games (regular season and playoffs) led by
+16 or more at the trigger end that way, against 13% of one-point games.
+Among the games the replay does decide, 4.8% of NBA regular-season games
+change winner (95% interval 4.0% to 5.8%).</p>
+<p>How many winners Elam would really change is not identified by this data.
+The data show how often the team ahead wins under each rule, not how the two
+results of one game pair up. If the Elam ending were independent of how the
+real game went after the trigger, the race model below says 14.5% of NBA
+regular-season games would change winner (95% interval 13.8% to 15.2%); if
+the Elam result followed the real one whenever it could, almost none would.
+The literal replay is one pairing inside that range. Its rate also moves
+with the rule: with the trigger under 3:00 it changes 1.7% of NBA
+regular-season games and under 5:00 4.5%, mostly because the real clock
+leaves more or fewer games time to finish (66% and 19% undecided). Among
+decided games it stays between 4.7% and 5.6% across the trigger and target
+settings tried.</p>
 <div class="eyebrow beat" id="race-to-the-target">Race to the target</div>
 
-<h2>The team ahead keeps almost exactly its odds</h2>
+<h2>The team ahead keeps about the same odds</h2>
 <p>The race model reads the same game from its trigger state instead of from
 what happened next. It made the Lakers clear favorites to reach the target
 first, and in the replay they did.</p>
@@ -339,28 +363,49 @@ first, and in the replay they did.</p>
 <p>On the 9,092 real mid-game races, the model said the favorite would get
 there first 86.8% of the time; it did 86.2% of the time. No range of
 predictions was off by more than 1.3 points, and its Brier score was 0.098,
-against 0.119 for always guessing the overall rate.</p>
-<figure class="figure-card"><iframe src="figures/fig3_calibration_py.html" loading="lazy" style="height:436px" title="Calibration"></iframe><figcaption>Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within 1.3 points of it.</figcaption></figure>
+against 0.119 for always guessing the overall rate. But the model leans
+toward the favorite: its prediction sits above the observed rate in 6 of 6
+bins (a sign test gives p = 0.03), even though the overall gap of 0.6
+points has a 95% interval of -0.1 to +1.2. The races come from the same
+games whose possessions set the scoring rates, so this check is in-sample.</p>
+<figure class="figure-card"><iframe src="figures/fig3_calibration_py.html" loading="lazy" style="height:436px" title="Calibration"></iframe><figcaption>Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within 1.3 points of it, and every bin sits slightly on the favorite's side.</figcaption></figure>
 <p>Applied to the endings, it says the rule would barely change how often the
 team ahead at the trigger wins: 90.7% of NBA regular-season games under the
-clock, 90.6% under Elam, and 90.0% against 89.3% in the WNBA. The clearest
-shift is at big leads. NBA teams up 11 to 15 won 99.7% of real games, with
-a 95% interval of 98.9% to 99.9%, and the model gives them 98.4%: with no
-clock to run out, a trailing team always gets one more chance.</p>
-<figure class="figure-card"><iframe src="figures/fig2_leader_margin_py.html" loading="lazy" style="height:476px" title="Leader margin"></iframe><figcaption>How often the team ahead at the trigger wins, by margin. Dots are real games with 95% intervals; lines are the race model's Elam forecast. The model falls outside the interval in one of the 20 bins, NBA leads of 11 to 15, about what chance alone would give.</figcaption></figure>
+clock, 90.6% under Elam, a difference of -0.2 points with a 95% interval of
+-1.0 to +0.7. In the WNBA it is 90.0% against 89.3%, a difference of -0.8
+points (-2.6 to +1.1). Neither difference is distinguishable from zero in
+this data. Since endgame leaders sit in the model's top bins, where it runs
+slightly high, the real Elam rate for leaders may be a little lower than the
+model says.</p>
+<p>The near tie also depends on the TBT settings. With the trigger under 3:00
+the model gives NBA regular-season leaders 90.5% against 92.6% under the
+clock; under 5:00, 90.8% against 89.6%. So the result is that the TBT
+pairing of 4:00 and plus 8 happens to match the clock's late-game edge for
+the leader, not that any Elam rule would.</p>
+<p>At big leads the model sits below the real rate. NBA teams up 11 to 15
+(regular season and playoffs) won 99.7% of real games, with a 95% interval
+of 98.9% to 99.9%, and the model gives them 98.4%. That is the only one of
+the 20 margin bins whose interval excludes the model, about what chance
+alone would give across 20 bins, and the interval adjusted for 20 bins
+(98.1% to 99.95%) contains it. Across all NBA leads of 9 or more, the model
+is 0.5 points below the real rate (95% interval -0.8 to -0.2), a summary
+chosen after seeing the bins. With no clock to run out, a trailing team
+always gets one more chance, which would explain it, but this data does not
+show that.</p>
+<figure class="figure-card"><iframe src="figures/fig2_leader_margin_py.html" loading="lazy" style="height:476px" title="Leader margin"></iframe><figcaption>How often the team ahead at the trigger wins, by margin, regular season and playoffs together. Dots are real games with 95% intervals; lines are the race model's Elam forecast. The model falls outside the interval in one of the 20 bins, NBA leads of 11 to 15, about what chance alone would give across 20 bins. The margin bins are not equal in width.</figcaption></figure>
 <p>The playoffs show bigger gaps, but they rest on 313 games with a leader at
 the trigger, too few to read much into.</p>
 <div class="eyebrow beat" id="the-endings-it-would-remove">The endings it would remove</div>
 
-<h2>The slowest minutes in basketball</h2>
+<h2>The clock-driven endings</h2>
 <p>The clock shapes the end of a real game in ways the rule would remove.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr>
 <th></th>
 <th>Overtime</th>
-<th>Free-throw share of points, last 4:00 and overtime (Q1-Q3)</th>
-<th>Trailing team commits a take foul, last 2:00</th>
+<th>Free-throw share of points, last 4:00 and overtime (last 4:00 of Q1-Q3)</th>
+<th>Trailing team commits a foul logged as a take foul, last 2:00</th>
 <th>Real minutes for the last 2:00, close games (others)</th>
 </tr>
 </thead>
@@ -368,26 +413,35 @@ the trigger, too few to read much into.</p>
 <tr>
 <td>NBA regular season</td>
 <td>4.7%</td>
-<td>23% (14%)</td>
+<td>23% (17%)</td>
 <td>26% of games</td>
 <td>10.2 (4.6)</td>
 </tr>
 <tr>
 <td>WNBA regular season</td>
 <td>2.9%</td>
-<td>28% (17%)</td>
+<td>28% (20%)</td>
 <td>25% of games</td>
 <td>11.3 (5.0)</td>
 </tr>
 </tbody>
 </table></div>
-<p>Free throws make up 23% of NBA points in the last four minutes and
-overtime, against 14% in the first three quarters. A trailing team commits a
-take foul, a deliberate foul to stop the clock, in the last two minutes of
-26% of NBA games. And the last two minutes of a close NBA game take a median
-of 10.2 real minutes, more than twice the 4.6 of other games; NBA games
-separated by more than 20 at 2:00 take 3.5.</p>
-<figure class="figure-card"><iframe src="figures/fig4_minutes_margin_py.html" loading="lazy" style="height:436px" title="Minutes margin"></iframe><figcaption>Median real minutes for the last two minutes of the fourth quarter, by the margin with 2:00 left. The dashed line is a neutral two minutes (the third quarter from 6:00 to 4:00); the solid line is two minutes of game time.</figcaption></figure>
+<p>Free throws make up 23% of NBA regular-season points in the last four
+minutes and overtime, against 14% in the first three quarters as a whole
+and 17% in the last four minutes of those quarters, when the team-foul
+bonus is usually on, as it would be under Elam. So 5.4 points of the share
+(95% interval 4.9 to 5.9) are not explained by the bonus. A trailing team
+commits a foul logged as a take foul, the play-by-play's label for a
+deliberate foul, in the last two minutes of 26% of NBA regular-season games
+(95% interval 24.7% to 27.5%). That is likely a floor for clock-stopping
+fouls: some late fouls by a trailing team are logged as plain personal
+fouls, and whether those were deliberate is unverified here. And the last
+two minutes of a close NBA regular-season game take a median of 10.2 real
+minutes (95% interval 9.9 to 10.4), more than twice the 4.6 of other games;
+NBA games separated by more than 20 at 2:00 take 3.5. This study does not
+estimate how long an Elam ending itself would take: shooting fouls, bonus
+free throws, timeouts, and reviews would remain.</p>
+<figure class="figure-card"><iframe src="figures/fig4_minutes_margin_py.html" loading="lazy" style="height:436px" title="Minutes margin"></iframe><figcaption>Median real minutes for the last two minutes of the fourth quarter, by the margin with 2:00 left, regular season and playoffs together. The dashed lines are each league's neutral two minutes (the third quarter from 6:00 to 4:00); the solid line is two minutes of game time.</figcaption></figure>
 <div class="eyebrow beat" id="limits">Limits</div>
 
 <h2>What this does not show</h2>
@@ -397,7 +451,9 @@ the clock. Real Elam endings would sit somewhere else: teams would stop
 fouling and holding, and might shoot differently with a target in sight.
 The model also treats each possession as independent and gives each team its
 league's or its own season's scoring rates, with no adjustment for who is on
-the floor. The NBA's real target-score games are All-Star exhibitions, too
+the floor. Its intervals hold the model's probabilities fixed, so they leave
+out the uncertainty in the scoring rates themselves, and its calibration is
+in-sample. The NBA's real target-score games are All-Star exhibitions, too
 few and too unlike competitive play to test it on. The 2026 WNBA Finals
 were still being played when the data was first pulled; they were added once
 the series ended.</p>

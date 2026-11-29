@@ -9,7 +9,12 @@ tiers, each with its own honest claim.
 
 1. **Literal replay.** Walk each game's real play-by-play from the trigger and
    record which team reaches the target first. Claim: "under literal replay,
-   X% of games flip." A bound, not a counterfactual.
+   X% of games flip." Not a counterfactual. **Note (November 28, 2026):**
+   this was first called "a bound", but it bounds nothing: the data identify
+   the leader's win rate under each rule, not how the two outcomes of one
+   game pair up, and the replay is one such pairing (outside review, finding
+   EE-1). The flip rate is now reported with the share of games the replay
+   cannot decide and beside the independence reference below.
 2. **Race to target.** Possession-level scoring distributions from
    clock-neutral play, then the exact probability that each team reaches the
    target first from each trigger state. Claim: how much Elam moves the
@@ -71,10 +76,33 @@ because the NBA's real target-score games (All-Star exhibitions) are too few
 and too unlike competitive play.
 
 "Expected flips" (the sum over games of P(the real loser reaches the target
-first)) treats the Elam ending as independent of the real one, so it is an
-upper reference, not a forecast; the comparison that holds up is the
-leader's win rate under the clock against the model's, by trigger margin
-(`output/race_by_margin.csv`).
+first)) treats the Elam ending as independent of the real one given the
+trigger state, so it is a reference, not a forecast; the comparison that
+holds up is the leader's win rate under the clock against the model's, by
+trigger margin (`output/race_by_margin.csv`).
+
+**Note (November 28, 2026), after an outside review:**
+
+- The flip rate is not identified. Pairings consistent with the two win
+  rates run from near zero flips (the Elam result follows the clock result
+  whenever it can) to the independence reference; the literal replay is one
+  pairing inside that range. Both the replay and the reference are on the
+  page now.
+- The calibration is in-sample: the league and team scoring distributions
+  come from Q1 to Q3 possessions of the same regular-season games whose Q2
+  and Q3 races calibrate the model, and each game contributes two dependent
+  races. With 196,769 to 199,336 clock-neutral possessions per NBA season
+  (`output/ppp_distributions.csv`) the league version leaks little; the team version leaks more. Unverified: a leave-one-season-out
+  fit would measure it. The calibration intervals resample games, not races.
+- `python/10_sensitivity.py` reruns tiers 1 and 2 with a target of plus 7
+  and plus 9 and a trigger under 3:00 and 5:00, and `python/11_intervals.py`
+  gives every headline number a game-level interval.
+- The R pipeline now starts from the raw files (`R/01_import.R`,
+  `R/04_possessions.R`), so the reconciliation also covers the import, the
+  trigger, and the scoring distributions. Matching them exposed an unstable
+  sort in `01_import.py`: rows sharing period, clock, and actionNumber (a
+  block logged under its shot's number) could swap. The sort is now stable;
+  no output table changed.
 
 Road not taken: Monte Carlo simulation. The Python and R reconciliation
 cannot pass with language-specific random streams, so tier 2 is an exact
@@ -86,7 +114,8 @@ Each check runs in `run_checks.sh`; each was shown to fail on an injected
 error.
 
 - **Final scores.** Every game's last play-by-play score must equal its
-  LeagueGameLog final (4,860 of 4,860). Home and away are matched by team ID:
+  LeagueGameLog final (4,866 of 4,866; 4,860 before the last six 2026 WNBA
+  Finals games were added). Home and away are matched by team ID:
   a few neutral-site games list both teams with "@".
 - **Endgame scores against a second feed.** The score at every clock instant
   from 5:00 of Q4 on is compared with the NBA liveData feed. Where they

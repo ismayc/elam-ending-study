@@ -30,13 +30,16 @@ leader + 8), against who actually got there first. Those races are played
 without regard to the clock, which is the point.
 
 Writes output/race_games.csv (one row per game), output/race_summary.csv,
-output/race_calibration.csv, and output/race_by_margin.csv. --check rebuilds in memory and compares.
+output/race_calibration.csv, output/race_by_margin.csv, and
+output/race_calibration_games.csv (one row per calibration race). --check
+rebuilds in memory and compares.
 """
 from __future__ import annotations
 
 import argparse
 import sys
 from pathlib import Path
+from statistics import NormalDist
 
 import polars as pl
 
@@ -52,6 +55,7 @@ RACE = ROOT / "output" / "race_games.csv"
 SUMMARY = ROOT / "output" / "race_summary.csv"
 CALIB = ROOT / "output" / "race_calibration.csv"
 MARGIN = ROOT / "output" / "race_by_margin.csv"
+CALIB_GAMES = ROOT / "output" / "race_calibration_games.csv"
 K = 5  # k = 0..4
 TARGET_MARGIN = 8
 CALIB_SECS = 360.0
@@ -104,7 +108,7 @@ def distributions(dist: pl.DataFrame) -> tuple[dict, dict, dict]:
     return league, off, dfn
 
 
-def solve(states: pl.DataFrame, dist: pl.DataFrame) -> pl.DataFrame:
+def solve(states: pl.DataFrame, dist: pl.DataFrame, margin: int = TARGET_MARGIN) -> pl.DataFrame:
     """states: gameId, league, season, home_team_id, away_team_id, score_h,
     score_a, ball. Adds target, p_home_league, p_home_team."""
     league, off, dfn = distributions(dist)
@@ -112,7 +116,7 @@ def solve(states: pl.DataFrame, dist: pl.DataFrame) -> pl.DataFrame:
     memos: dict = {}
     rows = []
     for r in states.iter_rows(named=True):
-        target = max(r["score_h"], r["score_a"]) + TARGET_MARGIN
+        target = max(r["score_h"], r["score_a"]) + margin
         nh, na = target - r["score_h"], target - r["score_a"]
         home_ball = r["ball"] == "h"
         lg = league[(r["league"], r["season"])]
@@ -131,7 +135,7 @@ def solve(states: pl.DataFrame, dist: pl.DataFrame) -> pl.DataFrame:
 
 
 def game_races(events: pl.DataFrame, games: pl.DataFrame, replay: pl.DataFrame,
-               dist: pl.DataFrame) -> pl.DataFrame:
+               dist: pl.DataFrame, margin: int = TARGET_MARGIN) -> pl.DataFrame:
     trig = replay.select("gameId", start_seq="trigger_seq", score_h="trigger_h",
                          score_a="trigger_a")
     ball = ball_after(events, trig)
@@ -139,7 +143,7 @@ def game_races(events: pl.DataFrame, games: pl.DataFrame, replay: pl.DataFrame,
               .join(games.select("gameId", "league", "season", "season_type",
                                  "home_team_id", "away_team_id"), on="gameId", validate="1:1")
               .with_columns(pl.col("ball").fill_null("h")))
-    solved = solve(states, dist)
+    solved = solve(states, dist, margin)
     rep = replay.select("gameId", "actual_winner", "elam_winner", "trigger_margin",
                         "trigger_leader", "flipped")
     return (solved.join(rep, on="gameId", validate="1:1").with_columns(
@@ -179,6 +183,7 @@ def summarize(rg: pl.DataFrame) -> pl.DataFrame:
 
 
 MARGIN_BREAKS = [1, 2, 3, 4, 5, 6, 8, 10, 15]
+N_BINS_TESTED = 20  # leader-rate bins compared with the model, both leagues
 
 
 def by_margin(rg: pl.DataFrame) -> pl.DataFrame:
@@ -196,12 +201,22 @@ def by_margin(rg: pl.DataFrame) -> pl.DataFrame:
                     .otherwise(1 - pl.col("p_home_team")).mean())
     # Wilson 95% interval: deterministic like the rest (R mirrors it), and it
     # stays inside [0, 1] where the normal approximation ran past 1.
-    z, n, p = 1.96, pl.col("games"), pl.col("clock")
-    centre = (p + z * z / (2 * n)) / (1 + z * z / n)
-    half = z * (p * (1 - p) / n + z * z / (4 * n * n)).sqrt() / (1 + z * z / n)
+    # The _adj columns use a Bonferroni z for the N_BINS_TESTED bins the page
+    # compares with the model (both leagues), so one bin outside its plain
+    # 95% interval can be read against the number of bins looked at.
+    n, p = pl.col("games"), pl.col("clock")
+
+    def wilson(z: float) -> tuple[pl.Expr, pl.Expr]:
+        centre = (p + z * z / (2 * n)) / (1 + z * z / n)
+        half = z * (p * (1 - p) / n + z * z / (4 * n * n)).sqrt() / (1 + z * z / n)
+        return centre - half, centre + half
+
+    lo, hi = wilson(1.96)
+    lo_adj, hi_adj = wilson(NormalDist().inv_cdf(1 - 0.05 / (2 * N_BINS_TESTED)))
     order = {lab: i for i, lab in enumerate(labels)}
-    return (t.with_columns(clock_lo=centre - half, clock_hi=centre + half,
+    return (t.with_columns(clock_lo=lo, clock_hi=hi,
                            elam_minus_clock=pl.col("elam_league") - pl.col("clock"),
+                           clock_lo_adj=lo_adj, clock_hi_adj=hi_adj,
                            o=pl.col("margin").replace_strict(order, return_dtype=pl.Int32))
             .sort("league", "o").drop("o"))
 
@@ -279,8 +294,15 @@ def main() -> int:
     rg = game_races(events, games, replay, dist)
     summ = summarize(rg)
     marg = by_margin(rg)
-    cal = calibration_table(calibration_races(events, games, dist))
+    cr = calibration_races(events, games, dist)
+    cal = calibration_table(cr)
+    # The calibration races themselves, for 11_intervals.py's game-level
+    # bootstrap of the calibration gap.
+    cal_games = cr.select("gameId", "race_period", "p_home_league", "home_first").sort(
+        "gameId", "race_period")
     problems = []
+    if marg.height != N_BINS_TESTED:
+        problems.append(f"race_by_margin has {marg.height} bins, N_BINS_TESTED is {N_BINS_TESTED}")
     if rg.height != games.height:
         problems.append(f"race_games has {rg.height} games, games.csv {games.height}")
     if rg["p_home_league"].null_count() or not rg["p_home_league"].is_between(0, 1).all():
@@ -296,7 +318,8 @@ def main() -> int:
         print("PROBLEM", p)
 
     outs = [(RACE, rg, {"gameId": pl.Utf8, **{k: pl.Utf8 for k in ids}}),
-            (SUMMARY, summ, None), (CALIB, cal, None), (MARGIN, marg, None)]
+            (SUMMARY, summ, None), (CALIB, cal, None), (MARGIN, marg, None),
+            (CALIB_GAMES, cal_games, {"gameId": pl.Utf8})]
     if args.check:
         problems += [why for path, fresh, so in outs
                      if (why := checks.matches(path, fresh, so))]

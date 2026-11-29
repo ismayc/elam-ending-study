@@ -6,7 +6,10 @@ Per game:
 - take fouls (V3 "Personal Take"; liveData descriptor "take") in the last
   2:00 of Q4 and in overtime, all and by the team trailing at the foul;
 - points and free-throw points in the endgame (the last 4:00 of Q4 plus
-  overtime, the stretch Elam replaces) and in Q1 to Q3;
+  overtime, the stretch Elam replaces), in Q1 to Q3, and in the last 4:00 of
+  Q1 to Q3 (a window of the same length, usually with the team-foul bonus
+  on, which Elam keeps: the fairer baseline for what the clock adds; outside
+  review finding EE-5, November 28, 2026);
 - the kind of the game's last scoring play (field goal or free throw);
 - decided late: the winner's final go-ahead score (the lead it never lost)
   came in the last 60 seconds of the final period;
@@ -113,11 +116,14 @@ def per_game(events: pl.DataFrame, games: pl.DataFrame) -> pl.DataFrame:
                                         take_fouls_trailing_last2=pl.col("trailing").sum())
 
     sc = scoring_rows(events)
+    q_last4 = (pl.col("period") <= 3) & (pl.col("secs_left") <= 240)
     pts = sc.group_by("gameId").agg(
         endgame_pts=pl.col("pts").filter(endgame).sum(),
         endgame_ft_pts=pl.col("pts").filter(endgame & pl.col("is_ft")).sum(),
         q1_q3_pts=pl.col("pts").filter(pl.col("period") <= 3).sum(),
         q1_q3_ft_pts=pl.col("pts").filter((pl.col("period") <= 3) & pl.col("is_ft")).sum(),
+        q1_q3_last4_pts=pl.col("pts").filter(q_last4).sum(),
+        q1_q3_last4_ft_pts=pl.col("pts").filter(q_last4 & pl.col("is_ft")).sum(),
         last_score_ft=pl.col("is_ft").sort_by("seq").last())
 
     # The winner's last go-ahead: the last scoring row after which the
@@ -159,6 +165,8 @@ def summarize(pg: pl.DataFrame) -> pl.DataFrame:
             games_with_trailing_take=(pl.col("take_fouls_trailing_last2") > 0).mean(),
             endgame_ft_share=pl.col("endgame_ft_pts").sum() / pl.col("endgame_pts").sum(),
             q1_q3_ft_share=pl.col("q1_q3_ft_pts").sum() / pl.col("q1_q3_pts").sum(),
+            q1_q3_last4_ft_share=(pl.col("q1_q3_last4_ft_pts").sum()
+                                  / pl.col("q1_q3_last4_pts").sum()),
             last_score_ft_rate=pl.col("last_score_ft").mean(),
             decided_late_rate=pl.col("decided_late").mean(),
             wall_games=pl.col("real_secs_q4_last2").is_not_null().sum(),

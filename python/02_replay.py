@@ -8,9 +8,14 @@ reaches the target wins. Overtime events count: the real game kept going, so
 the replay keeps reading it. A game where neither team reaches the target
 before the real game ends is "unresolved", never assigned a winner.
 
-This is a bound, not a counterfactual: real teams played to the clock, not to
-a target, so the replay keeps every clock-driven behavior (fouling to stop the
-clock, holding for the last shot) that Elam would remove.
+This is one reading, not a counterfactual and not a bound: real teams played
+to the clock, not to a target, so the replay keeps every clock-driven
+behavior (fouling to stop the clock, holding for the last shot) that Elam
+would remove. The Elam winner of a real game is not identified by this data:
+the replay is one way to pair the clock outcome with an Elam outcome, and
+treating the two as independent given the trigger state
+(05_race_model.py's expected flips) is another (outside review, November
+28, 2026, finding EE-1).
 
 Reads data/events.parquet and output/games.csv (01_import.py). Writes
 output/replay_games.csv (one row per game) and output/replay_summary.csv (one
@@ -39,11 +44,13 @@ TRIGGER_SECS = 240.0   # strictly under 4:00 of Q4
 TARGET_MARGIN = 8      # TBT rule
 
 
-def triggers(events: pl.DataFrame) -> pl.DataFrame:
+def triggers(events: pl.DataFrame, trigger_secs: float = TRIGGER_SECS) -> pl.DataFrame:
     """One row per game: the trigger event. A game with no dead ball under
-    4:00 of Q4 (none expected; counted) triggers at its last Q4 event."""
+    4:00 of Q4 (none expected; counted) triggers at its last Q4 event.
+    trigger_secs moves the trigger for the sensitivity runs
+    (10_sensitivity.py); the published rule is 240."""
     q4 = events.filter(pl.col("period") == 4)
-    first_dead = (q4.filter(pl.col("dead_ball") & (pl.col("secs_left") < TRIGGER_SECS))
+    first_dead = (q4.filter(pl.col("dead_ball") & (pl.col("secs_left") < trigger_secs))
                   .group_by("gameId").agg(pl.all().sort_by("seq").first())
                   .with_columns(trigger_kind=pl.lit("dead ball")))
     fallback = (q4.filter(~pl.col("gameId").is_in(first_dead["gameId"].implode()))
@@ -58,9 +65,10 @@ def triggers(events: pl.DataFrame) -> pl.DataFrame:
             .drop("period"))
 
 
-def replay(events: pl.DataFrame, games: pl.DataFrame) -> pl.DataFrame:
-    trig = triggers(events).with_columns(
-        target=pl.max_horizontal("trigger_h", "trigger_a") + TARGET_MARGIN)
+def replay(events: pl.DataFrame, games: pl.DataFrame, trigger_secs: float = TRIGGER_SECS,
+           margin: int = TARGET_MARGIN) -> pl.DataFrame:
+    trig = triggers(events, trigger_secs).with_columns(
+        target=pl.max_horizontal("trigger_h", "trigger_a") + margin)
     after = (events.join(trig.select("gameId", "trigger_seq", "target"), on="gameId",
                          how="inner", validate="m:1")
              .filter(pl.col("seq") > pl.col("trigger_seq"))
@@ -115,7 +123,12 @@ def summarize(rep: pl.DataFrame) -> pl.DataFrame:
                     reached_in_ot=(pl.col("reach_period") > 4).sum(),
                 )
                 .with_columns(flip_rate=pl.col("flipped") / pl.col("games"),
-                              unresolved_rate=pl.col("unresolved") / pl.col("games")))
+                              unresolved_rate=pl.col("unresolved") / pl.col("games"),
+                              # Games the replay can decide: a flip rate
+                              # among them (output/intervals.csv has its
+                              # interval).
+                              decided=pl.col("games") - pl.col("unresolved"))
+                .with_columns(flip_rate_decided=pl.col("flipped") / pl.col("decided")))
     by_season = agg(rep, ["league", "season", "season_type"])
     by_league = agg(rep, ["league", "season_type"]).with_columns(season=pl.lit("pooled"))
     by_league_all = (agg(rep, ["league"])

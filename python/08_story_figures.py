@@ -111,9 +111,12 @@ def fig_minutes(m: pl.DataFrame, summ: pl.DataFrame) -> go.Figure:
             customdata=[[g] for g in rows["games"].to_list()],
             hovertemplate=f"{name}, margin %{{x}}: %{{y:.1f}} real minutes "
                           f"(median of %{{customdata[0]}} games)<extra></extra>"))
-    q3 = summ.filter((pl.col("league") == "nba") & (pl.col("season") == "pooled")
-                     & (pl.col("season_type") == "all"))["median_real_min_q3_mid2"].item()
-    f.add_hline(y=q3, line_width=1, line_dash="dash", line_color=GREY)
+    # Each league's own neutral two minutes, in its color (until November 28,
+    # 2026 the NBA value was drawn under both leagues).
+    for lg in LEAGUES:
+        q3 = summ.filter((pl.col("league") == lg) & (pl.col("season") == "pooled")
+                         & (pl.col("season_type") == "all"))["median_real_min_q3_mid2"].item()
+        f.add_hline(y=q3, line_width=1, line_dash="dash", line_color=COLORS[lg])
     f.add_hline(y=2, line_width=1, line_color=GREY)
     f.update_layout(**base_layout("Real minutes for the last two minutes of the fourth quarter",
                                   "Margin with 2:00 left (points)", "Median real minutes"))

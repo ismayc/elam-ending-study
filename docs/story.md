@@ -6,23 +6,28 @@ at the first dead ball with under four minutes left in the fourth quarter,
 and the first team to reach the leading score plus 8 wins. This study asks
 what that rule would have done to the last three seasons of both leagues:
 4,866 games, every regular-season and playoff game of NBA 2023-24 to 2025-26
-and WNBA 2024 to 2026. The short answer: it would change the winner of a few
-close games, barely move the odds of the team ahead, and cut the slowest
-minutes in basketball.
+and WNBA 2024 to 2026. The short answer: under the TBT settings it would
+barely move the odds of the team ahead, and it would remove the
+clock-driven endings in which the last two minutes of a close NBA game take
+a median of 10.2 real minutes. How many winners it would change, this data
+cannot pin down: a literal replay of the real play-by-play changes 3.0% of
+NBA regular-season games, and treating the Elam ending as independent of
+the real one changes 14.5%. In the replay, the changes fall on games that
+were close at the trigger.
 
 <div class="tiles">
-<div class="tile"><div class="label">Winners changed</div>
+<div class="tile"><div class="label">Winners changed, literal replay</div>
 <div class="value">3.0%</div>
-<div class="sub">NBA regular-season games whose real play-by-play, read under the rule, crowns the other team (111 of 3,690).</div></div>
+<div class="sub">NBA regular-season games whose real play-by-play, read under the rule, crowns the other team (111 of 3,690; 95% interval 2.5% to 3.6%). The replay cannot decide 38% of games; among the rest, 4.8% change winner.</div></div>
 <div class="tile"><div class="label">Leader's odds</div>
 <div class="value">90.7 vs 90.6</div>
-<div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model.</div></div>
+<div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model. Difference -0.2 points, 95% interval -1.0 to +0.7.</div></div>
 <div class="tile"><div class="label">Model check</div>
 <div class="value">9,092</div>
-<div class="sub">Real races to leader + 8 inside games; the model is within 1.3 points of the observed rate everywhere.</div></div>
+<div class="sub">Real races to leader + 8 inside games; the model is within 1.3 points of the observed rate in every bin, though above it in 6 of 6.</div></div>
 <div class="tile"><div class="label">Close-game endings</div>
 <div class="value">10.2 min</div>
-<div class="sub">Median real minutes for the last 2:00 of an NBA game within 5 points, against 4.6 otherwise.</div></div>
+<div class="sub">Median real minutes for the last 2:00 of an NBA regular-season game within 5 points (95% interval 9.9 to 10.4), against 4.6 otherwise.</div></div>
 </div>
 
 <div class="eyebrow beat">The question</div>
@@ -36,8 +41,9 @@ gets three answers, each with an honest claim attached.
 
 The first is a literal replay. Each game's real play-by-play is read from
 the trigger on, and the first team whose real score reaches the target wins.
-That keeps every clock-driven decision the teams actually made, so it is a
-bound, not a forecast.
+That keeps every clock-driven decision the teams actually made, so it is one
+reading of the rule, not a forecast, and not a bound on the true answer
+either.
 
 The second is a model of the race to the target. From the score and
 possession at the trigger, it computes the exact chance that each team gets
@@ -52,36 +58,55 @@ last two minutes really take.
 
 {{svg:dg2_three_answers|How the NBA regular season's games flow through the three answers; each band's width is a count of games. The literal replay decides most games and leaves the rest open. Every game, decided or open, flows on to the race model, which was checked first on real races inside games. The audit sits alongside and measures what the clock adds after the trigger.}}
 
-Every result was computed twice, in Python and in R, and the two agree on
-every cell. Final scores were checked against the league's game logs (all
-4,866 match) and late-game scores against a second play-by-play feed.
+Every result was computed twice, in Python and in R, each starting from the
+raw play-by-play files, and the two agree on every cell; interval endpoints
+that come from random resampling agree within a tenth of the interval's
+width. Final scores were checked against the league's game logs (all 4,866
+match) and late-game scores against a second play-by-play feed. Intervals
+resample whole games.
 
 <div class="eyebrow beat">Literal replay</div>
 
-## A few close games change hands
+## A few close games change hands in the replay
 
 The replay stops each game the moment a team reaches the target, so a
 real comeback after that moment no longer counts. The game with the latest
 such finish shows how that changes a winner: the Lakers reached the target
 first, and the Bulls won the real game at the buzzer.
 
-{{svg:dg1_one_game|One real game read under the rule. At the trigger the Lakers led, which set the target. They reached it first, so the Elam game ends there with the Lakers winning; the seconds the Bulls used to win the real game are never played. The game is picked by rule: the NBA regular-season flip with the latest finish.}}
+{{svg:dg1_one_game|One real game read under the rule. At the trigger the Lakers led, which set the target. They reached it first, so the Elam game ends there with the Lakers winning; the seconds the Bulls used to win the real game are never played. The game is picked by rule: among NBA regular-season flips decided in regulation with no overtime, the one whose target was reached latest.}}
 
-Under a literal replay, 3.0% of NBA regular-season games and 3.0% of WNBA
-regular-season games crown the other team. Most of them were close at the
-trigger: 16% of NBA games tied at the trigger change winner, and no
-game with a lead of more than 15 does.
+Under a literal replay, 3.0% of NBA regular-season games (95% interval 2.5%
+to 3.6%) and 3.0% of WNBA regular-season games crown the other team. Most of
+them were close at the trigger: 16% of NBA games tied at the trigger
+(regular season and playoffs together) change winner, and no game with a
+lead of more than 15 does.
 
-{{fig:fig1_replay_margin_py|Share of games whose winner changes under a literal replay, by the margin at the trigger. Close games change hands most often; no NBA or WNBA game led by more than 15 does.}}
+{{fig:fig1_replay_margin_py|Share of games whose winner changes under a literal replay, by the margin at the trigger, regular season and playoffs together. Close games change hands most often; no NBA or WNBA game led by more than 15 does. The margin bins are not equal in width.}}
 
 The replay cannot decide every game. In 38% of NBA regular-season games
 neither team reaches the target before the real final buzzer. Those games
-are mostly lopsided: 57% of NBA games led by 16 or more at the trigger end
-that way, against 13% of one-point games. The race model below covers them.
+are mostly lopsided: 57% of NBA games (regular season and playoffs) led by
+16 or more at the trigger end that way, against 13% of one-point games.
+Among the games the replay does decide, 4.8% of NBA regular-season games
+change winner (95% interval 4.0% to 5.8%).
+
+How many winners Elam would really change is not identified by this data.
+The data show how often the team ahead wins under each rule, not how the two
+results of one game pair up. If the Elam ending were independent of how the
+real game went after the trigger, the race model below says 14.5% of NBA
+regular-season games would change winner (95% interval 13.8% to 15.2%); if
+the Elam result followed the real one whenever it could, almost none would.
+The literal replay is one pairing inside that range. Its rate also moves
+with the rule: with the trigger under 3:00 it changes 1.7% of NBA
+regular-season games and under 5:00 4.5%, mostly because the real clock
+leaves more or fewer games time to finish (66% and 19% undecided). Among
+decided games it stays between 4.7% and 5.6% across the trigger and target
+settings tried.
 
 <div class="eyebrow beat">Race to the target</div>
 
-## The team ahead keeps almost exactly its odds
+## The team ahead keeps about the same odds
 
 The race model reads the same game from its trigger state instead of from
 what happened next. It made the Lakers clear favorites to reach the target
@@ -92,41 +117,73 @@ first, and in the replay they did.
 On the 9,092 real mid-game races, the model said the favorite would get
 there first 86.8% of the time; it did 86.2% of the time. No range of
 predictions was off by more than 1.3 points, and its Brier score was 0.098,
-against 0.119 for always guessing the overall rate.
+against 0.119 for always guessing the overall rate. But the model leans
+toward the favorite: its prediction sits above the observed rate in 6 of 6
+bins (a sign test gives p = 0.03), even though the overall gap of 0.6
+points has a 95% interval of -0.1 to +1.2. The races come from the same
+games whose possessions set the scoring rates, so this check is in-sample.
 
-{{fig:fig3_calibration_py|Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within 1.3 points of it.}}
+{{fig:fig3_calibration_py|Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within 1.3 points of it, and every bin sits slightly on the favorite's side.}}
 
 Applied to the endings, it says the rule would barely change how often the
 team ahead at the trigger wins: 90.7% of NBA regular-season games under the
-clock, 90.6% under Elam, and 90.0% against 89.3% in the WNBA. The clearest
-shift is at big leads. NBA teams up 11 to 15 won 99.7% of real games, with
-a 95% interval of 98.9% to 99.9%, and the model gives them 98.4%: with no
-clock to run out, a trailing team always gets one more chance.
+clock, 90.6% under Elam, a difference of -0.2 points with a 95% interval of
+-1.0 to +0.7. In the WNBA it is 90.0% against 89.3%, a difference of -0.8
+points (-2.6 to +1.1). Neither difference is distinguishable from zero in
+this data. Since endgame leaders sit in the model's top bins, where it runs
+slightly high, the real Elam rate for leaders may be a little lower than the
+model says.
 
-{{fig:fig2_leader_margin_py|How often the team ahead at the trigger wins, by margin. Dots are real games with 95% intervals; lines are the race model's Elam forecast. The model falls outside the interval in one of the 20 bins, NBA leads of 11 to 15, about what chance alone would give.}}
+The near tie also depends on the TBT settings. With the trigger under 3:00
+the model gives NBA regular-season leaders 90.5% against 92.6% under the
+clock; under 5:00, 90.8% against 89.6%. So the result is that the TBT
+pairing of 4:00 and plus 8 happens to match the clock's late-game edge for
+the leader, not that any Elam rule would.
+
+At big leads the model sits below the real rate. NBA teams up 11 to 15
+(regular season and playoffs) won 99.7% of real games, with a 95% interval
+of 98.9% to 99.9%, and the model gives them 98.4%. That is the only one of
+the 20 margin bins whose interval excludes the model, about what chance
+alone would give across 20 bins, and the interval adjusted for 20 bins
+(98.1% to 99.95%) contains it. Across all NBA leads of 9 or more, the model
+is 0.5 points below the real rate (95% interval -0.8 to -0.2), a summary
+chosen after seeing the bins. With no clock to run out, a trailing team
+always gets one more chance, which would explain it, but this data does not
+show that.
+
+{{fig:fig2_leader_margin_py|How often the team ahead at the trigger wins, by margin, regular season and playoffs together. Dots are real games with 95% intervals; lines are the race model's Elam forecast. The model falls outside the interval in one of the 20 bins, NBA leads of 11 to 15, about what chance alone would give across 20 bins. The margin bins are not equal in width.}}
 
 The playoffs show bigger gaps, but they rest on 313 games with a leader at
 the trigger, too few to read much into.
 
 <div class="eyebrow beat">The endings it would remove</div>
 
-## The slowest minutes in basketball
+## The clock-driven endings
 
 The clock shapes the end of a real game in ways the rule would remove.
 
-| | Overtime | Free-throw share of points, last 4:00 and overtime (Q1-Q3) | Trailing team commits a take foul, last 2:00 | Real minutes for the last 2:00, close games (others) |
+| | Overtime | Free-throw share of points, last 4:00 and overtime (last 4:00 of Q1-Q3) | Trailing team commits a foul logged as a take foul, last 2:00 | Real minutes for the last 2:00, close games (others) |
 |---|---|---|---|---|
-| NBA regular season | 4.7% | 23% (14%) | 26% of games | 10.2 (4.6) |
-| WNBA regular season | 2.9% | 28% (17%) | 25% of games | 11.3 (5.0) |
+| NBA regular season | 4.7% | 23% (17%) | 26% of games | 10.2 (4.6) |
+| WNBA regular season | 2.9% | 28% (20%) | 25% of games | 11.3 (5.0) |
 
-Free throws make up 23% of NBA points in the last four minutes and
-overtime, against 14% in the first three quarters. A trailing team commits a
-take foul, a deliberate foul to stop the clock, in the last two minutes of
-26% of NBA games. And the last two minutes of a close NBA game take a median
-of 10.2 real minutes, more than twice the 4.6 of other games; NBA games
-separated by more than 20 at 2:00 take 3.5.
+Free throws make up 23% of NBA regular-season points in the last four
+minutes and overtime, against 14% in the first three quarters as a whole
+and 17% in the last four minutes of those quarters, when the team-foul
+bonus is usually on, as it would be under Elam. So 5.4 points of the share
+(95% interval 4.9 to 5.9) are not explained by the bonus. A trailing team
+commits a foul logged as a take foul, the play-by-play's label for a
+deliberate foul, in the last two minutes of 26% of NBA regular-season games
+(95% interval 24.7% to 27.5%). That is likely a floor for clock-stopping
+fouls: some late fouls by a trailing team are logged as plain personal
+fouls, and whether those were deliberate is unverified here. And the last
+two minutes of a close NBA regular-season game take a median of 10.2 real
+minutes (95% interval 9.9 to 10.4), more than twice the 4.6 of other games;
+NBA games separated by more than 20 at 2:00 take 3.5. This study does not
+estimate how long an Elam ending itself would take: shooting fouls, bonus
+free throws, timeouts, and reviews would remain.
 
-{{fig:fig4_minutes_margin_py|Median real minutes for the last two minutes of the fourth quarter, by the margin with 2:00 left. The dashed line is a neutral two minutes (the third quarter from 6:00 to 4:00); the solid line is two minutes of game time.}}
+{{fig:fig4_minutes_margin_py|Median real minutes for the last two minutes of the fourth quarter, by the margin with 2:00 left, regular season and playoffs together. The dashed lines are each league's neutral two minutes (the third quarter from 6:00 to 4:00); the solid line is two minutes of game time.}}
 
 <div class="eyebrow beat">Limits</div>
 
@@ -138,7 +195,9 @@ the clock. Real Elam endings would sit somewhere else: teams would stop
 fouling and holding, and might shoot differently with a target in sight.
 The model also treats each possession as independent and gives each team its
 league's or its own season's scoring rates, with no adjustment for who is on
-the floor. The NBA's real target-score games are All-Star exhibitions, too
+the floor. Its intervals hold the model's probabilities fixed, so they leave
+out the uncertainty in the scoring rates themselves, and its calibration is
+in-sample. The NBA's real target-score games are All-Star exhibitions, too
 few and too unlike competitive play to test it on. The 2026 WNBA Finals
 were still being played when the data was first pulled; they were added once
 the series ended.
