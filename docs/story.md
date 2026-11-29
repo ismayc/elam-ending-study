@@ -24,7 +24,7 @@ were close at the trigger.
 <div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model. Difference -0.2 points, 95% interval -1.0 to +0.7.</div></div>
 <div class="tile"><div class="label">Model check</div>
 <div class="value">9,092</div>
-<div class="sub">Real races to leader + 8 inside games; the model is within 1.3 points of the observed rate in every bin, though above it in 6 of 6.</div></div>
+<div class="sub">Real races to leader + 8 inside games; the model is within about 1.3 points of the observed rate in every bin, though above it in 6 of 6.</div></div>
 <div class="tile"><div class="label">Close-game endings</div>
 <div class="value">10.2 min</div>
 <div class="sub">Median real minutes for the last 2:00 of an NBA regular-season game within 5 points (95% interval 9.9 to 10.4), against 4.6 otherwise.</div></div>
@@ -115,15 +115,15 @@ first, and in the replay they did.
 {{svg:dg3_race_step|One step of the race model, on the same game. Each possession scores 0 to 4 points with the shares shown, measured on possessions where nobody plays to the clock. From the trigger, the Bulls' possession leads to one of five states; repeating that step from every state until one team reaches the target gives the exact chance each team gets there first.}}
 
 On the 9,092 real mid-game races, the model said the favorite would get
-there first 86.8% of the time; it did 86.2% of the time. No range of
-predictions was off by more than 1.3 points, and its Brier score was 0.098,
+there first 86.8% of the time; it did 86.2% of the time. The largest miss
+for any range of predictions was about 1.3 points, and its Brier score was 0.098,
 against 0.119 for always guessing the overall rate. But the model leans
 toward the favorite: its prediction sits above the observed rate in 6 of 6
 bins (a sign test gives p = 0.03), even though the overall gap of 0.6
 points has a 95% interval of -0.1 to +1.2. The races come from the same
 games whose possessions set the scoring rates, so this check is in-sample.
 
-{{fig:fig3_calibration_py|Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within 1.3 points of it, and every bin sits slightly on the favorite's side.}}
+{{fig:fig3_calibration_py|Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within about 1.3 points of it, and every bin sits slightly on the favorite's side.}}
 
 Applied to the endings, it says the rule would barely change how often the
 team ahead at the trigger wins: 90.7% of NBA regular-season games under the

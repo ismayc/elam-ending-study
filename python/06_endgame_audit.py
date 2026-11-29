@@ -3,7 +3,8 @@ measured directly. Every quantity here is factual; nothing is modeled.
 
 Per game:
 - overtime: the game went past regulation (Elam abolishes overtime);
-- take fouls (V3 "Personal Take"; liveData descriptor "take") in the last
+- take fouls (V3 "Personal Take" and "Transition Take"; liveData descriptor
+  "take") in the last
   2:00 of Q4 and in overtime, all and by the team trailing at the foul;
 - points and free-throw points in the endgame (the last 4:00 of Q4 plus
   overtime, the stretch Elam replaces), in Q1 to Q3, and in the last 4:00 of
@@ -106,10 +107,15 @@ def wall_clock(game_ids: list[str]) -> pl.DataFrame:
                                       "real_secs_q3_mid2": pl.Float64})
 
 
+# Both V3 take-foul subtypes. "Transition Take" (the 2022-23 rule) was left out
+# until an outside recheck on November 29, 2026 (2 fouls in the window).
+TAKE_SUBTYPES = ["Personal Take", "Transition Take"]
+
+
 def per_game(events: pl.DataFrame, games: pl.DataFrame) -> pl.DataFrame:
     last2 = (pl.col("period") > 4) | ((pl.col("period") == 4) & (pl.col("secs_left") <= 120))
     endgame = (pl.col("period") > 4) | ((pl.col("period") == 4) & (pl.col("secs_left") <= 240))
-    take = events.filter((pl.col("subType") == "Personal Take") & last2).with_columns(
+    take = events.filter(pl.col("subType").is_in(TAKE_SUBTYPES) & last2).with_columns(
         trailing=pl.when(pl.col("location") == "h").then(pl.col("score_h") < pl.col("score_a"))
                    .otherwise(pl.col("score_a") < pl.col("score_h")))
     takes = take.group_by("gameId").agg(take_fouls_last2=pl.len(),

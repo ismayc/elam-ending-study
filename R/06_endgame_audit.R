@@ -21,7 +21,8 @@ last2 <- function(period, secs) period > 4 | (period == 4 & secs <= 120)
 endgame <- function(period, secs) period > 4 | (period == 4 & secs <= 240)
 
 takes <- events |>
-  filter(subType == "Personal Take", last2(period, secs_left)) |>
+  # Both V3 take-foul subtypes (Transition Take added November 29, 2026).
+  filter(subType %in% c("Personal Take", "Transition Take"), last2(period, secs_left)) |>
   mutate(trailing = if_else(location == "h", score_h < score_a, score_a < score_h)) |>
   group_by(gameId) |>
   summarise(take_fouls_last2 = n(), take_fouls_trailing_last2 = sum(trailing),
