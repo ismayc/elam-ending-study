@@ -420,8 +420,216 @@ def dg_step(layout: str) -> fd.Diagram:
     return d
 
 
+# ---------------------------------------------------------------------------
+# 4. Every finish as 100 squares
+# ---------------------------------------------------------------------------
+
+FIN_ORDER = ["ft", "two", "three"]
+FIN_NAME = {"ft": "free throw", "two": "two-point basket", "three": "three-pointer"}
+FIN_FILL = {"ft": ("accent", 1.0), "two": ("nba", 0.45), "three": ("nba", 1.0)}
+PRIOR_SQUARES = 25  # the guess going in (Chester, December 6, 2026): 25 of 100
+
+
+def hundred(counts: list[int]) -> list[int]:
+    """Counts scaled to 100 squares by largest remainder (ties: list order)."""
+    total = sum(counts)
+    raw = [c * 100 / total for c in counts]
+    base = [int(r) for r in raw]
+    order = sorted(range(len(raw)), key=lambda i: (-(raw[i] - base[i]), i))
+    for i in order[: 100 - sum(base)]:
+        base[i] += 1
+    return base
+
+
+def waffle_panels() -> list[dict]:
+    s = pl.read_csv(OUT / "final_point_summary.csv").filter(
+        (pl.col("league") == "both") & (pl.col("season_type") == "all"))
+    spec = [("mid_game", "all", "Mid-game races", "no clock to stop"),
+            ("replay", "q4_before_last_minute", "Replay, before 1:00", "clock barely matters"),
+            ("replay", "q4_last_minute", "Replay, final minute", "fouls stop the clock")]
+    out = []
+    for src, window, head, sub in spec:
+        r = s.filter((pl.col("source") == src) & (pl.col("window") == window)).row(0, named=True)
+        sq = hundred([r["ft"], r["two"], r["three"]])
+        out.append({"head": head, "sub": sub, "races": r["races"], "share": r["ft_share"],
+                    "squares": dict(zip(FIN_ORDER, sq))})
+    return out
+
+
+def waffle(d, x0, y0, cell, gap, squares, s):
+    cells = [k for k in FIN_ORDER for _ in range(squares[k])]
+    for i, k in enumerate(cells):
+        row, col = divmod(i, 10)
+        fill, op = FIN_FILL[k]
+        d.rect(x0 + col * (cell + gap), y0 + row * (cell + gap), cell, cell, fill=fill,
+               opacity=op if op < 1 else None, rx=2)
+    # The 25% guess: the first 25 squares (two full rows and half a third).
+    step = cell + gap
+    full, part = divmod(PRIOR_SQUARES, 10)
+    pad = gap / 2
+    pts = [(x0 - pad, y0 - pad), (x0 + 10 * step - pad, y0 - pad),
+           (x0 + 10 * step - pad, y0 + full * step - pad),
+           (x0 + part * step - pad, y0 + full * step - pad),
+           (x0 + part * step - pad, y0 + (full + 1) * step - pad),
+           (x0 - pad, y0 + (full + 1) * step - pad), (x0 - pad, y0 - pad)]
+    d.polyline(pts, stroke="ink", sw=2, dash="5 3")
+    return 10 * step
+
+
+def legend_row(d, x, y, s, items):
+    for fill, op, label, dash in items:
+        if dash:
+            d.line(x, y - s / 3, x + 18, y - s / 3, stroke="ink", sw=2, dash="5 3")
+        else:
+            d.rect(x + 2, y - s + 2, s - 2, s - 2, fill=fill, opacity=op if op < 1 else None,
+                   rx=2)
+        d.text(x + 26, y, label, size=s, fill="ink2")
+        x += 26 + len(label) * s * 0.52 + 18
+    return x
+
+
+def dg_finishes(layout: str) -> fd.Diagram:
+    panels = waffle_panels()
+    title = ("Every race to the target as 100 squares, colored by how it ended: "
+             + "; ".join(f"{p['head']}, {round(p['share'] * 100)} of 100 on a free throw"
+                         for p in panels))
+    legend = [(FIN_FILL[k][0], FIN_FILL[k][1], FIN_NAME[k], False) for k in FIN_ORDER]
+    legend.append((None, None, f"the guess going in, {PRIOR_SQUARES} of 100", True))
+    if layout == "wide":
+        W, H, s, cell, gap = 760, 400, 14, 17, 3
+        d = fd.Diagram(W, H, title)
+        d.text(24, 28, "How each race to the target ended, NBA and WNBA, 2023-24 to 2026",
+               size=s + 3, weight="600")
+        legend_row(d, 24, 56, s, legend[:3])
+        legend_row(d, 24, 80, s, legend[3:])
+        for i, p in enumerate(panels):
+            x = 24 + i * 250
+            d.text(x, 122, p["head"], size=s + 1, weight="600")
+            d.text(x, 140, f"{p['sub']}, {n(p['races'])} races", size=s, fill="ink3")
+            waffle(d, x + 2, 156, cell, gap, p["squares"], s)
+            d.text(x, 156 + 10 * (cell + gap) + 22, f"{p['squares']['ft']} of 100 on a free throw",
+                   size=s, fill="accent", weight="600")
+    else:
+        W, s, cell, gap = 360, 13, 23, 3
+        block = 10 * (cell + gap) + 84
+        H = 112 + 3 * block
+        d = fd.Diagram(W, H, title)
+        d.text(16, 24, "How each race to the target ended,", size=s + 2, weight="600")
+        d.text(16, 44, "NBA and WNBA, 2023-24 to 2026", size=s + 2, weight="600")
+        legend_row(d, 16, 70, s, legend[:2])
+        legend_row(d, 16, 92, s, legend[2:3])
+        legend_row(d, 16, 114, s, legend[3:])
+        for i, p in enumerate(panels):
+            y = 142 + i * block
+            d.text(16, y, p["head"], size=s + 1, weight="600")
+            d.text(16, y + 18, f"{p['sub']}, {n(p['races'])} races", size=s, fill="ink3")
+            waffle(d, 18, y + 32, cell, gap, p["squares"], s)
+            d.text(16, y + 32 + 10 * (cell + gap) + 18,
+                   f"{p['squares']['ft']} of 100 on a free throw", size=s, fill="accent",
+                   weight="600")
+    return d
+
+
+# ---------------------------------------------------------------------------
+# 5. What the winner needed, and how it got there
+# ---------------------------------------------------------------------------
+
+def dg_need(layout: str) -> fd.Diagram:
+    """A Sankey of the mid-game races (both leagues): the points the winner
+    still needed before its final trip, flowing to how it finished."""
+    t = pl.read_csv(OUT / "final_point_need.csv", schema_overrides={"need": pl.Utf8}).filter(
+        (pl.col("source") == "mid_game") & (pl.col("league") == "both"))
+    flows = {(r["need"], r["finish"]): r["races"] for r in t.iter_rows(named=True)}
+    needs = ["1", "2", "3+"]
+    total = sum(flows.values())
+    need_n = {k: sum(v for (a, _), v in flows.items() if a == k) for k in needs}
+    fin_n = {k: sum(v for (_, b), v in flows.items() if b == k) for k in FIN_ORDER}
+    ft_from = {k: flows.get((k, "ft"), 0) for k in needs}
+    title = (f"What the winner needed before its final trip, and how it finished, in "
+             f"{n(total)} mid-game races: free throws ended "
+             + ", ".join(f"{pct(ft_from[k] / need_n[k], 0)} of races needing {k}"
+                         for k in needs))
+    wide = layout == "wide"
+    if wide:
+        W, H, s = 760, 420, 14
+        horizontal, thick, span, gap = True, 14, 250, 18
+        u = [190, 560]
+        v_top = 110
+    else:
+        W, H, s = 360, 490, 12
+        horizontal, thick, span, gap = False, 12, 250, 16
+        u = [84, 314]
+        v_top = 60
+    d = fd.Diagram(W, H, title)
+    scale = (span - gap * 2) / total
+    # left (or top) nodes: need; right (or bottom) nodes: finish
+    a_pos, pos = {}, v_top
+    for k in needs:
+        a_pos[k] = pos
+        node(d, u[0], pos, pos + need_n[k] * scale, thick, horizontal, "ink2")
+        pos += need_n[k] * scale + gap
+    b_pos, pos = {}, v_top
+    for k in FIN_ORDER:
+        b_pos[k] = pos
+        fill, _ = FIN_FILL[k]
+        node(d, u[1], pos, pos + fin_n[k] * scale, thick, horizontal, fill)
+        pos += fin_n[k] * scale + gap
+    a_cur, b_cur = dict(a_pos), dict(b_pos)
+    for a in needs:
+        for b in FIN_ORDER:
+            v = flows.get((a, b), 0)
+            if not v:
+                continue
+            h = v * scale
+            fill, op = FIN_FILL[b]
+            band(d, a_cur[a], a_cur[a] + h, b_cur[b], b_cur[b] + h, u[0] + thick, u[1],
+                 horizontal, fill, 0.5 if b == "ft" else 0.25 * op + 0.1)
+            a_cur[a] += h
+            b_cur[b] += h
+    if wide:
+        d.text(24, 28, f"Mid-game races, NBA and WNBA ({n(total)})", size=s + 3, weight="600")
+        d.text(24, 50, "Left: points the winner still needed before its final trip. "
+               "Right: how it finished.", size=s, fill="ink2")
+        d.text(u[0], 92, "Needed", size=s + 1, weight="600", anchor="end")
+        d.text(u[1] + thick, 92, "Finished on", size=s + 1, weight="600", anchor="end")
+        for k in needs:
+            mid = a_pos[k] + need_n[k] * scale / 2
+            d.text(u[0] - 10, mid + 5, f"{k} point{'s' if k != '1' else ''}: {n(need_n[k])}",
+                   size=s, anchor="end", weight="600")
+        for k in FIN_ORDER:
+            mid = b_pos[k] + fin_n[k] * scale / 2
+            d.text(u[1] + thick + 10, mid + 5, f"{FIN_NAME[k]}: {n(fin_n[k])}", size=s,
+                   fill="accent" if k == "ft" else "ink", weight="600")
+        d.text(24, H - 30, "Free throws end " + ", ".join(
+            f"{pct(ft_from[k] / need_n[k], 0)} of races needing {k}" for k in needs) + ".",
+            size=s, fill="ink2")
+        d.text(24, H - 12, "A team that needs 3 or more ends on a free throw only after an "
+               "and-one, or on three shots from a fouled three.", size=s, fill="ink3")
+    else:
+        d.text(16, 24, f"Mid-game races, NBA and WNBA", size=s + 2, weight="600")
+        d.text(16, 42, f"({n(total)}): needed, then finished on", size=s, fill="ink2")
+        for k in needs:
+            mid = a_pos[k] + need_n[k] * scale / 2
+            d.text(mid, u[0] - 10, f"need {k}", size=s, anchor="middle", weight="600")
+        for k in FIN_ORDER:
+            mid = b_pos[k] + fin_n[k] * scale / 2
+            short = {"ft": "FT", "two": "two", "three": "three"}[k]
+            d.text(mid, u[1] + thick + 18, short, size=s, anchor="middle", weight="600",
+                   fill="accent" if k == "ft" else "ink")
+        lines = [f"Free throws end {pct(ft_from['1'] / need_n['1'], 0)} of races",
+                 f"needing 1, {pct(ft_from['2'] / need_n['2'], 0)} needing 2, and "
+                 f"{pct(ft_from['3+'] / need_n['3+'], 0)}",
+                 "needing 3 or more (an and-one, or a fouled three).",
+                 f"Totals: {n(fin_n['ft'])} free throws, {n(fin_n['two'])} twos,",
+                 f"{n(fin_n['three'])} threes."]
+        for j, line in enumerate(lines):
+            d.text(16, u[1] + thick + 50 + j * (s + 6), line, size=s, fill="ink2")
+    return d
+
+
 BUILDERS = {"dg1_one_game": dg_game, "dg2_three_answers": dg_tiers,
-            "dg3_race_step": dg_step}
+            "dg3_race_step": dg_step, "dg4_every_finish": dg_finishes,
+            "dg5_need_flow": dg_need}
 
 
 def main() -> int:

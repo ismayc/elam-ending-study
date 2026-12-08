@@ -46,6 +46,11 @@ TABLES = [
     ("endgame_by_margin.csv", "endgame_by_margin_r.csv", ["league", "margin"]),
     ("sensitivity.csv", "sensitivity_r.csv", ["trigger_secs", "margin", "league", "season_type"]),
     ("intervals.csv", "intervals_r.csv", ["metric", "league", "season_type"]),
+    ("final_point_games.csv", "final_point_games_r.csv", ["source", "gameId", "race_period"]),
+    ("final_point_summary.csv", "final_point_summary_r.csv",
+     ["source", "league", "season_type", "window"]),
+    ("final_point_need.csv", "final_point_need_r.csv", ["source", "league", "need", "finish"]),
+    ("final_point_by_clock.csv", "final_point_by_clock_r.csv", ["league", "clock_bin"]),
 ]
 EVENT_COLS = ["actionNumber", "period", "secs_left", "teamId", "location", "actionType",
               "subType", "description", "score_h", "score_a", "dead_ball", "feed"]

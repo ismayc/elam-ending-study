@@ -12,6 +12,10 @@ Figures:
   fig2_leader_margin_py   tier 2: leader's win rate, clock (real) against Elam (model)
   fig3_calibration_py     tier 2: predicted against observed on mid-game races
   fig4_minutes_margin_py  tier 3: real minutes for the last 2:00, by margin at 2:00
+  fig5_prior_check_py     final point: free-throw share by source and league,
+                          against Chester's 25% guess (final_point_summary.csv)
+  fig6_ft_by_clock_py     final point: replay free-throw share by time left when
+                          the target is reached (final_point_by_clock.csv)
 
 Run:  python python/08_story_figures.py
 """
@@ -30,6 +34,8 @@ LEAGUES = {"nba": "NBA", "wnba": "WNBA"}
 COLORS = {"nba": "#2a78d6", "wnba": "#eb6834"}
 LIGHT = {"nba": "#8db8ea", "wnba": "#f3a77f"}
 GREY = "#898781"
+# Interval bands, under half opaque so a band never hides a mark.
+BAND = {"nba": "rgba(42,120,214,0.18)", "wnba": "rgba(235,104,52,0.18)"}
 
 
 def base_layout(title: str, xtitle: str, ytitle: str, height: int = 420) -> dict:
@@ -124,6 +130,113 @@ def fig_minutes(m: pl.DataFrame, summ: pl.DataFrame) -> go.Figure:
     return f
 
 
+PRIOR = 25.0  # Chester's guess (December 6, 2026): at least 25% end on a free throw
+# Short labels (each bin named by its upper edge) so famplot prints all six
+# at 390px: "<1:00" is the bin from 1:00 down to 0:30.
+CLOCK_LABELS = {"4": "2:00+", "3": "<2:00", "2": "<1:30", "1": "<1:00",
+                "0": "<0:30", "ot": "OT"}
+
+
+def fig_prior(s: pl.DataFrame) -> go.Figure:
+    """Free-throw share of final points, one row per source and league, with
+    95% Wilson intervals, against Chester's 25% guess."""
+    # Short row labels so the plot keeps its width at 390px; the caption
+    # says early is 1:00 or more left in Q4 and late is the final minute.
+    rows = [("mid_game", "all", "mid-game"),
+            ("replay", "q4_before_last_minute", "replay, early"),
+            ("replay", "q4_last_minute", "replay, late")]
+    f = go.Figure()
+    cats = []
+    for src, window, label in rows:
+        for lg, name in LEAGUES.items():
+            cats.append(f"{name} {label}")
+    for lg, name in LEAGUES.items():
+        xs, ys, lo, hi, cd = [], [], [], [], []
+        for src, window, label in rows:
+            r = s.filter((pl.col("source") == src) & (pl.col("league") == lg)
+                         & (pl.col("season_type") == "all")
+                         & (pl.col("window") == window)).row(0, named=True)
+            xs.append(r["ft_share"] * 100)
+            ys.append(f"{name} {label}")
+            lo.append((r["ft_share"] - r["ft_lo"]) * 100)
+            hi.append((r["ft_hi"] - r["ft_share"]) * 100)
+            cd.append([r["ft"], r["races"], r["ft_lo"] * 100, r["ft_hi"] * 100])
+        f.add_trace(go.Scatter(
+            x=xs, y=ys, mode="markers", name=name, marker=dict(size=10, color=COLORS[lg]),
+            error_x=dict(type="data", symmetric=False, array=hi, arrayminus=lo),
+            customdata=cd,
+            hovertemplate="%{y}: %{x:.1f}% (%{customdata[0]:,} of %{customdata[1]:,}; "
+                          "95% interval %{customdata[2]:.1f} to %{customdata[3]:.1f})"
+                          "<extra></extra>"))
+    f.add_trace(go.Scatter(x=[PRIOR, PRIOR], y=[cats[0], cats[-1]], mode="lines",
+                           name="The 25% guess",
+                           line=dict(color=GREY, dash="dash", width=1.5), hoverinfo="skip"))
+    f.update_layout(**base_layout("How often the winning point is a free throw",
+                                  "Final point on a free throw (%, 95% interval)", "",
+                                  height=440))
+    f.update_layout(margin=dict(l=130, r=30, t=60, b=60))
+    f.update_yaxes(type="category", categoryorder="array", categoryarray=cats[::-1])
+    f.update_xaxes(range=[0, 65])
+    return f
+
+
+def fig_clock(c: pl.DataFrame, s: pl.DataFrame) -> go.Figure:
+    """Replay free-throw share by when the target was reached, per league, with
+    a 95% Wilson band; each league's mid-game share as a dashed reference."""
+    order = ["4", "3", "2", "1", "0", "ot"]
+    f = go.Figure()
+    xcats = [CLOCK_LABELS[b] for b in order]
+    for lg, name in LEAGUES.items():
+        rows = c.filter(pl.col("league") == lg)
+        by = {r["clock_bin"]: r for r in rows.iter_rows(named=True)}
+        # Overtime does not follow the last 30 seconds in time, so it stands
+        # apart as one point with its own interval, not joined to the line.
+        keep = [b for b in order if b in by and b != "ot"]
+        x = [CLOCK_LABELS[b] for b in keep]
+        f.add_trace(go.Scatter(x=x, y=[by[b]["ft_lo"] * 100 for b in keep], mode="lines",
+                               line=dict(width=0, color=LIGHT[lg]), showlegend=False,
+                               hoverinfo="skip"))
+        f.add_trace(go.Scatter(x=x, y=[by[b]["ft_hi"] * 100 for b in keep], mode="lines",
+                               line=dict(width=0, color=LIGHT[lg]), fill="tonexty",
+                               fillcolor=BAND[lg], showlegend=False,
+                               hoverinfo="skip"))
+        f.add_trace(go.Scatter(
+            x=x, y=[by[b]["ft_share"] * 100 for b in keep], mode="lines+markers",
+            name=f"{name}, replay", line=dict(color=COLORS[lg]),
+            marker=dict(size=8, color=COLORS[lg]),
+            customdata=[[by[b]["ft"], by[b]["races"]] for b in keep],
+            hovertemplate=f"{name}, %{{x}} left: %{{y:.1f}}% "
+                          f"(%{{customdata[0]}} of %{{customdata[1]}} games)<extra></extra>"))
+        if "ot" in by:
+            ot = by["ot"]
+            f.add_trace(go.Scatter(
+                x=[CLOCK_LABELS["ot"]], y=[ot["ft_share"] * 100], mode="markers",
+                showlegend=False, marker=dict(size=8, color=COLORS[lg]),
+                error_y=dict(type="data", symmetric=False,
+                             array=[(ot["ft_hi"] - ot["ft_share"]) * 100],
+                             arrayminus=[(ot["ft_share"] - ot["ft_lo"]) * 100]),
+                customdata=[[ot["ft"], ot["races"]]],
+                hovertemplate=f"{name}, overtime: %{{y:.1f}}% "
+                              f"(%{{customdata[0]}} of %{{customdata[1]}} games)<extra></extra>"))
+    for lg, name in LEAGUES.items():
+        mg = s.filter((pl.col("source") == "mid_game") & (pl.col("league") == lg)
+                      & (pl.col("season_type") == "all") & (pl.col("window") == "all")
+                      )["ft_share"].item() * 100
+        f.add_trace(go.Scatter(x=[xcats[0], xcats[-1]], y=[mg, mg], mode="lines",
+                               name=f"{name}, mid-game races",
+                               line=dict(color=COLORS[lg], dash="dash", width=1),
+                               hovertemplate=f"{name} mid-game races: {mg:.1f}%<extra></extra>"))
+    f.add_trace(go.Scatter(x=[xcats[0], xcats[-1]], y=[PRIOR, PRIOR], mode="lines",
+                           name="The 25% guess",
+                           line=dict(color=GREY, dash="dash", width=1.5), hoverinfo="skip"))
+    f.update_layout(**base_layout("Free-throw finishes pile up only when the clock matters",
+                                  "Time left in Q4 when the target is reached (30-second bins)",
+                                  "Final point on a free throw (%)", height=460))
+    f.update_xaxes(type="category", categoryorder="array", categoryarray=xcats)
+    f.update_yaxes(range=[0, 75])
+    return f
+
+
 def main() -> None:
     FIG.mkdir(exist_ok=True)
     figs = {
@@ -135,6 +248,10 @@ def main() -> None:
         "fig4_minutes_margin_py": fig_minutes(pl.read_csv(OUT / "endgame_by_margin.csv",
                                                           schema_overrides={"margin": pl.Utf8}),
                                               pl.read_csv(OUT / "endgame_summary.csv")),
+        "fig5_prior_check_py": fig_prior(pl.read_csv(OUT / "final_point_summary.csv")),
+        "fig6_ft_by_clock_py": fig_clock(
+            pl.read_csv(OUT / "final_point_by_clock.csv", schema_overrides={"clock_bin": pl.Utf8}),
+            pl.read_csv(OUT / "final_point_summary.csv")),
     }
     for name, fig in figs.items():
         fig.write_html(FIG / f"{name}.html", include_plotlyjs="cdn")

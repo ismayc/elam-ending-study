@@ -36,6 +36,10 @@ $PY -I python/10_sensitivity.py --check | tail -1
 $PY -I python/11_intervals.py --check | tail -1
 
 echo
+echo "=== final point: free-throw finishes reproduce ==="
+$PY -I python/14_final_point.py --check | tail -1
+
+echo
 echo "=== reconciliation: R from the raw inputs vs Python, every table ==="
 # R builds its own event and game tables from the raw files, then every
 # tier from those (about 5 minutes).
@@ -46,6 +50,7 @@ Rscript R/05_race_model.R >/dev/null
 Rscript R/06_endgame_audit.R >/dev/null
 Rscript R/10_sensitivity.R >/dev/null
 Rscript R/11_intervals.R >/dev/null
+Rscript R/14_final_point.R >/dev/null
 $PY -I python/03_reconcile.py | tail -1
 
 echo

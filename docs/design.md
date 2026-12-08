@@ -147,3 +147,61 @@ error.
   at or above it plus the game time that ran since. Spans shorter than the
   game time or longer than an hour are feed faults and are left empty (3
   games).
+
+## The final point (added December 8, 2026)
+
+Question (Chester, December 6, 2026): in an Elam ending, how often is the
+winning point a free throw? His prior: at least 25%.
+`python/14_final_point.py`, mirrored in `R/14_final_point.R`.
+
+**Sources.** Two kinds of real race to a target, both NBA and WNBA:
+
+- **Replay:** the 3,005 games the tier 1 replay decides. These minutes were
+  played to the clock, so fouling to stop it is in the data.
+- **Mid-game races:** the 9,092 tier 2 calibration races (first dead ball
+  under 6:00 of Q2 and of Q3, target leader + 8). Nobody fouls to stop the
+  clock there, so they are the cleanest real races the data holds.
+  Unverified: the team-foul bonus is likely off for part of many of these
+  races and on through most of a real Elam ending, which would push a real
+  ending toward more free throws. Counting each team's fouls in the period
+  at every race start would check it.
+
+**Definitions.**
+
+- The final instant is the clock instant (period and clock reading) of the
+  first event that puts a team at or past the target.
+- Need is the target minus the winner's score at the last event before
+  that instant: 1, 2, or 3+.
+- The finish is read from the winner's scoring at that instant, not from
+  one row. V3 can log an and-one's free throw before its basket with both
+  points stamped on the free throw (0022301112, 0022500244), and can stamp
+  two technical free throws on one row (0022400439). If the winner made a
+  field goal there worth at least the need (3 when the description says
+  "3PT", else 2), the basket ended it and the and-one free throw is never
+  taken; otherwise a free throw did. "3PT" in the description matches a
+  three-point jump in the running score on every made shot in both feeds
+  except 43 rows with score-stamp faults (December 8, 2026).
+- Overshoot is points past the target: the basket's value minus the need,
+  or 0 for a free throw.
+- Replay windows: target reached in Q4 with 1:00 or more left, in Q4's last
+  minute, or in overtime. The clock table uses 30-second bins for the last
+  2:00 and one bin for 2:00 to 4:00 (few games reach the target that early).
+
+**Checks.** `--check` and `03_reconcile.py` each failed on one injected cell
+in `final_point_summary.csv` and passed after the restore (December 8, 2026).
+A second method rebuilt every running score from the shot rows (2 or 3 per
+made shot, 1 per free throw without "MISS", a basket placed before free
+throws at the same instant) instead of the feed's score stamps. It agreed on
+12,093 of 12,097 races: mid-game free-throw share 17.99% against 18.01%,
+replay 34.61% against 34.58%. The four differences are score-stamp faults.
+
+**Real Elam games: not in the study yet.** TBT box scores on
+tbt.prestosports.com carry full play-by-play with an "Elam Ending" period
+for 2024 (63 games), 2025 (60), and 2026 (21); earlier seasons are not
+hosted. The site's Terms of Use (last updated February 13, 2026) forbid
+using "any robot, spider, or other automatic device" to access it without
+prior written consent, so nothing was harvested. CEBL statistics come from
+an API that refuses requests without the site's key. Chester decided on
+December 8, 2026 to ask both for written consent; either joins the study if
+it says yes. NBA All-Star target-score games are excluded by Chester's
+decision (December 8, 2026): exhibitions, not competitive play.

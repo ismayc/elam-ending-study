@@ -13,7 +13,8 @@ a median of 10.2 real minutes. How many winners it would change, this data
 cannot pin down: a literal replay of the real play-by-play changes 3.0% of
 NBA regular-season games, and treating the Elam ending as independent of
 the real one changes 14.5%. In the replay, the changes fall on games that
-were close at the trigger.
+were close at the trigger. And the winning point would seldom be a free
+throw: 18.0% of real races to a target with no clock to stop end on one.
 
 <div class="tiles">
 <div class="tile"><div class="label">Winners changed, literal replay</div>
@@ -184,6 +185,61 @@ estimate how long an Elam ending itself would take: shooting fouls, bonus
 free throws, timeouts, and reviews would remain.
 
 {{fig:fig4_minutes_margin_py|Median real minutes for the last two minutes of the fourth quarter, by the margin with 2:00 left, regular season and playoffs together. The dashed lines are each league's neutral two minutes (the third quarter from 6:00 to 4:00); the solid line is two minutes of game time.}}
+
+<div class="eyebrow beat">The final point</div>
+
+## How often does a free throw end it?
+
+Under the rule a game ends on the point that reaches the target, so a
+natural question is what kind of point that is. The guess going in was at
+least 25% free throws: late fouls, bonus free throws, and a team that
+needs just one point.
+
+Two kinds of real race answer it. The 9,092 mid-game races that checked
+the race model are races to leader + 8 that nobody plays to the clock. In
+them the final point is a free throw 18.0% of the time (1,637 races; 95%
+interval 17.2% to 18.8%): 17.7% in the NBA and 19.2% in the WNBA. The
+literal replay's 3,005 decided games give 34.6% (32.9% to 36.3%), but that
+number is mostly the clock talking.
+
+{{svg:dg4_every_finish|Every race to the target as 100 squares, colored by the kind of point that ended it, NBA and WNBA together. The dashed outline holds the first 25 squares, the guess going in. Mid-game races, played with no clock to stop, end on a free throw 18 times in 100. In the replay, games whose target is reached before the final minute do about the same; games reached in the final minute, when trailing teams foul to stop the clock, end on one nearly half the time.}}
+
+Split the replay by when the target was reached and the free-throw share
+sits near the mid-game level until the last minute: 21.2% with a minute or
+more left (19.0% to 23.5%). In the final minute it jumps to 46.8% (44.4% to
+49.3%), and in the last 30 seconds to 61.3%. Those are the minutes when a
+trailing team fouls on purpose to stop the clock, the behavior the rule
+exists to remove. Replay games that reach the target in overtime end on a
+free throw 15.9% of the time, though only 138 do.
+
+{{fig:fig6_ft_by_clock_py|Free-throw share of the final point in the literal replay, by the time left in the fourth quarter when the target is reached. Shaded bands are 95% intervals; dashed lines are each league's mid-game races and the 25% guess. Overtime stands apart, with its own interval. The NBA share is flat until the final minute and then climbs, as clock-stopping fouls take over; the WNBA share starts to rise a little earlier, inside wide intervals.}}
+
+What the winner still needs before its final trip to score shapes the
+answer. A team that needs one point can end the game on a single free
+throw, and in the mid-game races 21.7% of those finish that way, against
+15.4% of teams that need two and 14.2% that need three or more, who need
+an and-one or a fouled three.
+
+{{svg:dg5_need_flow|The mid-game races traced from the points the winner still needed before its final trip to how it finished. Bands are counts of races. Teams needing one point end on a free throw most often, but even there field goals end most races.}}
+
+So the guess is too high for the cleanest evidence in this data. The
+mid-game races, the only races with no clock to stop at all, sit below 25%
+in both leagues, intervals included, and so does the NBA replay before the
+final minute. The WNBA replay is the exception worth watching: with a
+minute or more left its share is 30.5%, though the interval, 24.8% to
+36.8%, rests on 220 games.
+
+{{fig:fig5_prior_check_py|Free-throw share of the final point by source and league, with 95% intervals, against the 25% guess (dashed). Replay early means the target was reached with 1:00 or more left in the fourth quarter; late means the final minute. Both mid-game estimates and the NBA early replay sit below the guess; the WNBA early replay straddles it; the late replay, driven by clock-stopping fouls, sits far above it.}}
+
+The real test is a real Elam ending. The Basketball Tournament (TBT) posts
+full play-by-play with an Elam period for 2024 to 2026, but its site terms
+forbid automated collection without written consent, and the Canadian Elite
+Basketball League's statistics sit behind a key. Either one, with
+permission, would replace these proxies with games played to a target from
+the start. Real Elam endings may also differ in ways these races cannot
+show: the team-foul bonus is likely on for more of a real ending than of a
+mid-game race, which may push the share up (unverified here), and defenses
+facing a team that needs one point may play differently.
 
 <div class="eyebrow beat">Limits</div>
 
