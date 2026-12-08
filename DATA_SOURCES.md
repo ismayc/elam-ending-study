@@ -14,8 +14,8 @@ rule the playoff-series and contract-year studies follow.
 | NBA liveData play-by-play, regular season (second feed) | same bucket, cached by playbyplay-study | as above | no | no | October 2026 | `../playbyplay-study/data/pbpstats_live/pbp/live_*.json` |
 | LeagueGameLog team-game finals, all eleven league-seasons plus WNBA 2026 playoffs | https://stats.nba.com/stats/leaguegamelog (harvested by playoff-series-study) | unverified: NBA.com terms of use | no | no | October 2026 | `../playoff-series-study/data/raw/gamelogs/*_{rs,po}.csv` |
 | pbpstats possession tables, same six regular seasons | built by playbyplay-study with the `pbpstats` library | `pbpstats` library: MIT (unverified for this note); data as above | no | no | October 2026 | `../playbyplay-study/data/possessions/*.parquet` |
-| TBT play-by-play, 2024 to 2026 (144 games listed) | https://tbt.prestosports.com/sports/mbkb/2025/schedule | Terms of Use, February 13, 2026: "Use any robot, spider, or other automatic device, process, or means to access the Site for any purpose" is prohibited without "our prior written consent"; personal, non-commercial use only | no | no | not retrieved: consent request drafted December 8, 2026 | none |
-| CEBL play-by-play | https://www.cebl.ca/games (data from api.data.cebl.ca) | unverified: the API answers "Unauthorized" without the site's key | no | no | not retrieved: access request drafted December 8, 2026 | none |
+| TBT play-by-play, 2024 to 2026 (144 games listed) | https://tbt.prestosports.com/sports/mbkb/2025/schedule | Terms of Use, February 13, 2026: "Use any robot, spider, or other automatic device, process, or means to access the Site for any purpose" is prohibited without "our prior written consent"; personal, non-commercial use only | no | no | not retrieved: consent requested by email December 8, 2026, no answer yet | none |
+| CEBL play-by-play | https://www.cebl.ca/games (data from api.data.cebl.ca) | unverified: the API answers "Unauthorized" without the site's key | no | no | not retrieved: access requested by email December 8, 2026, no answer yet | none |
 
 ## Notes
 

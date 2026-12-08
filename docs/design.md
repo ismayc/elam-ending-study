@@ -202,6 +202,6 @@ hosted. The site's Terms of Use (last updated February 13, 2026) forbid
 using "any robot, spider, or other automatic device" to access it without
 prior written consent, so nothing was harvested. CEBL statistics come from
 an API that refuses requests without the site's key. Chester decided on
-December 8, 2026 to ask both for written consent; either joins the study if
-it says yes. NBA All-Star target-score games are excluded by Chester's
+December 8, 2026 to ask both for written consent, and both requests were
+emailed that day; either joins the study if it says yes. NBA All-Star target-score games are excluded by Chester's
 decision (December 8, 2026): exhibitions, not competitive play.
