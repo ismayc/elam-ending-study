@@ -52,6 +52,9 @@ TABLES = [
     ("final_point_need.csv", "final_point_need_r.csv", ["source", "league", "need", "finish"]),
     ("final_point_by_clock.csv", "final_point_by_clock_r.csv", ["league", "clock_bin"]),
     ("tbt_catalogue.csv", "tbt_catalogue_r.csv", ["row"]),
+    ("tbt_games.csv", "tbt_games_r.csv", ["game_id"]),
+    ("tbt_final_point_summary.csv", "tbt_final_point_summary_r.csv", ["source", "scope"]),
+    ("tbt_final_point_need.csv", "tbt_final_point_need_r.csv", ["need", "finish"]),
 ]
 EVENT_COLS = ["actionNumber", "period", "secs_left", "teamId", "location", "actionType",
               "subType", "description", "score_h", "score_a", "dead_ball", "feed"]

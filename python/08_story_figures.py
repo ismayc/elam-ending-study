@@ -16,6 +16,8 @@ Figures:
                           against Chester's 25% guess (final_point_summary.csv)
   fig6_ft_by_clock_py     final point: replay free-throw share by time left when
                           the target is reached (final_point_by_clock.csv)
+  fig7_tbt_by_year_py     final point: TBT's real Elam endings, free-throw share
+                          by year (tbt_final_point_summary.csv)
 
 Run:  python python/08_story_figures.py
 """
@@ -36,6 +38,7 @@ LIGHT = {"nba": "#8db8ea", "wnba": "#f3a77f"}
 GREY = "#898781"
 # Interval bands, under half opaque so a band never hides a mark.
 BAND = {"nba": "rgba(42,120,214,0.18)", "wnba": "rgba(235,104,52,0.18)"}
+TBT_COLOR = "#2f8f5b"  # TBT's real games, apart from both leagues' colors
 
 
 def base_layout(title: str, xtitle: str, ytitle: str, height: int = 420) -> dict:
@@ -137,19 +140,33 @@ CLOCK_LABELS = {"4": "2:00+", "3": "<2:00", "2": "<1:30", "1": "<1:00",
                 "0": "<0:30", "ot": "OT"}
 
 
-def fig_prior(s: pl.DataFrame) -> go.Figure:
+def fig_prior(s: pl.DataFrame, tbt: pl.DataFrame) -> go.Figure:
     """Free-throw share of final points, one row per source and league, with
-    95% Wilson intervals, against Chester's 25% guess."""
+    95% Wilson intervals, against Chester's 25% guess. TBT's real endings
+    (all years, and the play-by-play years alone) are the top rows."""
     # Short row labels so the plot keeps its width at 390px; the caption
     # says early is 1:00 or more left in Q4 and late is the final minute.
     rows = [("mid_game", "all", "mid-game"),
             ("replay", "q4_before_last_minute", "replay, early"),
             ("replay", "q4_last_minute", "replay, late")]
     f = go.Figure()
-    cats = []
+    tbt_rows = [("tbt", "TBT, all games"), ("tbt_pbp", "TBT, 2024-26")]
+    cats = [label for _, label in tbt_rows]
     for src, window, label in rows:
         for lg, name in LEAGUES.items():
             cats.append(f"{name} {label}")
+    t = [tbt.filter((pl.col("source") == src) & (pl.col("scope") == "all")).row(0, named=True)
+         for src, _ in tbt_rows]
+    f.add_trace(go.Scatter(
+        x=[r["ft_share"] * 100 for r in t], y=[label for _, label in tbt_rows], mode="markers",
+        name="TBT, real games", marker=dict(size=11, color=TBT_COLOR, symbol="diamond"),
+        error_x=dict(type="data", symmetric=False,
+                     array=[(r["ft_hi"] - r["ft_share"]) * 100 for r in t],
+                     arrayminus=[(r["ft_share"] - r["ft_lo"]) * 100 for r in t]),
+        customdata=[[r["ft"], r["races"], r["ft_lo"] * 100, r["ft_hi"] * 100] for r in t],
+        hovertemplate="%{y}: %{x:.1f}% (%{customdata[0]:,} of %{customdata[1]:,}; "
+                      "95% interval %{customdata[2]:.1f} to %{customdata[3]:.1f})"
+                      "<extra></extra>"))
     for lg, name in LEAGUES.items():
         xs, ys, lo, hi, cd = [], [], [], [], []
         for src, window, label in rows:
@@ -173,10 +190,43 @@ def fig_prior(s: pl.DataFrame) -> go.Figure:
                            line=dict(color=GREY, dash="dash", width=1.5), hoverinfo="skip"))
     f.update_layout(**base_layout("How often the winning point is a free throw",
                                   "Final point on a free throw (%, 95% interval)", "",
-                                  height=440))
+                                  height=500))
     f.update_layout(margin=dict(l=130, r=30, t=60, b=60))
     f.update_yaxes(type="category", categoryorder="array", categoryarray=cats[::-1])
     f.update_xaxes(range=[0, 65])
+    return f
+
+
+def fig_tbt_year(t: pl.DataFrame) -> go.Figure:
+    """TBT's free-throw share of final points by year, 2017 to 2026, with 95%
+    Wilson intervals, the pooled share, and the 25% guess."""
+    rows = t.filter((pl.col("source") == "tbt") & (pl.col("scope") != "all")).sort("scope")
+    pooled = t.filter((pl.col("source") == "tbt") & (pl.col("scope") == "all")).row(0, named=True)
+    # Two-digit years ("'17") so all ten fit at 390px.
+    x = [f"'{y[2:]}" for y in rows["scope"].to_list()]
+    f = go.Figure()
+    f.add_trace(go.Scatter(
+        x=x, y=(rows["ft_share"] * 100).to_list(), mode="markers", name="TBT, one year",
+        marker=dict(size=10, color=TBT_COLOR),
+        error_y=dict(type="data", symmetric=False,
+                     array=((rows["ft_hi"] - rows["ft_share"]) * 100).to_list(),
+                     arrayminus=((rows["ft_share"] - rows["ft_lo"]) * 100).to_list()),
+        customdata=list(zip(rows["scope"].to_list(), rows["ft"].to_list(), rows["races"].to_list())),
+        hovertemplate="%{customdata[0]}: %{y:.1f}% (%{customdata[1]} of %{customdata[2]} games)"
+                      "<extra></extra>"))
+    p = pooled["ft_share"] * 100
+    f.add_trace(go.Scatter(x=[x[0], x[-1]], y=[p, p], mode="lines",
+                           name=f"All years, {p:.1f}%",
+                           line=dict(color=TBT_COLOR, dash="dash", width=1.5),
+                           hovertemplate=f"All years: {p:.1f}% ({pooled['ft']} of "
+                                         f"{pooled['races']} games)<extra></extra>"))
+    f.add_trace(go.Scatter(x=[x[0], x[-1]], y=[PRIOR, PRIOR], mode="lines",
+                           name="The 25% guess",
+                           line=dict(color=GREY, dash="dash", width=1.5), hoverinfo="skip"))
+    f.update_layout(**base_layout("TBT: how often a free throw wins it, by year",
+                                  "Year", "Final point on a free throw (%, 95% interval)"))
+    f.update_xaxes(type="category", categoryorder="array", categoryarray=x)
+    f.update_yaxes(range=[0, 55])
     return f
 
 
@@ -239,6 +289,7 @@ def fig_clock(c: pl.DataFrame, s: pl.DataFrame) -> go.Figure:
 
 def main() -> None:
     FIG.mkdir(exist_ok=True)
+    tbt = pl.read_csv(OUT / "tbt_final_point_summary.csv", schema_overrides={"scope": pl.Utf8})
     figs = {
         "fig1_replay_margin_py": fig_replay(pl.read_csv(OUT / "replay_by_margin.csv",
                                                         schema_overrides={"margin": pl.Utf8})),
@@ -248,7 +299,8 @@ def main() -> None:
         "fig4_minutes_margin_py": fig_minutes(pl.read_csv(OUT / "endgame_by_margin.csv",
                                                           schema_overrides={"margin": pl.Utf8}),
                                               pl.read_csv(OUT / "endgame_summary.csv")),
-        "fig5_prior_check_py": fig_prior(pl.read_csv(OUT / "final_point_summary.csv")),
+        "fig5_prior_check_py": fig_prior(pl.read_csv(OUT / "final_point_summary.csv"), tbt),
+        "fig7_tbt_by_year_py": fig_tbt_year(tbt),
         "fig6_ft_by_clock_py": fig_clock(
             pl.read_csv(OUT / "final_point_by_clock.csv", schema_overrides={"clock_bin": pl.Utf8}),
             pl.read_csv(OUT / "final_point_summary.csv")),

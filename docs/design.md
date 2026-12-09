@@ -225,6 +225,23 @@ that day:
   are three; every made two (lay-up, dunk, floater, jumper, tip-in,
   goaltending, and the rest) is two. A spelling the table does not know
   stops the import.
-- The catalogue was read from a PDF export; when TBT sends the
-  spreadsheet itself, the import switches to it after a row-by-row diff.
+- The catalogue was read from a PDF export. Later on December 9 Freddy
+  sent the sheet as CSV and Excel, TBT rows only, and wrote that he would
+  not make an assumption on the CEBL data, so the CEBL rows stay held out.
+  The CSV agreed with the PDF parse on all 505 rows and every field. Two
+  dates are typos in both, corrected openly by `DATE_FIXES`: row 402 reads
+  7/23/22 under TBT 2023, and row 543 reads 7/24/24 between rows dated
+  7/29/24 and 7/30/24 (TBT's play-by-play page for the game is dated July
+  29, 2024). The import stays on the PDF (R reads the
+  PDF on its own, so the two implementations stay independent) and the CSV
+  became a gate in `15_tbt_catalogue.py --check`: a disagreement on any row
+  or field fails it (proved by changing one shot type in a scratch copy).
+  This replaces the earlier plan to switch the import to the spreadsheet.
+- Play-by-play target: the page header's "Target Score" when present
+  (2025, 2026), checked against the Elam-start leader + 8; in 2024 pages,
+  which have none, leader + 8 at the first dead ball at or under 4:00 of
+  the fourth quarter (or the start of the Elam period table). A game whose
+  target fails the checks (winner's final reaches it and the loser's does
+  not, no winner scoring after it, overshoot 0 to 2) is listed as
+  `target_unclear`, keeps the catalogue's finish, and adds no need row.
 

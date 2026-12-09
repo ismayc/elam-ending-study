@@ -77,6 +77,11 @@ python python/05_race_model.py      # tier 2
 python python/06_endgame_audit.py   # tier 3
 python python/10_sensitivity.py     # tiers 1 and 2 under nearby rules
 python python/11_intervals.py       # 95% intervals, resampling games
+python python/14_final_point.py     # final point: NBA and WNBA races
+python python/15_tbt_catalogue.py   # TBT's Elam Ending catalogue (PDF from TBT)
+python python/12_fetch_tbt.py       # TBT 2024-26 play-by-play pages (slow, resumable)
+python python/13_tbt_import.py      # TBT play-by-play: targets and final points
+python python/16_tbt_final_point.py # final point: TBT's real Elam endings
 python python/07_report.py          # this README's results
 python python/08_story_figures.py   # page figures
 bash run_checks.sh                  # every gate, including the R reconcile
@@ -85,13 +90,16 @@ bash run_checks.sh                  # every gate, including the R reconcile
 The R pipeline is independent: `R/01_import.R` reads the same raw files
 (play-by-play, liveData, game logs) and builds its own event and game
 tables, and `R/04_possessions.R`, `R/02_replay.R`, `R/05_race_model.R`,
-`R/06_endgame_audit.R`, `R/10_sensitivity.R`, and `R/11_intervals.R` read
-only R-built tables. `python/03_reconcile.py` compares the two event tables
-and 15 output tables: exact for text and counts, within 1e-9 for rates and
+`R/06_endgame_audit.R`, `R/10_sensitivity.R`, `R/11_intervals.R`,
+`R/14_final_point.R`, and `R/16_tbt_final_point.R` read only R-built tables.
+`R/15_tbt_catalogue.R` reads TBT's catalogue PDF and `R/13_tbt_import.R`
+the TBT play-by-play pages on their own. `python/03_reconcile.py` compares
+the two event tables and 23 output tables: exact for text and counts, within 1e-9 for rates and
 model probabilities. Bootstrap interval endpoints use random draws, which
 cannot match across languages draw for draw, so they must agree within 10%
 of the interval's width; point estimates and Wilson intervals still match
 to 1e-9.
 
-Raw play-by-play stays local (NBA.com terms); `output/` holds game-level
-derived tables only.
+Raw play-by-play stays local (NBA.com terms), and so do TBT's catalogue
+and play-by-play pages (used with TBT's written consent, December 8,
+2026); `output/` holds game-level derived tables only.

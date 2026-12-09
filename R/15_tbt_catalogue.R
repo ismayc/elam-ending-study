@@ -11,10 +11,11 @@ source(file.path("R", "elam_rules.R"))
 pdf <- file.path("data", "raw", "tbt", "elam_catalogue_2026-12-09.pdf")
 
 # Sheet quirks (December 9, 2026): NO. skips 427 to 473 and repeats 474;
-# row 402 is dated 7/23/22 under TBT 2023, a typo corrected here openly.
+# row 402 is dated 7/23/22 under TBT 2023 and row 543 7/24/24 (TBT's own
+# play-by-play page says July 29, 2024): typos corrected here openly.
 expected_missing <- 427:473
 expected_repeated <- 474L
-date_fixes <- c("402" = "2023-07-23")
+date_fixes <- c("402" = "2023-07-23", "543" = "2024-07-29")
 
 shot_map <- c(
   "free throw" = "ft",

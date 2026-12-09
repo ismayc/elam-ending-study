@@ -14,7 +14,9 @@ cannot pin down: a literal replay of the real play-by-play changes 3.0% of
 NBA regular-season games, and treating the Elam ending as independent of
 the real one changes 14.5%. In the replay, the changes fall on games that
 were close at the trigger. And the winning point would seldom be a free
-throw: 18.0% of real races to a target with no clock to stop end on one.
+throw: 18.4% of the 505 real Elam endings The Basketball Tournament has
+played since 2017 ended on one, close to the 18.0% of NBA and WNBA races to
+a target inside games.
 
 <div class="tiles">
 <div class="tile"><div class="label">Winners changed, literal replay</div>
@@ -195,14 +197,32 @@ natural question is what kind of point that is. The guess going in was at
 least 25% free throws: late fouls, bonus free throws, and a team that
 needs just one point.
 
-Two kinds of real race answer it. The 9,092 mid-game races that checked
-the race model are races to leader + 8 that nobody plays to the clock. In
-them the final point is a free throw 18.0% of the time (1,637 races; 95%
-interval 17.2% to 18.8%): 17.7% in the NBA and 19.2% in the WNBA. The
-literal replay's 3,005 decided games give 34.6% (32.9% to 36.3%), but that
-number is mostly the clock talking.
+Real Elam endings answer it. The Basketball Tournament (TBT), which has
+played the Elam Ending since 2017, keeps a catalogue of every one: the
+date, the final score, the player who hit the final shot, and the type of
+shot. TBT shared it for this study. Across 505 TBT games from 2017 to 2026,
+the winning point was a free throw in 93, or 18.4% (95% interval 15.3% to
+22.0%). Two-point baskets ended 251 games and threes 161.
 
-{{svg:dg4_every_finish|Every race to the target as 100 squares, colored by the kind of point that ended it, NBA and WNBA together. The dashed outline holds the first 25 squares, the guess going in. Mid-game races, played with no clock to stop, end on a free throw 18 times in 100. In the replay, games whose target is reached before the final minute do about the same; games reached in the final minute, when trailing teams foul to stop the clock, end on one nearly half the time.}}
+TBT's play-by-play for 2024 to 2026 checks the catalogue. In all 142 games
+where the play-by-play shows a clear target, it names the same kind of
+final shot as the catalogue. Those games give 15.5% (22 of 142; 10.5% to
+22.3%).
+
+{{svg:dg4_every_finish|Every race to the target as 100 squares, colored by the kind of point that ended it. The dashed outline holds the first 25 squares, the guess going in. TBT's real Elam endings end on a free throw 18 times in 100, and so do the NBA and WNBA races to leader + 8 inside games, played with no clock to stop. In the literal replay, games whose target is reached before the final minute do about the same; games reached in the final minute, when trailing teams foul to stop the clock, end on one nearly half the time.}}
+
+The share holds from year to year. It runs from 11.1% in 2021 to 27.0% in
+2019, and every year's interval holds the all-years figure, so the
+differences between years are about what chance alone would give.
+
+{{fig:fig7_tbt_by_year_py|Free-throw share of the final point in TBT's Elam endings by year, with 95% intervals, against the all-years share and the 25% guess (dashed lines). 2017 is TBT's Jamboree, 11 games, and 2020 has 22 games, so their intervals are the widest.}}
+
+The NBA and WNBA proxies land in the same place. The 9,092 mid-game races
+that checked the race model are races to leader + 8 that nobody plays to
+the clock. In them the final point is a free throw 18.0% of the time
+(1,637 races; 95% interval 17.2% to 18.8%): 17.7% in the NBA and 19.2% in
+the WNBA. The literal replay's 3,005 decided games give 34.6% (32.9% to
+36.3%), but that number is mostly the clock talking.
 
 Split the replay by when the target was reached and the free-throw share
 sits near the mid-game level until the last minute: 21.2% with a minute or
@@ -216,30 +236,33 @@ free throw 15.9% of the time, though only 138 do.
 
 What the winner still needs before its final trip to score shapes the
 answer. A team that needs one point can end the game on a single free
-throw, and in the mid-game races 21.7% of those finish that way, against
-15.4% of teams that need two and 14.2% that need three or more, who need
-an and-one or a fouled three.
+throw. In TBT's play-by-play, 11 of the 57 winners that needed one point
+finished at the line (19.3%), against 9 of 55 that needed two (16.4%) and
+2 of 30 that needed three or more (6.7%), who need an and-one or a fouled
+three. The mid-game races show the same order on far more races: 21.7%,
+15.4%, and 14.2%.
 
-{{svg:dg5_need_flow|The mid-game races traced from the points the winner still needed before its final trip to how it finished. Bands are counts of races. Teams needing one point end on a free throw most often, but even there field goals end most races.}}
+{{svg:dg5_need_flow|The NBA and WNBA mid-game races traced from the points the winner still needed before its final trip to how it finished. Bands are counts of races. Teams needing one point end on a free throw most often, but even there field goals end most races.}}
 
-So the guess is too high for the cleanest evidence in this data. The
-mid-game races, the only races with no clock to stop at all, sit below 25%
-in both leagues, intervals included, and so does the NBA replay before the
-final minute. The WNBA replay is the exception worth watching: with a
-minute or more left its share is 30.5%, though the interval, 24.8% to
-36.8%, rests on 220 games.
+So the guess is too high. TBT's real endings sit below 25%, interval
+included, and so do both leagues' mid-game races and the NBA replay before
+the final minute. The WNBA replay is the one estimate that reaches the
+guess: with a minute or more left its share is 30.5%, though the interval,
+24.8% to 36.8%, rests on 220 games. A worry going in was that a real
+ending, with the team-foul bonus on more often than in a mid-game race,
+might end at the line more often. TBT's games show it does not, at least
+not by enough to see.
 
-{{fig:fig5_prior_check_py|Free-throw share of the final point by source and league, with 95% intervals, against the 25% guess (dashed). Replay early means the target was reached with 1:00 or more left in the fourth quarter; late means the final minute. Both mid-game estimates and the NBA early replay sit below the guess; the WNBA early replay straddles it; the late replay, driven by clock-stopping fouls, sits far above it.}}
+{{fig:fig5_prior_check_py|Free-throw share of the final point by source, with 95% intervals, against the 25% guess (dashed). The top rows are TBT's real Elam endings: every game from 2017 to 2026 in TBT's catalogue, and the 2024 to 2026 games checked against play-by-play. Replay early means the target was reached with 1:00 or more left in the fourth quarter; late means the final minute. TBT, both mid-game estimates, and the NBA early replay sit below the guess; the WNBA early replay straddles it; the late replay, driven by clock-stopping fouls, sits far above it.}}
 
-The real test is a real Elam ending. The Basketball Tournament (TBT) posts
-full play-by-play with an Elam period for 2024 to 2026, but its site terms
-forbid automated collection without written consent, and the Canadian Elite
-Basketball League's statistics sit behind a key. Either one, with
-permission, would replace these proxies with games played to a target from
-the start. Real Elam endings may also differ in ways these races cannot
-show: the team-foul bonus is likely on for more of a real ending than of a
-mid-game race, which may push the share up (unverified here), and defenses
-facing a team that needs one point may play differently.
+TBT is not the NBA or WNBA: it is a summer tournament with its own
+rosters, and teams with a season to play may close games differently. The
+catalogue's shot types for 2017 to 2023 are TBT's own record; only 2024 to
+2026 could be checked against play-by-play. Two 2024 play-by-play logs do
+not show a target that fits the final score, so those games keep the
+catalogue's finish and add nothing to the play-by-play counts, and five
+2026 games in the catalogue have no play-by-play page. The Canadian Elite
+Basketball League, which also plays to a target, is not included.
 
 <div class="eyebrow beat">Limits</div>
 

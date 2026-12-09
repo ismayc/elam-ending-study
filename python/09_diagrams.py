@@ -442,17 +442,23 @@ def hundred(counts: list[int]) -> list[int]:
 
 
 def waffle_panels() -> list[dict]:
+    t = pl.read_csv(OUT / "tbt_final_point_summary.csv", schema_overrides={"scope": pl.Utf8}
+                    ).filter((pl.col("source") == "tbt") & (pl.col("scope") == "all")).row(0, named=True)
+    years = pl.read_csv(OUT / "tbt_catalogue.csv")["year"]
+    out = [{"head": "TBT, real Elam endings",
+            "sub": f"{years.min()} to {years.max()}, {n(t['races'])} games",
+            "races": t["races"], "share": t["ft_share"],
+            "squares": dict(zip(FIN_ORDER, hundred([t["ft"], t["two"], t["three"]])))}]
     s = pl.read_csv(OUT / "final_point_summary.csv").filter(
         (pl.col("league") == "both") & (pl.col("season_type") == "all"))
     spec = [("mid_game", "all", "Mid-game races", "no clock to stop"),
             ("replay", "q4_before_last_minute", "Replay, before 1:00", "clock barely matters"),
             ("replay", "q4_last_minute", "Replay, final minute", "fouls stop the clock")]
-    out = []
     for src, window, head, sub in spec:
         r = s.filter((pl.col("source") == src) & (pl.col("window") == window)).row(0, named=True)
         sq = hundred([r["ft"], r["two"], r["three"]])
-        out.append({"head": head, "sub": sub, "races": r["races"], "share": r["ft_share"],
-                    "squares": dict(zip(FIN_ORDER, sq))})
+        out.append({"head": head, "sub": f"{sub}, {n(r['races'])} races", "races": r["races"],
+                    "share": r["ft_share"], "squares": dict(zip(FIN_ORDER, sq))})
     return out
 
 
@@ -496,33 +502,37 @@ def dg_finishes(layout: str) -> fd.Diagram:
     legend = [(FIN_FILL[k][0], FIN_FILL[k][1], FIN_NAME[k], False) for k in FIN_ORDER]
     legend.append((None, None, f"the guess going in, {PRIOR_SQUARES} of 100", True))
     if layout == "wide":
-        W, H, s, cell, gap = 760, 400, 14, 17, 3
+        # Four panels in a 2 x 2 grid: side by side they need about 1,000 px.
+        W, s, cell, gap = 760, 14, 17, 3
+        block = 10 * (cell + gap) + 82
+        H = 112 + 2 * block
         d = fd.Diagram(W, H, title)
-        d.text(24, 28, "How each race to the target ended, NBA and WNBA, 2023-24 to 2026",
+        d.text(24, 28, "How each race to the target ended: TBT's real Elam endings and",
                size=s + 3, weight="600")
-        legend_row(d, 24, 56, s, legend[:3])
-        legend_row(d, 24, 80, s, legend[3:])
+        d.text(24, 50, "NBA and WNBA races to leader + 8, 2023-24 to 2026", size=s + 3, weight="600")
+        legend_row(d, 24, 80, s, legend)
         for i, p in enumerate(panels):
-            x = 24 + i * 250
-            d.text(x, 122, p["head"], size=s + 1, weight="600")
-            d.text(x, 140, f"{p['sub']}, {n(p['races'])} races", size=s, fill="ink3")
-            waffle(d, x + 2, 156, cell, gap, p["squares"], s)
-            d.text(x, 156 + 10 * (cell + gap) + 22, f"{p['squares']['ft']} of 100 on a free throw",
+            x, y = 24 + (i % 2) * 380, 118 + (i // 2) * block
+            d.text(x, y, p["head"], size=s + 1, weight="600")
+            d.text(x, y + 18, p["sub"], size=s, fill="ink3")
+            waffle(d, x + 2, y + 34, cell, gap, p["squares"], s)
+            d.text(x, y + 34 + 10 * (cell + gap) + 20, f"{p['squares']['ft']} of 100 on a free throw",
                    size=s, fill="accent", weight="600")
     else:
         W, s, cell, gap = 360, 13, 23, 3
         block = 10 * (cell + gap) + 84
-        H = 112 + 3 * block
+        H = 134 + len(panels) * block
         d = fd.Diagram(W, H, title)
-        d.text(16, 24, "How each race to the target ended,", size=s + 2, weight="600")
-        d.text(16, 44, "NBA and WNBA, 2023-24 to 2026", size=s + 2, weight="600")
-        legend_row(d, 16, 70, s, legend[:2])
-        legend_row(d, 16, 92, s, legend[2:3])
-        legend_row(d, 16, 114, s, legend[3:])
+        d.text(16, 24, "How each race to the target ended:", size=s + 2, weight="600")
+        d.text(16, 44, "TBT's real Elam endings and NBA", size=s + 2, weight="600")
+        d.text(16, 64, "and WNBA races, 2023-24 to 2026", size=s + 2, weight="600")
+        legend_row(d, 16, 90, s, legend[:2])
+        legend_row(d, 16, 112, s, legend[2:3])
+        legend_row(d, 16, 134, s, legend[3:])
         for i, p in enumerate(panels):
-            y = 142 + i * block
+            y = 164 + i * block
             d.text(16, y, p["head"], size=s + 1, weight="600")
-            d.text(16, y + 18, f"{p['sub']}, {n(p['races'])} races", size=s, fill="ink3")
+            d.text(16, y + 18, p["sub"], size=s, fill="ink3")
             waffle(d, 18, y + 32, cell, gap, p["squares"], s)
             d.text(16, y + 32 + 10 * (cell + gap) + 18,
                    f"{p['squares']['ft']} of 100 on a free throw", size=s, fill="accent",

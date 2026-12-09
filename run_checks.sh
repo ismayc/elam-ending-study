@@ -39,6 +39,8 @@ echo
 echo "=== final point: free-throw finishes reproduce ==="
 $PY -I python/14_final_point.py --check | tail -1
 $PY -I python/15_tbt_catalogue.py --check | tail -1
+$PY -I python/13_tbt_import.py --check | tail -1
+$PY -I python/16_tbt_final_point.py --check | tail -1
 
 echo
 echo "=== reconciliation: R from the raw inputs vs Python, every table ==="
@@ -53,6 +55,8 @@ Rscript R/10_sensitivity.R >/dev/null
 Rscript R/11_intervals.R >/dev/null
 Rscript R/14_final_point.R >/dev/null
 Rscript R/15_tbt_catalogue.R | tail -1
+Rscript R/13_tbt_import.R | tail -1
+Rscript R/16_tbt_final_point.R | tail -1
 $PY -I python/03_reconcile.py | tail -1
 
 echo

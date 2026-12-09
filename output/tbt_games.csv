@@ -1,0 +1,145 @@
+year,game_id,date,visitor,home,layout,start_visitor,start_home,start_target,header_target,target,final_visitor,final_home,winner,winner_final,loser_final,status,need,finish,overshoot,final_play,cat_row,cat_scorer,cat_finish,agree
+2024,20240719_27os,2024-07-19,The Cru,Assembly Ball,period_table,72,80,88,,88,79,89,home,89,79,ok,1,two,1,"GAMBLE,JULIAN made layup",452,Julian Gamble,two,true
+2024,20240719_4ixi,2024-07-19,Team AboutBillions,Nasty Nati,period_table,60,56,68,,68,70,66,visitor,70,66,ok,1,three,2,"ROBERTSON,TYONTE made 3-pt. jump shot",453,Tyonte Robertson,three,true
+2024,20240719_7181,2024-07-19,The Nawf,WoCo Showtime,period_table,79,69,87,,87,87,76,visitor,87,76,ok,1,ft,0,"ROSSER,DAMION made free throw",442,Damion Rosser,ft,true
+2024,20240719_780a,2024-07-19,Once A Bronco,The Enchantment,period_table,52,47,60,,60,60,53,visitor,60,53,ok,1,ft,0,"JESSUP,JUSTINIAN made free throw",447,Justinian Jessup,ft,true
+2024,20240719_9rk1,2024-07-19,Dream 34,Team Gibson,in_q4,68,60,76,,76,76,67,visitor,76,67,ok,3+,three,0,"PETERSON,QJ made 3-pt. jump shot",441,QJ Peterson,three,true
+2024,20240719_bh1e,2024-07-19,Challenge ALS,The Program NYC for Autism,period_table,54,61,69,,69,69,67,visitor,69,67,ok,3+,three,0,"LEDBETTER,JEFF made 3-pt. jump shot",443,Jeff Ledbetter,three,true
+2024,20240719_ccv7,2024-07-19,Takeover BC,Zip Em Up,in_q4,83,73,91,,91,91,75,visitor,91,75,ok,3+,three,0,"ENGLISH,AJ made 3-pt. jump shot",449,AJ English,three,true
+2024,20240719_d26r,2024-07-19,Fail Harder,All Good Dawgs,period_table,63,82,90,,90,67,90,home,90,67,ok,2,two,0,"MCDERMOTT,SEAN made layup",448,Sean McDermott,two,true
+2024,20240719_drd8,2024-07-19,LA Ignite,Bleed Green,period_table,54,69,77,,77,63,78,home,78,63,ok,1,two,1,"STEVENS,JORDAN made jump shot",451,Jordan Stevens,two,true
+2024,20240719_fx5u,2024-07-19,Fort Wayne Champs,Men of Mackey,period_table,59,66,74,,74,63,75,home,75,63,ok,2,three,1,"HUNTER,ERIC made 3-pt. jump shot",444,Eric Hunter,three,true
+2024,20240719_n87g,2024-07-19,Eberlein Drive,Team Arkansas,period_table,71,71,79,,79,79,76,visitor,79,76,ok,2,two,0,"STONE,TYLER made jump shot",440,Tyler Stone,two,true
+2024,20240719_o0cm,2024-07-19,Red Rose Thunder,Brown Ballers,period_table,75,48,83,,83,83,53,visitor,83,53,ok,2,two,0,"MARTIN,MELIK made layup",445,Melik Martin,two,true
+2024,20240719_oc14,2024-07-19,D2 Waymakers,War Ready,period_table,70,68,78,,78,73,80,home,80,73,ok,1,three,2,"GREEN,WENDELL made 3-pt. jump shot",450,Wendell Green,three,true
+2024,20240719_pdhl,2024-07-19,Jackson TN Boom,Herd That,period_table,54,84,92,,92,57,92,home,92,57,ok,3+,three,0,"BROWNING,STEVIE made 3-pt. jump shot",446,Stevie Browning,three,true
+2024,20240719_vzlz,2024-07-19,305 Ballers,La Familia,period_table,49,74,82,,82,56,82,home,82,56,ok,1,ft,0,"CANADA,BRENNAN made free throw",454,Brennan Canada,ft,true
+2024,20240719_y3bj,2024-07-19,Austins Own,Forever Coogs,period_table,50,63,71,,71,60,71,home,71,60,ok,3+,three,0,"VANBECK,WES made 3-pt. jump shot",455,Wes Van Beck,three,true
+2024,20240720_2vvu,2024-07-20,LA Cheaters,Florida TNT,in_q4,59,72,80,,80,61,81,home,81,61,ok,2,three,1,"WARREN,CHRISTOPHER made 3-pt. jump shot",467,Chris Warren,three,true
+2024,20240720_5nw1,2024-07-20,Brotherly Love,Best Virginia,in_q4,56,85,93,,93,69,94,home,94,69,ok,1,two,1,"HOLTON,JONATHAN made layup",462,Jonathan Holton,two,true
+2024,20240720_9dum,2024-07-20,Ram Up,Mass Street,in_q4,55,73,81,,81,68,81,home,81,68,ok,2,ft,0,"LAWSON,DEDRIC made free throw",471,Dedric Lawson,ft,true
+2024,20240720_c5wh,2024-07-20,Purple Hearts,Carmen's Crew,period_table,50,83,91,,91,58,93,home,93,58,ok,1,three,2,"GIBBS,JEFF made 3-pt. jump shot",468,Jeff Gibbs,three,true
+2024,20240720_cczu,2024-07-20,Team DRC,Team Diesel,period_table,77,77,85,,85,85,79,visitor,85,79,ok,2,ft,0,"HARRISON,PAUL made free throw",461,Paul Harrison,ft,true
+2024,20240720_e6id,2024-07-20,Sweet Home Alabama,We Are D3,period_table,65,80,88,,88,72,88,home,88,72,ok,2,two,0,"UNDERWOOD,DIMITRIUS made jump shot",456,Dimitrius Underwood,two,true
+2024,20240720_idke,2024-07-20,Team Fredette,Run DFW,period_table,69,68,77,,77,77,75,visitor,77,75,ok,2,two,0,"SLOAN,DAVID made jump shot",469,David Sloan,two,true
+2024,20240720_mv5k,2024-07-20,Midtown Prestige,Aftershocks,in_q4,51,70,78,,78,71,86,home,86,71,target_unclear: winner past the target by more than 2,,,8,,459,Jeremiah Martin,two,
+2024,20240720_n6zv,2024-07-20,Veniceball,Sideline Cancer,period_table,59,92,100,,100,77,100,home,100,77,ok,3+,three,0,"VERGE,ALONZO made 3-pt. jump shot",465,Alonzo Verge,three,true
+2024,20240720_nnyu,2024-07-20,Happy Valley Hoopers,Dubois Dream,in_q4,79,64,87,,87,88,77,visitor,88,77,ok,1,two,1,"HARRAR,JOHN made layup",458,John Harrar,two,true
+2024,20240720_oqhe,2024-07-20,Rise And Grind,Heartfire,period_table,55,60,68,,68,64,68,home,68,64,ok,3+,ft,0,"SWORD,CRAIG made free throw",460,Craig Sword,ft,true
+2024,20240720_q6np,2024-07-20,Uknighted,The Ville,period_table,60,70,78,,78,70,79,home,79,70,ok,1,two,1,"JONES,CHRIS made jump shot",457,Chris Jones,two,true
+2024,20240720_wmkg,2024-07-20,Team Colorado,Purple Reign,in_q4,62,61,70,,70,71,67,visitor,71,67,ok,1,two,1,"ROBERSON,ANDRE made layup",463,Andre Roberson,two,true
+2024,20240720_x02n,2024-07-20,Million Dollaz Worth of Game,Zoo Crew,in_q4,88,90,98,,98,95,98,home,98,95,ok,1,ft,0,"ARTIS,JAMEL made free throw",470,Jamel Artis,ft,true
+2024,20240720_xvlr,2024-07-20,Herkimer Originals,Stars of Storrs,in_q4,47,76,84,,84,52,85,home,85,52,ok,1,two,1,"THOMAS,ELIJAH made dunk",466,Elijah Thomas,two,true
+2024,20240720_z9gg,2024-07-20,DaGuys STL,Red Scare,period_table,60,80,88,,88,74,88,home,88,74,ok,3+,three,0,"SMITH,SCOOCHIE made 3-pt. jump shot",464,Scoochie Smith,three,true
+2024,20240721_1n3w,2024-07-21,The Nawf,La Familia,period_table,57,73,81,,81,64,81,home,81,64,ok,3+,three,0,"KANTER,KEREM made 3-pt. jump shot",474,Kerem Kanter,three,true
+2024,20240721_1uge,2024-07-21,Men of Mackey,Assembly Ball,period_table,47,60,68,,68,55,68,home,68,55,ok,1,ft,0,"GAMBLE,JULIAN made free throw",479,Julian Gamble,ft,true
+2024,20240721_7fy0,2024-07-21,Once A Bronco,Forever Coogs,period_table,71,65,79,,79,76,79,home,79,76,ok,1,ft,0,"DAVIS,DEVIN made free throw",478,Devin Davis,ft,true
+2024,20240721_eapz,2024-07-21,Team AboutBillions,Red Rose Thunder,period_table,54,78,86,,86,65,87,home,87,65,ok,1,two,1,"RICHARDS,RYAN made jump shot",475,Ryan Richards,two,true
+2024,20240721_rdq6,2024-07-21,Eberlein Drive,All Good Dawgs,period_table,80,67,88,,88,88,73,visitor,88,73,ok,3+,three,0,"CLEMMONS,ANTHONY made 3-pt. jump shot",477,Anthony Clemens,three,true
+2024,20240721_too4,2024-07-21,War Ready,Herd That,period_table,55,49,63,,63,59,63,home,63,59,ok,3+,three,0,"MCGEE,TYRUS made 3-pt. jump shot",472,Tyrus McGee,three,true
+2024,20240721_uzgz,2024-07-21,Takeover BC,Dream 34,period_table,76,79,87,,87,88,85,visitor,88,85,ok,1,two,1,"ENGLISH,AJ made layup",473,AJ English,two,true
+2024,20240721_xni8,2024-07-21,Challenge ALS,Bleed Green,period_table,55,57,65,,65,66,63,visitor,66,63,ok,1,two,1,"RODRIGUEZ,LUIS made jump shot",476,Luis Rodriguez,two,true
+2024,20240722_8qac,2024-07-22,Carmen's Crew,Red Scare,period_table,61,53,69,,69,71,60,visitor,71,60,ok,1,three,2,"WESSON,ANDRE made 3-pt. jump shot",484,Andre Wesson,three,true
+2024,20240722_94nr,2024-07-22,Sideline Cancer,The Ville,period_table,59,63,71,,71,69,71,home,71,69,ok,2,ft,0,"HARRELL,MONTREZL made free throw",482,Montrezl Harrell,ft,true
+2024,20240722_d5jm,2024-07-22,Team DRC,Team Fredette,period_table,71,60,79,,79,79,74,visitor,79,74,ok,2,two,0,"MUNSON,DESHAWN made layup",486,Deshawn Munson,two,true
+2024,20240722_e6di,2024-07-22,Happy Valley Hoopers,Stars of Storrs,in_q4,85,69,93,,93,94,83,visitor,94,83,ok,2,three,1,"LEE,GREG made 3-pt. jump shot",481,Greg Lee,three,true
+2024,20240722_jlhd,2024-07-22,Florida TNT,Mass Street,in_q4,59,67,75,,75,59,76,home,76,59,ok,2,three,1,"VICK,LAGERALD made 3-pt. jump shot",483,Lagerald Vick,three,true
+2024,20240722_t5dx,2024-07-22,Team Colorado,Aftershocks,in_q4,57,53,65,,65,65,61,visitor,65,61,ok,3+,three,0,"SCHWARTZ,DSHAWN made 3-pt. jump shot",487,D'Shawn Schwartz,three,true
+2024,20240722_vw9m,2024-07-22,Best Virginia,Zoo Crew,in_q4,75,83,91,,91,79,91,home,91,79,ok,2,two,0,"YOUNG,MIKE made jump shot",485,Mike Young,two,true
+2024,20240722_yhl0,2024-07-22,We Are D3,Heartfire,period_table,61,61,69,,69,68,70,home,70,68,ok,1,two,1,"MACK,TEVIN made layup",480,Tevin Mack,two,true
+2024,20240723_1gpz,2024-07-23,Takeover BC,Red Rose Thunder,period_table,80,56,88,,88,88,63,visitor,88,63,ok,1,ft,0,"IDOWU,SAMUEL made free throw",489,Samuel Idowu,ft,true
+2024,20240723_cftl,2024-07-23,Eberlein Drive,Assembly Ball,period_table,74,60,82,,82,82,79,visitor,82,79,ok,2,two,0,"STEPHENS,JAKE made tip-in",488,Jake Stephens,two,true
+2024,20240723_kj5a,2024-07-23,Challenge ALS,Forever Coogs,period_table,67,66,75,,75,70,75,home,75,70,ok,2,ft,0,"FRAZIER,MELVIN made free throw",491,Melvin Frazier,ft,true
+2024,20240723_p8x5,2024-07-23,La Familia,Herd That,period_table,85,60,93,,93,95,66,visitor,95,66,ok,1,three,2,"YOUNG,JAMES made 3-pt. jump shot",490,James Young,three,true
+2024,20240724_a8p0,2024-07-24,Team DRC,The Ville,period_table,66,75,83,,83,68,83,home,83,68,ok,3+,three,0,"JONES,CHRIS made 3-pt. jump shot",492,Chris Jones,three,true
+2024,20240724_f7xt,2024-07-24,Team Colorado,Mass Street,in_q4_frozen,80,78,88,,88,84,81,visitor,84,81,target_unclear: target not between the finals,,,-4,,495,D'Shawn Schwartz,two,
+2024,20240724_szi2,2024-07-24,Happy Valley Hoopers,Zoo Crew,in_q4,75,77,85,,85,85,82,visitor,85,82,ok,2,two,0,"SESSSOMS,SAMUEL made layup",493,Samuel Sessoms,two,true
+2024,20240724_tby2,2024-07-24,Carmen's Crew,Heartfire,period_table,65,64,73,,73,74,70,visitor,74,70,ok,2,three,1,"MORRIS,JAMEL made 3-pt. jump shot",494,Jamel Morris,three,true
+2024,20240729_0wlw,2024-07-29,La Familia,The Ville,period_table,62,53,70,,70,70,61,visitor,70,61,ok,3+,three,0,"HARRISON,ANDREW made 3-pt. jump shot",497,Andrew Harrison,three,true
+2024,20240729_vksx,2024-07-29,Takeover BC,Carmen's Crew,period_table,58,82,90,,90,74,90,home,90,74,ok,2,two,0,"BRADFORD,DESONTA made jump shot",496,Desonta Bradford,two,true
+2024,20240730_r3ht,2024-07-30,Eberlein Drive,Happy Valley Hoopers,period_table,76,69,84,,84,85,71,visitor,85,71,ok,1,two,1,"STEPHENS,JAKE made layup",498,Jake Stephens,two,true
+2024,20240730_segh,2024-07-30,Team Colorado,Forever Coogs,period_table,43,65,73,,73,49,74,home,74,49,ok,1,two,1,"WHITE,FABIAN made dunk",499,Fabian White,two,true
+2024,20240802_3zqz,2024-08-02,Eberlein Drive,Forever Coogs,period_table,66,68,76,,76,73,76,home,76,73,ok,2,two,0,"GRAY,ROB made jump shot",500,Rob Gray,two,true
+2024,20240802_gsuf,2024-08-02,Carmen's Crew,La Familia,period_table,68,64,76,,76,76,70,visitor,76,70,ok,3+,three,0,"MORRIS,JAMEL made 3-pt. jump shot",501,Jamel Morris,three,true
+2024,20240804_3j82,2024-08-04,Carmen's Crew,Forever Coogs,period_table,60,56,68,,68,69,65,visitor,69,65,ok,1,two,1,"SULLINGER,JARED made jump shot",502,Jared Sullinger,two,true
+2025,20250718_4giy,2025-07-18,NXT ERA Elite,Founding Fathers,period_table,74,61,82,82,82,82,64,visitor,82,64,ok,2,two,0,"GILBERT,AHMAD made jump shot",513,Ahmad Gilbert,two,true
+2025,20250718_a0sy,2025-07-18,Richards Elite,Eberlein Drive,period_table,61,72,80,80,80,63,81,home,81,63,ok,1,two,1,"CLEMMONS,ANTHONY made layup",507,Anthony Clemmons,two,true
+2025,20250718_crj5,2025-07-18,Magic Show,Red Rose Thunder,period_table,50,62,70,70,70,59,70,home,70,59,ok,1,ft,0,"SMITH,ANTHONY made free throw",503,Anthony Smith,ft,true
+2025,20250718_dt2c,2025-07-18,Tampa Florida Pickup Basketball,Dunkin Dogs,period_table,62,59,70,70,70,70,69,visitor,70,69,ok,2,two,0,"ADAMS,ISAIAH made jump shot",504,Isiah Adams,two,true
+2025,20250718_ea68,2025-07-18,Strohs Squad,La Familia,period_table,50,97,105,105,105,52,105,home,105,52,ok,3+,three,0,"ALMONOR,ANSLEY made 3-pt. jump shot",515,Ansley Almonor,three,true
+2025,20250718_fvt1,2025-07-18,Run DFW,Fire Family,in_q4,62,77,85,,85,65,85,home,85,65,ok,2,two,0,"WARREN,WILLIE made layup",508,Willie Warrren,two,true
+2025,20250718_l8vz,2025-07-18,X Rayted,War Ready,period_table,45,52,60,60,60,55,61,home,61,55,ok,1,two,1,"SMITH,LARON made dunk",511,Laron Smith,two,true
+2025,20250718_lyv6,2025-07-18,Raleigh 919 Legends,Happy Valley Hoopers,period_table,71,66,79,79,79,79,75,visitor,79,75,ok,2,two,0,"POPE,JEREMIAH made jump shot",505,Jeremiah Pope,two,true
+2025,20250718_ntee,2025-07-18,Dubois Dream,Best Virginia,period_table,60,64,72,72,72,69,72,home,72,69,ok,2,ft,0,"OKANI,TOBY made free throw",514,Toby Okani,ft,true
+2025,20250718_othy,2025-07-18,No Excuses,Aftershocks,in_q4_frozen,42,66,74,,74,51,74,home,74,51,ok,1,ft,0,"WADE,TREY made free throw",516,Trey Wade,ft,true
+2025,20250718_p9hf,2025-07-18,The Nawf,Court Street Kings,period_table,58,65,73,73,73,62,74,home,74,62,ok,1,two,1,"PLAS,BEN VANDER made layup",506,Ben Vander Plas,two,true
+2025,20250718_rs06,2025-07-18,Austins Own,Challenge ALS,in_q4,66,62,74,,74,73,75,home,75,73,ok,1,two,1,"NICHOLAS,JOIRDON made dunk",512,ordion Nicholas,two,true
+2025,20250718_uh3t,2025-07-18,Sikh Warriors,Herd That,period_table,66,76,84,84,84,71,84,home,84,71,ok,1,ft,0,"TOKOTO,JEAN PIERRE made free throw",510,JP Tokoto,ft,true
+2025,20250718_v088,2025-07-18,Love Virginia,Shell Shock,period_table,67,64,75,75,75,74,75,home,75,74,ok,2,ft,0,"MARCH,RONALD made free throw",509,Ronald March,ft,true
+2025,20250719_1mr4,2025-07-19,Rise And Grind,Green Mountain Men,period_table,56,58,66,66,66,64,66,home,66,64,ok,2,two,0,"DUNCAN,ROBIN made tip-in",522,Robin Dunkin,two,true
+2025,20250719_24eg,2025-07-19,Laynes Hope,We Are D3,period_table,53,67,75,75,75,71,75,home,75,71,ok,2,ft,0,"NICHOLS,TY made free throw",518,Ty Nichols,ft,true
+2025,20250719_2ifz,2025-07-19,Herkimer Originals,Boeheim's Army,period_table,67,89,97,97,97,71,97,home,97,71,ok,3+,three,0,"HUGHES,ELIJAH made 3-pt. jump shot",526,Elijah Hughes,three,true
+2025,20250719_7yt4,2025-07-19,Brown Ballers,Stars of Storrs,period_table,75,81,89,89,89,78,90,home,90,78,ok,2,three,1,"BOATRIGHT,RYAN made 3-pt. jump shot",530,Ryan Boatright,three,true
+2025,20250719_8w5z,2025-07-19,Madd Katts,Sideline Cancer,period_table,70,75,83,83,83,82,84,home,84,82,ok,1,two,1,"JR,ALONZO VERGE made jump shot",521,Alonzo Verge Jr,two,true
+2025,20250719_ag2f,2025-07-19,DaGuys STL,B Braun Sheffield Sharks,period_table,62,62,70,70,70,64,70,home,70,64,ok,2,two,0,"JAMES,MERVIN made jump shot",527,Mervin James,two,true
+2025,20250719_gea0,2025-07-19,OffDaHook,JHX Hoops,period_table,72,83,91,91,91,78,91,home,91,78,ok,2,two,0,"ALEXANDER,CLIFF made layup",524,Cliff Alexander,two,true
+2025,20250719_i9dv,2025-07-19,Shield 219,All Good Dawgs,period_table,63,68,76,76,76,69,77,home,77,69,ok,1,two,1,"GROCE,TY made dunk",519,Ty Groce,two,true
+2025,20250719_kvt2,2025-07-19,LA Ignite,Team Diesel,period_table,85,72,93,93,93,93,82,visitor,93,82,ok,2,two,0,"ALKINS,RAWLE made jump shot",525,Rawle Alkins,two,true
+2025,20250719_ouun,2025-07-19,Fail Harder,Assembly Ball,period_table,80,65,88,88,88,89,76,visitor,89,76,ok,1,two,1,"KISSOONLAL,REGINALD made layup",523,Reginald Kissoonlal,two,true
+2025,20250719_oz7l,2025-07-19,Boston vs Cancer,The Ville,period_table,69,83,91,91,91,71,91,home,91,71,ok,3+,three,0,"JONES,CHRIS made 3-pt. jump shot",517,Chris Jones,three,true
+2025,20250719_qc9t,2025-07-19,The Shine,Purple Reign,period_table,77,72,85,85,85,84,85,home,85,84,ok,3+,three,0,"WILLIAMS,SHUAN made 3-pt. jump shot",520,Shaun Williams,three,true
+2025,20250719_qu1g,2025-07-19,GoTime Green Machine,Carmen's Crew,period_table,63,69,77,77,77,67,78,home,78,67,ok,1,two,1,"MORRIS,JAMEL made layup",528,Jamel Morris,two,true
+2025,20250719_ui5q,2025-07-19,Team 901,Florida DRC,period_table,70,80,88,89,89,89,83,visitor,89,83,ok,3+,three,0,"LAWSON,CHANDLER made 3-pt. jump shot",529,Chandler Lawson,three,true
+2025,20250719_won8,2025-07-19,Fort Wayne Champs,Locked In Elite,period_table,95,49,103,103,103,103,56,visitor,103,56,ok,2,two,0,"GORDON,JITAURIOUS made layup",531,Jitaurious Gordon,two,true
+2025,20250720_030l,2025-07-20,Fire Family,Forever Coogs,period_table,59,74,82,82,82,69,82,home,82,69,ok,3+,three,0,"PEARSON,NIJAL made 3-pt. jump shot",539,Nijal Pearson,three,true
+2025,20250720_1rwr,2025-07-20,Herd That,Best Virginia,period_table,58,73,81,81,81,75,82,home,82,75,ok,1,two,1,"MITCHELL,VINCENT made jump shot",537,Tre Mitchell,two,true
+2025,20250720_3eti,2025-07-20,Aftershocks,Challenge ALS,period_table,77,63,85,85,85,85,68,visitor,85,68,ok,2,two,0,"GOODWIN,CHEVEZ made layup",541,Chavez Goodwin,two,true
+2025,20250720_6cey,2025-07-20,Red Rose Thunder,Shell Shock,period_table,67,73,81,81,81,78,81,home,81,78,ok,2,two,0,"MORSELL,DARRYL made jump shot",533,Darryl Morsell,two,true
+2025,20250720_873y,2025-07-20,Sideline Cancer,The Ville,period_table,65,58,73,73,73,73,63,visitor,73,63,ok,3+,three,0,"MARROW,JERMAINE made 3-pt. jump shot",538,Jermaine Marrow,three,true
+2025,20250720_afel,2025-07-20,Raleigh 919 Legends,NXT ERA Elite,period_table,40,62,70,70,70,44,70,home,70,44,ok,2,two,0,"DINGLE,JORDAN made layup",536,Jordan Dingle,two,true
+2025,20250720_fhyz,2025-07-20,Court Street Kings,Elite Nation,period_table,79,76,87,87,87,85,88,home,88,85,ok,1,two,1,"OSBORNE,MALIK made layup",535,Malik Osborne,two,true
+2025,20250720_mll0,2025-07-20,LA Ignite,Team 901,period_table,75,74,83,83,83,83,79,visitor,83,79,ok,2,two,0,"TUCKER,DAKARAI made jump shot",540,Dakari Tucker,two,true
+2025,20250720_mrs6,2025-07-20,Tampa Florida Pickup Basketball,Eberlein Drive,period_table,56,77,85,85,85,68,86,home,86,68,ok,1,two,1,"BRADSHAW,PEDRO made jump shot",532,Pedro Bradshaw,two,true
+2025,20250720_nhbx,2025-07-20,War Ready,La Familia,period_table,66,71,79,79,79,76,80,home,80,76,ok,1,two,1,"GOODWIN,ARCHIE made jump shot",534,Archie Goodwin,two,true
+2025,20250721_54cu,2025-07-21,Green Mountain Men,Stars of Storrs,period_table,69,68,77,77,77,76,78,home,78,76,ok,2,three,1,"BOATRIGHT,RYAN made 3-pt. jump shot",542,Ryan Boatright,three,true
+2025,20250721_bjld,2025-07-21,Fail Harder,All Good Dawgs,period_table,72,61,80,80,80,80,77,visitor,80,77,ok,2,two,0,"WALKER,JORDAN made tip-in",546,Jordan Walker,two,true
+2025,20250721_dtm1,2025-07-21,We Are D3,Boeheim's Army,period_table,72,68,80,80,80,81,78,visitor,81,78,ok,1,two,1,"NICHOLS,TY made layup",545,Ty Nichols,two,true
+2025,20250721_ggjg,2025-07-21,Fort Wayne Champs,Carmen's Crew,period_table,64,65,73,73,73,69,73,home,73,69,ok,2,two,0,"BRADFORD,DESONTA made layup",543,Desonta Bradford,two,true
+2025,20250721_ux4k,2025-07-21,B Braun Sheffield Sharks,Heartfire,period_table,64,81,89,89,89,70,89,home,89,70,ok,2,two,0,"KENNEDY,DJ made layup",544,DJ Kennedy,two,true
+2025,20250721_zgkr,2025-07-21,Purple Reign,JHX Hoops,period_table,48,50,58,58,58,57,59,home,59,57,ok,1,two,1,"VICK,LAGERALD made layup",547,LeGerald Vick,two,true
+2025,20250722_87u4,2025-07-22,Forever Coogs,Aftershocks,period_table,57,58,66,66,66,63,66,home,66,63,ok,3+,three,0,"KEENE,MARCUS made 3-pt. jump shot",552,Marcus Keene,three,true
+2025,20250722_detk,2025-07-22,Fail Harder,Carmen's Crew,period_table,60,46,68,68,68,68,62,visitor,68,62,ok,2,two,0,"ADAMS,DARIUS made jump shot",551,Darius Adams,two,true
+2025,20250722_mzqr,2025-07-22,NXT ERA Elite,Shell Shock,period_table,58,59,67,67,67,62,68,home,68,62,ok,2,three,1,"MARCH,RONALD made 3-pt. jump shot",549,Ronald March,three,true
+2025,20250722_u2iu,2025-07-22,Eberlein Drive,La Familia,period_table,58,63,71,71,71,71,70,visitor,71,70,ok,3+,three,0,"CLEMMONS,ANTHONY made 3-pt. jump shot",548,Anthony Clemmons,three,true
+2025,20250722_uk6e,2025-07-22,Elite Nation,Best Virginia,period_table,63,70,78,78,78,68,79,home,79,68,ok,1,two,1,"V,JAMES REESE made jump shot",550,James Reese V,two,true
+2025,20250723_ci25,2025-07-23,We Are D3,Stars of Storrs,period_table,68,66,76,76,76,76,68,visitor,76,68,ok,2,two,0,"MURRAY,DAVID made layup",553,David Murray,two,true
+2025,20250723_jjzg,2025-07-23,LA Ignite,Sideline Cancer,period_table,66,64,74,74,74,71,74,home,74,71,ok,2,two,0,"COFFEY,CHRIS made dunk",555,Chris Coffey,two,true
+2025,20250723_y423,2025-07-23,JHX Hoops,Heartfire,period_table,62,63,71,71,71,68,71,home,71,68,ok,2,two,0,"WASHINGTON,ERIC made jump shot",554,Eric Washington,two,true
+2025,20250727_6pm0,2025-07-27,Fail Harder,We Are D3,period_table,66,86,94,94,94,93,95,home,95,93,ok,1,two,1,"PARKER,CHRISTIAN made jump shot",556,Christian Parker,two,true
+2025,20250727_o55j,2025-07-27,Heartfire,Aftershocks,period_table,60,66,74,74,74,68,74,home,74,68,ok,2,two,0,"SIBANDE,NIKE made layup",557,Nike Sibande,two,true
+2025,20250728_i52h,2025-07-28,Shell Shock,Best Virginia,period_table,54,65,73,73,73,61,74,home,74,61,ok,1,two,1,"WEATHERSPOON,JD made layup",558,DJ Weatherspoon,two,true
+2025,20250728_klva,2025-07-28,Sideline Cancer,Eberlein Drive,period_table,62,79,87,87,87,75,88,home,88,75,ok,1,two,1,"YORK,GABE made layup",559,Gabe York,two,true
+2025,20250731_06u3,2025-07-31,We Are D3,Aftershocks,period_table,49,58,66,66,66,54,66,home,66,54,ok,3+,ft,0,"KEENE,MARCUS made free throw",561,Marcus Keene,ft,true
+2025,20250731_wni4,2025-07-31,Eberlein Drive,Best Virginia,period_table,77,75,85,85,85,85,77,visitor,85,77,ok,3+,three,0,"YORK,GABE made 3-pt. jump shot",560,Gabe York,three,true
+2025,20250803_39ye,2025-08-03,Eberlein Drive,Aftershocks,period_table,64,74,82,82,82,67,82,home,82,67,ok,2,ft,0,"KEENE,MARCUS made free throw",562,Marcus Keene,ft,true
+2026,20260718_72xy,2026-07-18,The Ville,La Familia,period_table,59,63,71,71,71,68,72,home,72,68,ok,1,two,1,"MORSELL,DARRYL made dunk",563,Darryl Morsell,two,true
+2026,20260720_xqu4,2026-07-20,The Enchantment,Aftershocks,in_q4,55,89,97,,97,77,98,home,98,77,ok,2,three,1,"KELLY,RASHARD made 3-pt. jump shot",565,Rashard Kelly,three,true
+2026,20260721_a9ei,2026-07-21,Boeheim's Army,Hall In,in_q4,74,45,82,,82,82,52,visitor,82,52,ok,2,two,0,"NICHOLS,TY made jump shot",566,Ty Nichols,two,true
+2026,20260722_5un6,2026-07-22,Gotham City Bockers,Davis Steel,period_table,62,70,78,78,78,76,79,home,79,76,ok,1,two,1,"BROWN,TERRELL made jump shot",571,Terrell Brown,two,true
+2026,20260722_hv76,2026-07-22,Purple Reign,JHX Hoops,in_q4,75,67,83,,83,80,84,home,84,80,ok,1,two,1,"III,FRANK MASON made layup",570,Frank Mason III,two,true
+2026,20260722_kxex,2026-07-22,The Ville,La Familia,period_table,51,55,63,63,63,57,63,home,63,57,ok,2,two,0,"GOODWIN,ARCHIE made jump shot",568,Archie Goodwin,two,true
+2026,20260723_1e4o,2026-07-23,Gotham City Bockers,Knueppel Crew,period_table,61,68,76,76,76,64,77,home,77,64,ok,1,two,1,"MCGLYNN,NICK made layup",575,Nick Mcglynn,two,true
+2026,20260723_mrny,2026-07-23,The Enchantment,Aftershocks,period_table,66,62,74,74,74,74,68,visitor,74,68,ok,3+,three,0,"JACKSON,VANCE made 3-pt. jump shot",574,Vance Jackson,three,true
+2026,20260724_4h2r,2026-07-24,The Mecca,Heartfire Elite,period_table,73,81,89,89,89,84,90,home,90,84,ok,1,two,1,"KANTER,KEREM made layup",577,Kerem Kanter,two,true
+2026,20260724_7cdy,2026-07-24,Davis Steel,Knueppel Crew,period_table,77,49,85,85,85,86,59,visitor,86,59,ok,1,two,1,"REESE,JAMES made layup",579,James Reese,two,true
+2026,20260724_98s7,2026-07-24,JHX Hoops,Purple Reign,period_table,49,53,61,61,61,62,55,visitor,62,55,ok,1,two,1,"III,FRANK MASON made layup",576,Frank Mason III,two,true
+2026,20260724_n20u,2026-07-24,The Enchantment,Aftershocks,period_table,62,64,72,72,72,67,73,home,73,67,ok,2,three,1,"PETERSON,QJ made 3-pt. jump shot",578,QJ Peterson,three,true
+2026,20260726_4423,2026-07-26,The Mecca,Knueppel Crew,period_table,68,64,76,76,76,76,69,visitor,76,69,ok,3+,three,0,"HARRIS,MARVELLE made 3-pt. jump shot",581,Marvelle Harris,three,true
+2026,20260726_vfdi,2026-07-26,Boeheim's Army,La Familia,period_table,61,58,69,69,69,66,70,home,70,66,ok,1,two,1,"WHITNEY,KAHLIL made dunk",580,Kahlil Whitney,two,true
+2026,20260727_tng3,2026-07-27,JHX Hoops,Aftershocks,period_table,56,55,64,64,64,64,59,visitor,64,59,ok,3+,three,0,"III,FRANK MASON made 3-pt. jump shot",583,Frank Mason III,three,true
+2026,20260727_wkry,2026-07-27,Gotham City Bockers,Red Rose War Ready,period_table,52,57,65,65,65,63,65,home,65,63,ok,1,ft,0,"LANE,ISHMAEL made free throw",582,Ishmael Lane,ft,true
+2026,20260728_hnkv,2026-07-28,Red Rose War Ready,Davis Steel,period_table,63,75,83,83,83,67,83,home,83,67,ok,2,ft,0,"YORK,GABE made free throw",584,Gabe York,ft,true
+2026,20260728_k74e,2026-07-28,The Mecca,Heartfire Elite,period_table,75,76,84,84,84,84,80,visitor,84,80,ok,2,two,0,"HARRIS,MARVELLE made layup",585,Marvelle Harris,two,true
+2026,20260729_w768,2026-07-29,JHX Hoops,La Familia,period_table,53,69,77,77,77,65,78,home,78,65,ok,1,two,1,"GOODWIN,ARCHIE made jump shot",586,Archie Goodwin,two,true
+2026,20260730_pydk,2026-07-30,The Mecca,Davis Steel,period_table,62,63,71,71,71,69,71,home,71,69,ok,3+,three,0,"BROWN,TERRELL made 3-pt. jump shot",587,Terrell Brown,three,true
+2026,20260802_96h9,2026-08-02,Davis Steel,La Familia,period_table,59,47,67,67,67,67,59,visitor,67,59,ok,2,two,0,"BROWN,TERRELL made jump shot",588,Terrell Brown,two,true
