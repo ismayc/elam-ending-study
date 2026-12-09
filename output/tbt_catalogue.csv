@@ -1,0 +1,506 @@
+row,no,date,year,event,team_a,team_b,score_a,score_b,winner_score,loser_score,scorer,shot_raw,finish
+1,1,2017-06-17,2017,TBT Jamboree,Broad St Brawlers,Las Vegas Chess Center,95,88,95,88,Dalton Pepper,Free throw,ft
+2,2,2017-06-17,2017,TBT Jamboree,Peoria All Stars,Philly Dimes,73,70,73,70,Quentin Richards,Lay-up,two
+3,3,2017-06-17,2017,TBT Jamboree,R1T1,Gotham City,94,65,94,65,Jerome Frink,Alley-oop,two
+4,4,2017-06-17,2017,TBT Jamboree,Charlotte Elite,CitiTeam,88,82,88,82,Tevin Glass,Tip-in,two
+5,5,2017-06-17,2017,TBT Jamboree,Brothers Dat Ball,ATL Hoops4Hunger,77,74,77,74,Josh Selby,Mid-range,two
+6,6,2017-06-17,2017,TBT Jamboree,Silver Sping's Willow Runners,uKnighted,74,71,74,71,Jerome Seagears,Lay-up,two
+7,7,2017-06-17,2017,TBT Jamboree,Stars & Stripes,Paul's Champions,89,80,89,80,Jerrold Brooks,Lay-up,two
+8,8,2017-06-18,2017,TBT Jamboree,R1T1,Peoria All Stars,84,72,84,72,Brett Bisping,Three,three
+9,9,2017-06-18,2017,TBT Jamboree,Broad St Brawlers,Primetime NYC,77,68,77,68,Samme Givens,Lay-up,two
+10,10,2017-06-18,2017,TBT Jamboree,The Citi Team,Brothers Dat Ball,84,76,84,76,A.J. Merriweather,Lay-up,two
+11,11,2017-06-18,2017,TBT Jamboree,Paul's Champions,Silver Spring's Willows Runners,71,67,71,67,Earl Boykins,Free throw,ft
+12,12,2018-06-29,2018,TBT 2018,Gael Force,Air Force Bomb Squad,82,54,82,54,Omar Samhan,Lay-up,two
+13,13,2018-06-29,2018,TBT 2018,Few Good Men,Team Utah,84,83,84,83,Matt Bouldin,Free throw,ft
+14,14,2018-06-30,2018,TBT 2018,Gael Force,Few Good Men,95,48,95,48,Omar Samhan,Three,three
+15,15,2018-06-30,2018,TBT 2018,Jack Attack,Hall In,88,77,88,77,Paul Gause,Lay-up,two
+16,16,2018-06-30,2018,TBT 2018,Golden Eagles,Johnnies,78,67,78,67,Jamil Wilson,Three,three
+17,17,2018-07-01,2018,TBT 2018,Golden Eagles,Hall In,96,76,96,76,Maurice Acker,Three,three
+18,18,2018-07-13,2018,TBT 2018,Kimchi Express,DuBois Dream,104,96,104,96,Bryon Wesley,Free throw,ft
+19,19,2018-07-13,2018,TBT 2018,Utah Valor,Fort Hood Wounded Warriors,98,65,98,65,Devon Wilson,Three,three
+20,20,2018-07-13,2018,TBT 2018,Rock City Scorchers,Team ABC2,77,64,77,64,Tabari Perry,Free throw,ft
+21,21,2018-07-13,2018,TBT 2018,Tampa 20/20,Cancer +1,86,72,86,72,Kristian Clarkson,Mid-range,two
+22,22,2018-07-14,2018,TBT 2018,Team Colorado,Kimchi Expess,105,73,105,73,Michael Morandais,Three,three
+23,23,2018-07-14,2018,TBT 2018,Eberlein Drive,Broad Street Brawlers,86,71,86,71,Donald Sloan,Lay-up,two
+24,24,2018-07-14,2018,TBT 2018,Team Challenge ALS,Fort Hood Wounded Warriors,83,75,83,75,Marvelle Harris,Free throw,ft
+25,25,2018-07-14,2018,TBT 2018,Team 23,CitiTeam Blazers,82,71,82,71,Bobby Brown,Three,three
+26,26,2018-07-14,2018,TBT 2018,Sons of Westwood,D3,90,65,90,65,Isaac Hamilton,Lay-up,two
+27,27,2018-07-14,2018,TBT 2018,Forks Up,Albuquerque Hoops,94,75,94,75,Alex Herrera,Lay-up,two
+28,28,2018-07-14,2018,TBT 2018,Louisiana United,ATL All-Stars,86,69,86,69,Bryon Allen,Three,three
+29,29,2018-07-14,2018,TBT 2018,Team DRC,NC Prodigal Sons,84,66,84,66,Kenny Brown,Mid-range,two
+30,30,2018-07-14,2018,TBT 2018,Memphis State,Brooklyn Vultures,72,63,72,63,Adonis Thomas,Mid-range,two
+31,31,2018-07-14,2018,TBT 2018,Wake The Nation,Showtime,68,55,68,55,Marcus Posley,Free throw,ft
+32,32,2018-07-14,2018,TBT 2018,Monarch Nation,Hilltop Dawgs,72,59,72,59,Franklin Hassell,Mid-range,two
+33,33,2018-07-14,2018,TBT 2018,Overseas Elite,Team ABC2,78,62,78,62,Jeremy Pargo,Three,three
+34,34,2018-07-14,2018,TBT 2018,Ram Nation,Tampa 20/20,86,72,86,72,Melvin Johnson,Lay-up,two
+35,35,2018-07-14,2018,TBT 2018,Atlanta Dirty South,Purple & Black,76,74,76,74,Bernard Parks,Three,three
+36,36,2018-07-15,2018,TBT 2018,Louisiana United,Showtime,88,61,88,61,Akil Mitchell,Dunk,two
+37,37,2018-07-15,2018,TBT 2018,Memphis State,Team DRC,84,80,84,80,Darius Washington Jr.,Mid-range,two
+38,38,2018-07-15,2018,TBT 2018,Overseas Elite,Monarch Nation,71,61,71,61,Justin Burell,Lay-up,two
+39,39,2018-07-15,2018,TBT 2018,Ram Nation,Atlanta Dirty South,76,71,76,71,James Farr,Mid-range,two
+40,40,2018-07-15,2018,TBT 2018,Team Colorado,Eberlein Drive,83,76,83,76,Alex Kirk,Free throw,ft
+41,41,2018-07-15,2018,TBT 2018,Team Challenge ALS,CitiTeam Blazers,72,59,72,59,Marvelle Harris,Three,three
+42,42,2018-07-15,2018,TBT 2018,Sons of Westwood,Albuquerque Hoops,76,62,76,62,Malcolm Lee,Three,three
+43,43,2018-07-20,2018,TBT 2018,Talladega Knights,Queen's Struggle,81,69,81,69,Keith Wright,Hook shot,two
+44,44,2018-07-20,2018,TBT 2018,Philadelphia Stars,South Jamaica Kings,73,68,73,68,Allan Thomas,Lay-up,two
+45,45,2018-07-20,2018,TBT 2018,West Virginia Wildcats,Charlotte Chess Center,114,87,114,87,Bo King,Three,three
+46,46,2018-07-20,2018,TBT 2018,Peoria All Stars,West Coast Ronin,85,82,85,82,Montel James,Mid-range,two
+47,47,2018-07-21,2018,TBT 2018,Always A Brave,PrimeTime Players,68,64,68,64,Mike Davis,Three,three
+48,48,2018-07-21,2018,TBT 2018,Big X,Chattanooga Trenches,81,79,81,79,Jamel Morris,Floater,two
+49,49,2018-07-21,2018,TBT 2018,Team Fredette,Peoria All Stars,88,80,88,80,Ra'Shad James,Three,three
+50,50,2018-07-21,2018,TBT 2018,Bearcat Jam,Matadors,80,63,80,63,JJ Avila,Free throw,ft
+51,51,2018-07-21,2018,TBT 2018,Scarlet & Gray,West Virginia Wildcats,99,68,99,68,Evan Ravenel,Lay-up,two
+52,52,2018-07-21,2018,TBT 2018,Zoo Crew,Jackson TN UnderDawgs,86,77,86,77,Jaylen Barford,Mid-range,two
+53,53,2018-07-21,2018,TBT 2018,Fort Wayne Champs,The Region,93,82,93,82,Tra'Deon Hollins,Free throw,ft
+54,54,2018-07-21,2018,TBT 2018,Hilton Magic Legends,Illinois BC,92,63,92,63,Jordan Price,Three,three
+55,55,2018-07-21,2018,TBT 2018,Team Arkansas,Tim Thomas Playaz,85,62,85,62,Michael Qualls,Dunk,two
+56,56,2018-07-21,2018,TBT 2018,HBC Sicklerville,Talladega Knights,80,60,80,60,Novar Gadson,Three,three
+57,57,2018-07-21,2018,TBT 2018,Armoed Athlete,DC On Point,85,69,85,69,Jordan Hulls,Three,three
+58,58,2018-07-21,2018,TBT 2018,GaelNation,Sideline Cancer,100,88,100,88,A.J. English,Lay-up,two
+59,59,2018-07-21,2018,TBT 2018,Boeheim's Army,South Jamaica Kings,90,72,90,72,John Gillon,Free throw,ft
+60,60,2018-07-21,2018,TBT 2018,Team Fancy,Saints Alive,85,68,85,68,D'Angelo Harrison,Lay-up,two
+61,61,2018-07-22,2018,TBT 2018,Team Fredette,Jackson TN UnderDawgs,99,89,99,89,Ra'Shad James,Free throw,ft
+62,62,2018-07-22,2018,TBT 2018,Scarlet & Gray,Matadors,82,73,82,73,David Lighty,Alley-oop,two
+63,63,2018-07-22,2018,TBT 2018,Big X,PrimeTime Players,70,67,70,67,Terell Smith,Three,three
+64,64,2018-07-22,2018,TBT 2018,Fort Wayne Champs,Illinois BC,84,66,84,66,Tra'Deon Hollins,Three,three
+65,65,2018-07-22,2018,TBT 2018,Team Arkansas,Talladega Knights,91,74,91,74,Samme Givens,Mid-range,two
+66,66,2018-07-22,2018,TBT 2018,Armored Athlete,GaelNation,75,73,75,73,Julian Gamble,Free throw,ft
+67,67,2018-07-22,2018,TBT 2018,Boeheim's Army,Team Fancy,60,55,60,55,John Gillon,Three,three
+68,68,2018-07-26,2018,TBT 2018,Ram Nation,Team DRC,78,65,78,65,Briante Weber,Floater,two
+69,69,2018-07-26,2018,TBT 2018,Overseas Elite,Louisiana United,87,86,87,86,Jeremy Pargo,Free throw,ft
+70,70,2018-07-27,2018,TBT 2018,Team Fredette,Fort Wayne Champs,104,91,104,91,Jordon Crawford,Three,three
+71,71,2018-07-27,2018,TBT 2018,Scarlet & Gray,PrimeTime Players,72,60,72,60,William Buford,Three,three
+72,72,2018-07-28,2018,TBT 2018,Golden Eagles,Talladega Knights,73,66,73,66,Jamil Wilson,Thee,three
+73,73,2018-07-28,2018,TBT 2018,Boeheim's Army,Armored Athlete,73,69,73,69,Hakim Warrick,Free throw,ft
+74,74,2018-07-28,2018,TBT 2018,Team Challenge ALS,Sons of Westwood,86,80,86,80,Marvelle Harris,Dunk,two
+75,75,2018-07-28,2018,TBT 2018,Gael Force,Eberlein Drive,72,59,72,59,Jerome Randle,Mid-range,two
+76,76,2018-07-29,2018,TBT 2018,Overseas Elite,Ram Nation,72,60,72,60,Kyle Fogg,Three,three
+77,77,2018-07-29,2018,TBT 2018,Boeheim's Army,Golden Eagles,90,86,90,86,Travis Diener,Three,three
+78,78,2018-07-29,2018,TBT 2018,Scarlet & Gray,Team Fredette,100,78,100,78,Jordon Crawford,Three,three
+79,79,2018-07-29,2018,TBT 2018,Team Challenge ALS,Eberlein Drive,78,67,78,67,Jerome Randle,Lay-up,two
+80,80,2018-08-02,2018,TBT 2018,Overseas Elite,Golden Eagles,85,60,85,60,DJ Kennedy,Mid-range,two
+81,81,2018-08-02,2018,TBT 2018,Team Fredette,Eberlein Drive,80,76,80,76,James Michael McAdoo,Dunk,two
+82,82,2018-08-02,2018,TBT 2018,Overseas Elite,Eberlein Drive,70,58,70,58,Justin Burrell,Free throw,ft
+83,83,2019-07-19,2019,TBT 2019,Broad Street Brawlers,Southern Gentlemen,92,82,92,82,E. Victor Nickerson,Three,three
+84,84,2019-07-19,2019,TBT 2019,PrimeTime Players,Florida TNT,71,68,71,68,Chris Warren,Three,three
+85,85,2019-07-19,2019,TBT 2019,Fort Wayne Champs,Showtime,96,59,96,59,Levi Bradley,Alley-oop,two
+86,86,2019-07-19,2019,TBT 2019,Mid American Unity,Kohl Blooded,80,71,80,71,Dru Joyce,Three,three
+87,87,2019-07-19,2019,TBT 2019,Gael Force,Jackson TN UnderDawgs,59,50,59,50,Tarius Johnson,Lay-up,two
+88,88,2019-07-19,2019,TBT 2019,Team Hines,Boo Williams,89,78,89,78,Matt Lojeski,Tip-in,two
+89,89,2019-07-19,2019,TBT 2019,Loyalty Is Love,Illinois Hoopville Warriors,107,98,107,98,Quincy Miller,Hook shot,two
+90,90,2019-07-19,2019,TBT 2019,Red Scare,The Region,108,82,108,82,Ryan Burns,Free throw,ft
+91,91,2019-07-19,2019,TBT 2019,Team Arkansas,Louisiana United,76,60,76,60,Patrick Richard,Free throw,ft
+92,92,2019-07-19,2019,TBT 2019,Team CP3,Tampa 20/20,79,76,79,76,PJ Hairston,Three,three
+93,93,2019-07-19,2019,TBT 2019,Team KBC,Peoria All Stars,94,82,94,82,AJ Slaughter,Three,three
+94,94,2019-07-19,2019,TBT 2019,Big X,West Virginia Wildcats,83,76,83,76,Justin Sears,Free throw,ft
+95,95,2019-07-19,2019,TBT 2019,Bluff City,Team 901,92,80,92,80,Chris Crawford,Lay-up,two
+96,96,2019-07-19,2019,TBT 2019,Power of the Paw,Team 23,82,78,82,78,Gabe DeVoe,Free throw,ft
+97,97,2019-07-19,2019,TBT 2019,Bluegrass Boys,D2,77,62,77,62,Mike Davis,Three,three
+98,98,2019-07-19,2019,TBT 2019,Carmen's Crew,Illinois BC,88,71,88,71,William Buford,Goaltending,two
+99,99,2019-07-20,2019,TBT 2019,Red Scare,Mid American Unity,80,78,80,78,Devin Oliver,Follow-up dunk,two
+100,100,2019-07-20,2019,TBT 2019,Carmen's Crew,Big X,89,75,89,75,Aaron Craft,Lay-up,two
+101,101,2019-07-20,2019,TBT 2019,Jackson TN UnderDawgs,Southern Gentlemen,103,78,103,78,Michael Ward,Three,three
+102,102,2019-07-20,2019,TBT 2019,Loyalty Is Love,Team KBC,91,80,91,80,Willie Reed,Floater,two
+103,103,2019-07-20,2019,TBT 2019,Team Hines,Florida TNT,91,82,91,82,Mike James,Free throw,ft
+104,104,2019-07-20,2019,TBT 2019,Louisiana United,Bluff City,80,78,80,78,Tyren Johnson,Three,three
+105,105,2019-07-20,2019,TBT 2019,Fort Wayne Champs,D2,83,81,83,81,Cameron Jackson,Free throw,ft
+106,106,2019-07-20,2019,TBT 2019,Team CP3,Power of the Paw,73,68,73,68,Diante Baldwin,Free throw,ft
+107,107,2019-07-21,2019,TBT 2019,Carmen's Crew,Red Scare,85,71,85,71,Aaron Craft,Lay-up,two
+108,108,2019-07-21,2019,TBT 2019,Louisiana United,Jackson TN UnderDawgs,102,83,102,83,Jaylen Barford,Free throw,ft
+109,109,2019-07-21,2019,TBT 2019,Loyalty is Love,Fort Wayne Champs,88,71,88,71,Isaiah Austin,Floater,two
+110,110,2019-07-21,2019,TBT 2019,Team Hines,Team CP3,73,68,73,68,Mike James,Mid-range,two
+111,111,2019-07-25,2019,TBT 2019,Eberlein Drive,Team Utah,83,80,83,80,Jerome Randle,Three,three
+112,112,2019-07-25,2019,TBT 2019,Sons of Westwood,L.A. Cheaters,87,85,87,85,Elijah Stewart,Dunk,two
+113,113,2019-07-25,2019,TBT 2019,Sideline Cancer,Self Made,87,63,87,63,Mo Creek,Three,three
+114,114,2019-07-25,2019,TBT 2019,Team Challenge ALS,Utah Stallions,72,66,72,66,Marvelle Harris,Floater,two
+115,115,2019-07-25,2019,TBT 2019,AfterShocks,Iowa United,85,76,85,76,Clevin Hannah,Free throw,ft
+116,116,2019-07-25,2019,TBT 2019,Team Fredette,CitiTeam Blazers,99,96,99,96,Jordon Crawford,Mid-range,two
+117,117,2019-07-25,2019,TBT 2019,Team Brotherly Love,Playing for Jimmy V,80,67,80,67,Frantz Massenat,Free throw,ft
+118,118,2019-07-26,2019,TBT 2019,Armored Athlete,Team Draddy,96,69,96,69,Archie Goodwin,Three,three
+119,119,2019-07-26,2019,TBT 2019,Best Virginia,Seven City Royalty,79,63,79,63,Jaysean Paige,Alley-oop,two
+120,120,2019-07-26,2019,TBT 2019,Overseas Elite,Hilltop Dawgs,104,76,104,76,Johndre Jefferson,Lay-up,two
+121,121,2019-07-26,2019,TBT 2019,Team Fancy,GaelNation,99,93,99,93,A.J. English,Mid-range,two
+122,122,2019-07-26,2019,TBT 2019,Golden Eagles,Fort Hood Wounded Warriors,89,72,89,72,Dwight Buycks,Free throw,ft
+123,123,2019-07-26,2019,TBT 2019,The Web,Green Machine,94,93,94,93,ShawnDre' Jones,Lay-up,two
+124,124,2019-07-26,2019,TBT 2019,Boeheim's Army,We Are D3,68,61,68,61,Jordan Crawford,Free throw,ft
+125,125,2019-07-26,2019,TBT 2019,Eberlein Drive,L.A. Cheaters,86,84,86,84,Jerome Randle,Lay-up,two
+126,126,2019-07-26,2019,TBT 2019,Team Colorado,Purple & Black,96,93,96,93,Shannon Sharpe,Lay-up,two
+127,127,2019-07-26,2019,TBT 2019,Ram Nation,Team DRC,73,64,73,64,Tristan Spurlock,Dunk,two
+128,128,2019-07-26,2019,TBT 2019,Team Challenge ALS,Team Fredette,83,80,83,80,DeShawn Stephens,Lay-up,two
+129,129,2019-07-26,2019,TBT 2019,Boeheim's Army,GaelNation,84,74,84,74,Eric Devendorf,Mid-range,two
+130,130,2019-07-27,2019,TBT 2019,Golden Eagles,Team Colorado,83,81,83,81,Elgin Cook,Three,three
+131,131,2019-07-27,2019,TBT 2019,Armored Athlete,Team Brotherly Love,82,90,90,82,Ramone Moore,Lay-up,two
+132,132,2019-07-27,2019,TBT 2019,AfterShocks,Sideline Cancer,79,87,87,79,DeVonte Upson,Free throw,ft
+133,133,2019-07-27,2019,TBT 2019,Overseas Elite,Best Virginia,80,68,80,68,Jeremy Pargo,Free throw,ft
+134,134,2019-07-27,2019,TBT 2019,The Web,Team DRC,75,71,75,71,Tristan Spurlock,Three,three
+135,135,2019-07-27,2019,TBT 2019,Eberlein Drive,Team Challenge ALS,68,67,68,67,Taylor Braun,Lay-up,two
+136,136,2019-07-28,2019,TBT 2019,Overseas Elite,Team DRC,78,70,78,70,Jeremy Pargo,Three,three
+137,137,2019-07-28,2019,TBT 2019,Boeheim's Army,Brotherly Love,84,72,84,72,Ramone Moore,Mid-range,two
+138,138,2019-07-28,2019,TBT 2019,Golden Eagles,Sideline Cancer,88,80,88,80,Jamil Wilson,Three,three
+139,139,2019-08-01,2019,TBT 2019,Carmen's Crew,Eberlein Drive,79,71,79,71,Jeff Gibbs,Free throw,ft
+140,140,2019-08-01,2019,TBT 2019,Golden Eagles,Jackson TN UnderDawgs,79,62,79,62,Jamil Wilson,Three,three
+141,141,2019-08-02,2019,TBT 2019,Overseas Elite,Loyalty Is Love,86,73,86,73,Jeremy Pargo,Three,three
+142,142,2019-08-02,2019,TBT 2019,Team Hines,Team Brotherly Love,88,75,88,75,Darius Adams,Free throw,ft
+143,143,2019-08-04,2019,TBT 2019,Overseas Elite,Carmen's Crew,71,66,71,66,David Lighty,Lay-up,two
+144,144,2019-08-04,2019,TBT 2019,Golden Eagles,Team Hines,68,62,68,62,Travis Diener,Three,three
+145,145,2019-08-06,2019,TBT 2019,Carmen's Crew,Golden Eagles,66,60,66,60,William Buford,Free Throw,ft
+146,146,2020-07-04,2020,TBT 2020,Big X,D2,79,74,79,74,C.J. Jackson,Floater,two
+147,147,2020-07-04,2020,TBT 2020,Team Brotherly Love,Stillwater Stars,87,71,87,71,Khalif Wyatt,Three,three
+148,148,2020-07-04,2020,TBT 2020,House of 'Paign,War Tampa,76,53,76,53,Andres Feliz,Free Throw,ft
+149,149,2020-07-04,2020,TBT 2020,Team CP3,PrimeTime Players,76,74,76,74,C.J. Harris,Dunk,two
+150,150,2020-07-05,2020,TBT 2020,Herd That,Peoria All Stars,80,65,80,65,Zach Smith,Alley-oop,two
+151,151,2020-07-05,2020,TBT 2020,Team Hines,Sideline Cancer,93,91,93,91,Marcus Keene,Mid-range,two
+152,152,2020-07-05,2020,TBT 2020,Team HEARTFIRE,Men of Mackey,85,79,85,79,Isaac Haas,Lay-up,two
+153,153,2020-07-05,2020,TBT 2020,Armored Athlete,Power of the Paw,98,91,98,91,Josh Bostic,Three,three
+154,154,2020-07-06,2020,TBT 2020,Golden Eagles,Team CP3,76,67,76,67,Jarvis Williams,Lay-up,two
+155,155,2020-07-07,2020,TBT 2020,Team Challenge ALS,Sideline Cancer,76,66,76,66,Remy Abell,Three,three
+156,156,2020-07-07,2020,TBT 2020,Boeheim's Army,Men of Mackey,76,69,76,69,Brandon Triche,Free throw,ft
+157,157,2020-07-08,2020,TBT 2020,Red Scare,Big X,77,68,77,68,Ryan Mikesell,Three,three
+158,158,2020-07-08,2020,TBT 2020,Carmen's Crew,House of 'Paign,76,68,76,68,Kyle Vinales,Floater,two
+159,159,2020-07-09,2020,TBT 2020,The Money Team,Herd That,102,99,102,99,Ryan Luther,Lay-up,two
+160,160,2020-07-09,2020,TBT 2020,Overseas Elite,Armored Athlete,76,70,76,70,Frank Session,Free throw,ft
+161,161,2020-07-10,2020,TBT 2020,Golden Eagles,Team Brotherly Love,83,76,83,76,Elgin Cook,Tip-in,two
+162,162,2020-07-10,2020,TBT 2020,Red Scare,House of 'Paign,83,76,83,76,Trey Landers,Dunk,two
+163,163,2020-07-11,2020,TBT 2020,Overseas Elite,Herd That,93,76,93,76,Joe Johnson,Mid-range,two
+164,164,2020-07-11,2020,TBT 2020,Boeheim's Army,Sideline Cancer,65,48,65,48,Marcus Keene,Three,three
+165,165,2020-07-12,2020,TBT 2020,Golden Eagles,Red Scare,79,70,79,70,Jamil Wilson,Three,three
+166,166,2020-07-12,2020,TBT 2020,Overseas Elite,Sideline Cancer,67,65,67,65,Mo Creek,Three,three
+167,167,2020-07-14,2020,TBT 2020,Golden Eagles,Sideline Cancer,78,73,78,73,Travis Diener,Three,three
+194,194,2021-07-16,2021,TBT 2021,Team Arkansas,FW Funk,74,70,74,70,CJ Jones,Three,three
+195,195,2021-07-16,2021,TBT 2021,Purple & Black,Omaha Blue Crew,59,60,60,59,Deverell Biggs,Three,three
+196,196,2021-07-16,2021,TBT 2021,Team Challenge ALS,We Are D3,67,60,67,60,DeShawn Stephens,Dunk,two
+197,197,2021-07-16,2021,TBT 2021,AfterShocks,Ex-Pats,60,53,60,53,Rashard Kelly,Layup,two
+198,198,2021-07-17,2021,TBT 2021,Herd That,Team DRC,85,76,85,76,Rondale Watson,Put-back dunk,two
+199,199,2021-07-17,2021,TBT 2021,Florida TNT,Kimchi Express,83,59,83,59,Kenny Boynton,Mid-range,two
+200,200,2021-07-17,2021,TBT 2021,Best Virginia,Woco Showtime,70,67,70,67,Kevin Jones,Layup,two
+201,201,2021-07-17,2021,TBT 2021,LA Cheaters,Mental Toughness,76,73,76,73,Derrick Williams,Layup,two
+202,202,2021-07-17,2021,TBT 2021,Team 23,GA Kingz,91,64,91,64,Walt Lemon,Three,three
+203,203,2021-07-17,2021,TBT 2021,Eberlein Drive,NG Saints,86,68,86,68,Jeremy Evans,Free throw,ft
+204,204,2021-07-17,2021,TBT 2021,D2,Bleed Virginia,68,56,68,56,Kendale McCullum,Layup,two
+205,205,2021-07-17,2021,TBT 2021,The Enchantment,Stillwater Stars,83,84,84,83,Jeffery Carroll,Alley-oop,two
+206,206,2021-07-18,2021,TBT 2021,War Ready,Bucketneers,50,77,77,50,Tevin Glass,Layup,two
+207,207,2021-07-18,2021,TBT 2021,Armored Athlete,HBCUnited,88,52,88,52,QJ Peterson,Dunk,two
+208,208,2021-07-18,2021,TBT 2021,Team Challenge ALS,Team Arkansas,69,63,69,63,Marvelle Harris,Free throw,ft
+209,209,2021-07-18,2021,TBT 2021,AfterShocks,Omaha Blue Crew,76,73,76,73,Conner Frankamp,Layup,two
+210,210,2021-07-18,2021,TBT 2021,Sideline Cancer,Founding Fathers,80,77,80,77,Mo Creek,Three,three
+211,211,2021-07-18,2021,TBT 2021,PrimeTime Players,Fort Wayne Champs,61,72,72,61,Tayler Persons,Layup,two
+212,212,2021-07-18,2021,TBT 2021,Florida TNT,LA Cheaters,92,85,92,85,Kenny Boynton,Three,three
+213,213,2021-07-18,2021,TBT 2021,Eberlein Drive,Stillwater Stars,119,67,119,67,Trevelin Queen,Three,three
+214,214,2021-07-19,2021,TBT 2021,Armored Athlete,Bucketneers,60,79,79,60,Courtney Pigram,Three,three
+215,215,2021-07-19,2021,TBT 2021,Sideline Cancer,Fort Wayne Champs,92,71,92,71,Maxie Esho,Layup,two
+216,216,2021-07-19,2021,TBT 2021,Herd That,Team 23,71,74,74,71,Craig Sword,Three,three
+217,217,2021-07-19,2021,TBT 2021,Best Virginia,D2,63,51,63,51,Nathan Adrian,Three,three
+218,218,2021-07-20,2021,TBT 2021,Eberlein Drive,Florida TNT,67,74,74,67,Chris Warren,Three,three
+219,219,2021-07-20,2021,TBT 2021,AfterShocks,Team Challenge ALS,69,65,69,65,Conner Frankamp,Three,three
+220,220,2021-07-21,2021,TBT 2021,Sideline Cancer,Bucketneers,58,57,58,57,Marcus Keene,Three,three
+221,221,2021-07-21,2021,TBT 2021,Best Virginia,Team 23,67,75,75,67,Daniel Ochefu,Layup,two
+222,222,2021-07-23,2021,TBT 2021,The Money Team,The Region,86,71,86,71,Jordon Crawford,Mid-range,two
+223,223,2021-07-23,2021,TBT 2021,Team Hines,Brown & White,67,56,67,56,Justin Burrell,Hook shot,two
+224,224,2021-07-23,2021,TBT 2021,Men of Mackey,Ballinteers,83,74,83,74,Ra'Shad James,Layup,two
+225,225,2021-07-23,2021,TBT 2021,Carmen's Crew,Mid American Unity,77,65,77,65,Kosta Koufos,Free throw,ft
+226,226,2021-07-24,2021,TBT 2021,Boeheim's Army,Forces of Seoul,65,53,65,53,Tyrese Rice,Three,three
+227,227,2021-07-24,2021,TBT 2021,Wolf Blood,Category 5,65,74,74,65,Rion Brown,Three,three
+228,228,2021-07-24,2021,TBT 2021,House of 'Paign,Jackson TN UnderDawgs,58,64,64,58,Marquis Weddle,Free throw,ft
+229,229,2021-07-24,2021,TBT 2021,Red Scare,BC Vahakni City,88,44,88,44,Kendall Pollard,Mid-range,two
+230,230,2021-07-24,2021,TBT 2021,The Overlooked,HeartFIRE,65,78,78,65,Stefan Moody,Put-back tip,two
+231,231,2021-07-24,2021,TBT 2021,Blue Collar U,The Nerd Team,88,82,88,82,Wes Clark,Three,three
+232,232,2021-07-24,2021,TBT 2021,Always A Brave,Hoopville Warriors,75,73,75,73,Marcellus Sommerville,Layup,two
+233,233,2021-07-24,2021,TBT 2021,Zip 'Em Up,Ohio 1804,91,67,91,67,Trevon Bluiett,Put-back tip,two
+234,234,2021-07-25,2021,TBT 2021,Autism Army,SCD Hoops,76,48,76,48,J'Covan Brown,Three,three
+235,235,2021-07-25,2021,TBT 2021,Red Scare,Category 5,69,76,76,69,Davon Reed,Free throw,ft
+236,236,2021-07-25,2021,TBT 2021,Always Us,Peoria All-Stars,79,73,79,73,Dwayne Benjamin,Put-back dunk,two
+237,237,2021-07-25,2021,TBT 2021,Carmen's Crew,Men of Mackey,80,69,80,69,Julian Mavunga,Free throw,ft
+238,238,2021-07-25,2021,TBT 2021,Golden Eagles,B1 Ballers,94,66,94,66,Dwight Buycks,Layup,two
+239,239,2021-07-25,2021,TBT 2021,Team Hines,The Money Team,76,93,93,76,Xavier Munford,Three,three
+240,240,2021-07-25,2021,TBT 2021,Brotherly Love,Playing for Jimmy V,46,78,78,46,Mike Williams,Three,three
+241,241,2021-07-25,2021,TBT 2021,Zip 'Em Up,Blue Collar U,83,93,93,83,Wes Clark,Three,three
+242,242,2021-07-26,2021,TBT 2021,Always Us,Autism Army,71,76,76,71,Delroy James,Layup,two
+243,243,2021-07-26,2021,TBT 2021,Golden Eagles,Playing for Jimmy V,71,64,71,64,Jamil Wilson,Three,three
+244,244,2021-07-26,2021,TBT 2021,Boeheim's Army,HeartFIRE,68,62,68,62,Chris McCullough,Mid-range,two
+245,245,2021-07-26,2021,TBT 2021,Always A Brave,Jackson TN UnderDawgs,70,50,70,50,Marcellus Sommerville,Three,three
+246,246,2021-07-27,2021,TBT 2021,Blue Collar U,Category 5,78,61,78,61,Jeremy Harris,Three,three
+247,247,2021-07-27,2021,TBT 2021,Carmen's Crew,The Money Team,89,91,91,89,Xavier Munford,Mid-range,two
+248,248,2021-07-28,2021,TBT 2021,Golden Eagles,Autism Army,88,75,88,75,Travis Diener,Three,three
+249,249,2021-07-28,2021,TBT 2021,Boeheim's Army,Always A Brave,69,54,69,54,Chris McCullough,Free throw,ft
+250,250,2021-07-31,2021,TBT 2021,AfterShocks,Florida TNT,63,92,92,63,Dominique Jones,Three,three
+251,251,2021-07-31,2021,TBT 2021,Golden Eagles,Boeheim's Army,69,73,73,69,Tyrese Rice,Floater,two
+252,252,2021-07-31,2021,TBT 2021,Sideline Cancer,Team 23,71,78,78,71,Marcus Hall,Floater,two
+253,253,2021-07-31,2021,TBT 2021,The Money Team,Blue Collar U,81,84,84,81,Nick Perkins,Put-back tip,two
+254,254,2021-08-01,2021,TBT 2021,Boeheim's Army,Florida TNT,66,64,66,64,Tyrese Rice,Layup,two
+255,255,2021-08-01,2021,TBT 2021,Team 23,Blue Collar U,78,62,78,62,Marcus Hall,Layup,two
+256,256,2021-08-03,2021,TBT 2021,Boeheim's Army,Team 23,69,67,69,67,Keifer Sykes,Three,three
+314,314,2022-07-16,2022,TBT 2022,Americana for Autism,Peacock Nation,69,68,69,68,Nigel Johnson,Three,three
+315,315,2022-07-16,2022,TBT 2022,Gutter Cat Gang,The Cru,88,78,88,78,Jarell Eddie,Free throw,ft
+316,316,2022-07-16,2022,TBT 2022,Team Arkansas,DaGuys STL,72,69,72,69,Courtney Fortson,Three,three
+317,317,2022-07-16,2022,TBT 2022,Ex-Pats,Big 5,67,74,74,67,Quenton DeCosey,Layup,two
+318,318,2022-07-16,2022,TBT 2022,Always Us,Jackson UnderDawgs,79,78,79,78,Garrett Sim,Free throw,ft
+319,319,2022-07-16,2022,TBT 2022,YGC,Chicago Hoopville,79,74,79,74,Trey Davis,Free throw,ft
+320,320,2022-07-16,2022,TBT 2022,HBCUnited,Skip To My Lou,76,72,76,72,Malique Trent,Three,three
+321,321,2022-07-16,2022,TBT 2022,Omaha Blue Crew,Team Overtime,74,70,74,70,Deven Dorsett,Free throw,ft
+322,322,2022-07-17,2022,TBT 2022,Americana for Autism,Big 5,83,67,83,67,Isaiah Swann,Two-point jumper,two
+323,323,2022-07-17,2022,TBT 2022,Gutter Cat Gang,Always Us,72,62,72,62,Michael Roll,Floater,two
+324,324,2022-07-17,2022,TBT 2022,YGC,HBCUnited,59,66,66,59,Devante' Carter,Dunk,two
+325,325,2022-07-17,2022,TBT 2022,Omaha Blue Crew,Team Arkansas,63,69,69,63,Jimmy Whitt,Layup,two
+326,326,2022-07-18,2022,TBT 2022,Florida TNT,Team AboutBillions,114,57,114,57,Brandon Robinson,Three,three
+327,327,2022-07-18,2022,TBT 2022,LA Cheaters,Ram Up,73,68,73,68,Sedrick Barefield,Three,three
+328,328,2022-07-18,2022,TBT 2022,Sideline Cancer,Defeat Diabetes,78,77,78,77,Mike Daum,Three,three
+329,329,2022-07-18,2022,TBT 2022,Team Challenge ALS,Once A Bronco,87,71,87,71,Julian Gamble,Free Throw,ft
+330,330,2022-07-18,2022,TBT 2022,Nasty Nati,Fort Wayne Champs,67,71,71,67,Tayler Persons,Floater,two
+331,331,2022-07-18,2022,TBT 2022,Zip 'Em Up,Sweet Home Alabama,94,61,94,61,Kerem Kanter,Layup,two
+332,332,2022-07-18,2022,TBT 2022,HeartFIRE,Competitive Choice,84,75,84,75,Deandre Liggins,Three,three
+333,333,2022-07-18,2022,TBT 2022,The Enchantment,Panamaniacs,89,82,89,82,Joe Furstinger,Layup,two
+334,334,2022-07-19,2022,TBT 2022,Team Challenge ALS,LA Cheaters,74,80,80,74,Casper Ware,Two-point jumper,two
+335,335,2022-07-19,2022,TBT 2022,Gutter Cat Gang,Team Arkansas,62,52,62,52,Jarell Eddie,Two-point jumper,two
+336,336,2022-07-19,2022,TBT 2022,The Enchantment,HeartFIRE,74,79,79,74,Eric Washington,Layup,two
+337,337,2022-07-20,2022,TBT 2022,Florida TNT,Fort Wayne Champs,87,78,87,78,Johnathan Holton,Free Throw,ft
+338,338,2022-07-20,2022,TBT 2022,Zip 'Em Up,Sideline Cancer,89,81,89,81,JP Macura,Three,three
+339,339,2022-07-20,2022,TBT 2022,Americana for Autism,HBCUnited,67,63,67,63,Ronald March,Free Throw,ft
+340,340,2022-07-21,2022,TBT 2022,Zip 'Em Up,Florida TNT,72,76,76,72,Chris Warren,Three,three
+341,341,2022-07-21,2022,TBT 2022,HeartFIRE,LA Cheaters,86,72,86,72,Eric Washington,Two-point jumper,two
+342,342,2022-07-22,2022,TBT 2022,Friday Beers,Mental Toughness,82,69,82,69,Aubrey Dawkins,Three,three
+343,343,2022-07-22,2022,TBT 2022,Blue Collar U,NG Saints,91,64,91,64,Edric Dennis Jr,Three,three
+344,344,2022-07-22,2022,TBT 2022,Eberlein Drive,Bleed Green,78,79,79,78,Jordan Stevens,Three,three
+345,345,2022-07-22,2022,TBT 2022,Air Raiders,B1 Ballers,90,89,90,89,Norense Odiase,Free Throw,ft
+346,346,2022-07-22,2022,TBT 2022,The Nerd Team,Brown & White,79,71,79,71,Juan Rodriguez,Two-point jumper,two
+347,347,2022-07-22,2022,TBT 2022,Purple & Black,Lone Star Legends,75,73,75,73,Jacob Pullen,Three,three
+348,348,2022-07-22,2022,TBT 2022,Boeheim's Army,India Rising,90,62,90,62,Dee Bost,Three,three
+349,349,2022-07-22,2022,TBT 2022,AfterShocks,We Are D3,83,52,83,52,James Dicker,Free Throw,ft
+350,350,2022-07-23,2022,TBT 2022,Blue Collar U,Friday Beers,78,75,78,75,Blake Hamilton,Free Throw,ft
+351,351,2022-07-23,2022,TBT 2022,Boeheim's Army,The Nerd Team,74,81,81,74,Tyler Nelson,Three,three
+352,352,2022-07-23,2022,TBT 2022,Purple & Black,Bleed Green,62,87,87,62,Zach Simmons,Layup,two
+353,353,2022-07-23,2022,TBT 2022,AfterShocks,Air Raiders,70,60,70,60,James Dickey,Dunk,two
+354,354,2022-07-24,2022,TBT 2022,Bucketneers,Fully Loaded,83,73,83,73,Bo Hodges,Layup,two
+355,355,2022-07-24,2022,TBT 2022,The Money Team,Athletics Miami,71,67,71,67,Xavier Munford,Three,three
+356,356,2022-07-24,2022,TBT 2022,WoCo Showtime,War Ready,67,70,70,67,Danjel Purifoy,Three,three
+357,357,2022-07-24,2022,TBT 2022,Red Scare,CitiTeam,75,70,75,70,Jordan Sibert,Layup,two
+358,358,2022-07-24,2022,TBT 2022,Herd That,Founding Fathers,77,71,77,71,James Kelly,Three,three
+359,359,2022-07-24,2022,TBT 2022,Men of Mackey,Mid American Unity,76,58,76,58,Luis Jacobo,Layup,two
+360,360,2022-07-24,2022,TBT 2022,Best Virginia,Virginia Dream,75,45,75,45,Juwan Staten Sr,Free Throw,ft
+361,361,2022-07-24,2022,TBT 2022,Golden Eagles,Ohio 1804,77,72,77,72,Elgin Cook,Two-point jumper,two
+362,362,2022-07-25,2022,TBT 2022,Blue Collar U,The Nerd Team,83,62,83,62,Blake Hamilton,Three,three
+363,363,2022-07-25,2022,TBT 2022,AfterShocks,Bleed Green,70,69,70,69,Darral Willis Jr,Layup,two
+364,364,2022-07-26,2022,TBT 2022,Bucketneers,War Ready,83,80,83,80,Bo Hodges,Layup,two
+365,365,2022-07-26,2022,TBT 2022,The Money Team,Men of Mackey,92,75,92,75,Trevor Booker,Layup,two
+366,366,2022-07-26,2022,TBT 2022,Best Virginia,Herd That,89,79,89,79,Jamel Morris,Two-point jumper,two
+367,367,2022-07-26,2022,TBT 2022,Red Scare,Golden Eagles,62,56,62,56,Jordan Sibert,Three,three
+368,368,2022-07-27,2022,TBT 2022,Best Virginia,Bucketneers,63,62,63,62,Kevin Jones,Two-point jumper,two
+369,369,2022-07-27,2022,TBT 2022,Red Scare,The Money Team,83,81,83,81,Josh Cunningham,Two-point jumper,two
+370,370,2022-07-27,2022,TBT 2022,AfterShocks,Gutter Cat Gang,74,67,74,67,James Woodard,Layup,two
+371,371,2022-07-28,2022,TBT 2022,Florida TNT,Americana for Autism,83,93,93,83,Olufemi Olujobi,Three,three
+372,372,2022-07-29,2022,TBT 2022,HeartFIRE,Blue Collar U,66,74,74,66,CJ Massinburg,Two-point jumper,two
+373,373,2022-07-29,2022,TBT 2022,Red Scare,Best Virginia,67,60,67,60,Ryan Mikesell,Free Throw,ft
+374,374,2022-07-30,2022,TBT 2022,AfterShocks,Americana for Autism,75,78,78,75,Darryl Monroe,Free Throw,ft
+375,375,2022-07-30,2022,TBT 2022,Red Scare,Blue Collar U,69,74,74,69,Wes Clark,Two-point jumper,two
+376,376,2022-08-02,2022,TBT 2022,Blue Collar U,Americana for Autism,89,67,89,67,Montell McRae,Dunk,two
+377,377,2023-07-19,2023,TBT 2023,Bleed Green,Rise & Grind,94,78,94,78,Thomas Bell,Two-point jumper,two
+378,378,2023-07-19,2023,TBT 2023,HBCUnited,In The Lab,58,88,88,58,Abdoulaye Ndoye,Two-point layup,two
+379,379,2023-07-19,2023,TBT 2023,The Enchantment,Austin's Own,77,66,77,66,Evan Gilyard II,Three,three
+380,380,2023-07-19,2023,TBT 2023,Show Me Squad,Vegas Rebellion,96,90,96,90,Erick Neal,Two-point jumper,two
+381,381,2023-07-19,2023,TBT 2023,Air Raiders,Purple Hearts,83,64,83,64,Tariq Owens,Free Throw,ft
+382,382,2023-07-19,2023,TBT 2023,Mass Street,We Are D3,70,67,70,67,Thomas Robinson,Two-point layup,two
+383,383,2023-07-19,2023,TBT 2023,LA Cheaters,Living The Dream,86,72,86,72,Casper Ware,Three,three
+384,384,2023-07-20,2023,TBT 2023,HeartFIRE,JUCO Products,69,66,69,66,Marcus Hall,Free Throw,ft
+385,385,2023-07-20,2023,TBT 2023,Team Arkansas,Ram Up,70,58,70,58,Hunter Mickelson,Two-point layup,two
+386,386,2023-07-20,2023,TBT 2023,Beale Street Boys,Broad Street Birds,73,67,73,67,Adonis Thomas,Three,three
+387,387,2023-07-20,2023,TBT 2023,Purple & Black,DaGuys STL,72,59,72,59,Marcus Foster,Free Throw,ft
+388,388,2023-07-20,2023,TBT 2023,AfterShocks,B1 Ballers,66,54,66,54,Jordan Parks,Dunk,two
+389,389,2023-07-20,2023,TBT 2023,The Program for Autism,Team DRC,91,76,91,76,J'Covan Brown,Two-point jumper,two
+390,390,2023-07-21,2023,TBT 2023,Bucketneers,Fort Wayne Champs,52,85,85,52,Steph Hicks,Two-point layup,two
+391,391,2023-07-21,2023,TBT 2023,The Money Team,Nasty Nati,76,88,88,76,Jarron Cumberland,Three,three
+392,392,2023-07-21,2023,TBT 2023,Bleed Green,In The Lab,83,72,83,72,Jordan Stevens,Three,three
+393,393,2023-07-21,2023,TBT 2023,Purple & Black,Team Arkansas,52,63,63,52,Brandon Wood,Free Throw,ft
+394,394,2023-07-21,2023,TBT 2023,Zip 'Em Up,Georgia Kingz,84,78,84,78,Semaj Christon,Two-point jumper,two
+395,395,2023-07-21,2023,TBT 2023,Air Raiders,The Enchantment,67,84,84,67,Troy Simons,Dunk,two
+396,396,2023-07-21,2023,TBT 2023,AfterShocks,Beale Street Boys,73,69,73,69,Trey Wade,Two-point jumper,two
+397,397,2023-07-22,2023,TBT 2023,HeartFIRE,LA Cheaters,62,57,62,57,Craig Sword,Free Throw,ft
+398,398,2023-07-22,2023,TBT 2023,Mass Street,Show Me Squad,69,65,69,65,Thomas Robinson,Free Throw,ft
+399,399,2023-07-22,2023,TBT 2023,The Program for Autism,Fort Wayne Champs,86,74,86,74,J'Covan Brown,Three,three
+400,400,2023-07-22,2023,TBT 2023,Zip 'Em Up,Nasty Nati,73,77,77,73,Jacob Evans,Three,three
+401,401,2023-07-22,2023,TBT 2023,Bleed Green,The Enchantment,70,57,70,57,James Reese,Two-point jumper,two
+402,402,2023-07-23,2023,TBT 2023,Mass Street,HeartFIRE,60,73,73,60,John Gillon,Two-point layup,two
+403,403,2023-07-23,2023,TBT 2023,AfterShocks,Team Arkansas,63,59,63,59,Tyrus McGee,Three,three
+404,404,2023-07-24,2023,TBT 2023,Blue Collar U,Big 5,78,77,78,77,Nick Perkins,Two-point jumper,two
+405,405,2023-07-24,2023,TBT 2023,The Nerd Team,Happy Valley Hoopers,54,49,54,49,Prentiss Hubb,Two-point jumper,two
+406,406,2023-07-24,2023,TBT 2023,Boeheim's Army,Team Gibson,99,83,99,83,Dwight Buycks,Two-point layup,two
+407,407,2023-07-24,2023,TBT 2023,The Program for Autism,Nasty Nati,51,76,76,51,Jacob Evans,Three,three
+408,408,2023-07-24,2023,TBT 2023,Virginia Dream,The Commonwealth,79,73,79,73,Francis Fitzgerald,Two-point jumper,two
+409,409,2023-07-24,2023,TBT 2023,Gutter Cats,The Nawf,77,72,77,72,Jarell Eddie,Three,three
+410,410,2023-07-25,2023,TBT 2023,Challenge ALS: Florida,DawgTown,95,66,95,66,Niven Hart,Dunk,two
+411,411,2023-07-25,2023,TBT 2023,Shell Shock,Gataverse,77,74,77,74,Darryl Morsell,Two-point jumper,two
+412,412,2023-07-25,2023,TBT 2023,Sideline Cancer,Ram Nation,83,72,83,72,Nick McGlynn,Two-point jumper,two
+413,413,2023-07-25,2023,TBT 2023,The Ville,War Ready,91,67,91,67,Russ Smith,Three,three
+414,414,2023-07-25,2023,TBT 2023,Best Virginia,DuBois Dream,70,68,70,68,Erik Stevenson,Three,three
+415,415,2023-07-25,2023,TBT 2023,Eberlein Drive,Jackson TN UnderDawgs,68,88,88,68,Tevin Glass,Two-point layup,two
+416,416,2023-07-25,2023,TBT 2023,AfterShocks,HeartFIRE,53,76,76,53,Tevin Mack,Two-point layup,two
+417,417,2023-07-25,2023,TBT 2023,Herd That,Zoo Crew,86,51,86,51,Rob Gray,Free Throw,ft
+418,418,2023-07-26,2023,TBT 2023,Friday Beers,Athletics Miami,84,72,84,72,Aubrey Dawkins,Three,three
+419,419,2023-07-26,2023,TBT 2023,Team Colorado,Men of Mackey,68,70,70,68,Isaiah Wilkerson,Two-point jumper,two
+420,420,2023-07-26,2023,TBT 2023,Carmen's Crew,Team Overtime,80,68,80,68,Keith Wesson Jr,Free Throw,ft
+421,421,2023-07-26,2023,TBT 2023,Blue Collar U,Virginia Dream,107,86,107,86,Nick Perkins,Two-point layup,two
+422,422,2023-07-26,2023,TBT 2023,Red Scare,India Rising,67,77,77,67,Tajinder Lall,Two-point jumper,two
+423,423,2023-07-26,2023,TBT 2023,Boeheim's Army,The Nerd Team,83,75,83,75,Grant Riller,Free Throw,ft
+424,424,2023-07-27,2023,TBT 2023,Gutter Cats,Shell Shock,71,57,71,57,Michael Roll,Two-point jumper,two
+425,425,2023-07-27,2023,TBT 2023,The Ville,Jackson TN Underdawgs,79,74,79,74,Russ Smith,Free Throw,ft
+426,426,2023-07-27,2023,TBT 2023,Best Virginia,Herd That,61,74,74,61,Jon Elmore,Three,three
+427,474,2023-07-27,2023,TBT 2023,Sideline Cancer,Challenge ALS: Florida,60,51,60,51,Marcus Keene,Free Throw,ft
+428,474,2023-07-28,2023,TBT 2023,Friday Beers,Men of Mackey,73,68,73,68,Julian Gamble,Two-point layup,two
+429,475,2023-07-28,2023,TBT 2023,Carmen's Crew,India Rising,82,56,82,56,Jalen Tate,Free Throw,ft
+430,476,2023-07-28,2023,TBT 2023,Boeheim's Army,Blue Collar U,69,54,69,54,Chris McCullough,Three,three
+431,477,2023-07-29,2023,TBT 2023,The Ville,Gutter Cats,62,64,64,62,Jarell Eddie,Three,three
+432,478,2023-07-29,2023,TBT 2023,Sideline Cancer,Herd That,64,73,73,64,JP Tokoto,Two-point layup,two
+433,479,2023-07-29,2023,TBT 2023,Friday Beers,Carmen's Crew,72,63,72,63,Dee Bost,Three,three
+434,480,2023-07-30,2023,TBT 2023,Boeheim's Army,Herd That,71,88,88,71,Rob Gray,Two-point jumper,two
+435,481,2023-07-31,2023,TBT 2023,Friday Beers,Nasty Nati,72,66,72,66,Daishon Knight,Two-point jumper,two
+436,482,2023-07-31,2023,TBT 2023,Gutter Cats,Bleed Green,61,72,72,61,Jordan Stevens,Free Throw,ft
+437,483,2023-08-02,2023,TBT 2023,HeartFIRE,Herd That,73,68,73,68,Raphiael Putner,Three,three
+438,484,2023-08-02,2023,TBT 2023,Friday Beers,Bleed Green,65,68,68,65,Jordan Stevens,Three,three
+439,485,2023-08-03,2023,TBT 2023,HeartFIRE,Bleed Green,78,73,78,73,Davin White,Two-point layup,two
+440,486,2024-07-19,2024,TBT 2024,Team Arkansas,Eberlein Drive,76,79,79,76,Tyler Stone,Two-point jumper,two
+441,487,2024-07-19,2024,TBT 2024,Team Gibson,Dream 34,67,76,76,67,QJ Peterson,Three,three
+442,488,2024-07-19,2024,TBT 2024,WoCo Showtime,The Nawf,76,87,87,76,Damion Rosser,Free Throw,ft
+443,489,2024-07-19,2024,TBT 2024,The Program NYC for Autism,Challenge ALS,67,69,69,67,Jeff Ledbetter,Three,three
+444,490,2024-07-19,2024,TBT 2024,Men of Mackey,Fort Wayne Champs,75,63,75,63,Eric Hunter,Three,three
+445,491,2024-07-19,2024,TBT 2024,Brown Ballers,Red Rose Thunder,53,83,83,53,Melik Martin,Two-point layup,two
+446,492,2024-07-19,2024,TBT 2024,Herd That,Jackson TN Boom,92,57,92,57,Stevie Browning,Three,three
+447,493,2024-07-19,2024,TBT 2024,The Enchantment,Once A Bronco,53,60,60,53,Justinian Jessup,Free Throw,ft
+448,494,2024-07-19,2024,TBT 2024,All Good Dawgs,Fail Harder,90,67,90,67,Sean McDermott,Two-point layup,two
+449,495,2024-07-19,2024,TBT 2024,Zip 'Em Up,Takeover BC,75,91,91,75,AJ English,Three,three
+450,496,2024-07-19,2024,TBT 2024,War Ready,D2 Waymakers,80,73,80,73,Wendell Green,Three,three
+451,497,2024-07-19,2024,TBT 2024,Bleed Green,LA Ignite,78,63,78,63,Jordan Stevens,Two-point jumper,two
+452,498,2024-07-19,2024,TBT 2024,Assembly Ball,The Cru,89,79,89,79,Julian Gamble,Two-point layup,two
+453,499,2024-07-19,2024,TBT 2024,Nasty Nati,Team AboutBillions,66,70,70,66,Tyonte Robertson,Three,three
+454,500,2024-07-19,2024,TBT 2024,La Familia,305 Ballers,82,56,82,56,Brennan Canada,Free Throw,ft
+455,501,2024-07-19,2024,TBT 2024,Forever Coogs,Austins Own,71,60,71,60,Wes Van Beck,Three,three
+456,502,2024-07-20,2024,TBT 2024,We Are D3,Sweet Home Alabama,88,72,88,72,Dimitrius Underwood,Two-point jumper,two
+457,503,2024-07-20,2024,TBT 2024,The Ville,uKnighted,79,70,79,70,Chris Jones,Two-point jumper,two
+458,504,2024-07-20,2024,TBT 2024,DuBois Dream,Happy Valley Hoopers,77,88,88,77,John Harrar,Two-point layup,two
+459,505,2024-07-20,2024,TBT 2024,AfterShocks,Midtown Prestige,86,71,86,71,Jeremiah Martin,Two-point layup,two
+460,506,2024-07-20,2024,TBT 2024,HeartFIRE,Rise & Grind,68,64,68,64,Craig Sword,Free Throw,ft
+461,507,2024-07-20,2024,TBT 2024,Team Diesel,Team DRC,79,85,85,79,Paul Harrison,Free Throw,ft
+462,508,2024-07-20,2024,TBT 2024,Best Virginia,Brotherly Love,94,69,94,69,Jonathan Holton,Two-point layup,two
+463,509,2024-07-20,2024,TBT 2024,Purple Reign,Team Colorado,67,71,71,67,Andre Roberson,Two-point layup,two
+464,510,2024-07-20,2024,TBT 2024,Red Scare,DaGuys STL,88,74,88,74,Scoochie Smith,Three,three
+465,511,2024-07-20,2024,TBT 2024,Sideline Cancer,Veniceball,100,77,100,77,Alonzo Verge,Three,three
+466,512,2024-07-20,2024,TBT 2024,Stars of Storrs,Herkimer Orginials,85,52,85,52,Elijah Thomas,Dunk,two
+467,513,2024-07-20,2024,TBT 2024,Florida TNT,LA Cheaters,81,61,81,61,Chris Warren,Three,three
+468,514,2024-07-20,2024,TBT 2024,Carmen's Crew,Purple Hearts,93,58,93,58,Jeff Gibbs,Three,three
+469,515,2024-07-20,2024,TBT 2024,Run DFW,Team Fredette,75,77,77,75,David Sloan,Two-point jumper,two
+470,516,2024-07-20,2024,TBT 2024,Zoo Crew,Million $$ Worth of Game,98,95,98,95,Jamel Artis,Free Throw,ft
+471,517,2024-07-20,2024,TBT 2024,Mass Street,Ram Up,81,68,81,68,Dedric Lawson,Free Throw,ft
+472,518,2024-07-21,2024,TBT 2024,Herd That,War Ready,63,59,63,59,Tyrus McGee,Three,three
+473,519,2024-07-21,2024,TBT 2024,Dream 34,Takeover BC,85,88,88,85,AJ English,Two-point layup,two
+474,520,2024-07-21,2024,TBT 2024,La Familia,The Nawf,81,64,81,64,Kerem Kanter,Three,three
+475,521,2024-07-21,2024,TBT 2024,Red Rose Thunder,Team AboutBillions,87,65,87,65,Ryan Richards,Two-point jumper,two
+476,522,2024-07-21,2024,TBT 2024,Bleed Green,Challenge ALS,63,66,66,63,Luis Rodriguez,Two-point jumper,two
+477,523,2024-07-21,2024,TBT 2024,All Good Dawgs,Eberlein Drive,73,88,88,73,Anthony Clemens,Three,three
+478,524,2024-07-21,2024,TBT 2024,Forever Coogs,Once A Bronco,79,76,79,76,Devin Davis,Free Throw,ft
+479,525,2024-07-21,2024,TBT 2024,Assembly Ball,Men of Mackey,68,55,68,55,Julian Gamble,Free Throw,ft
+480,526,2024-07-22,2024,TBT 2024,HeartFIRE,We Are D3,70,68,70,68,Tevin Mack,Two-point layup,two
+481,527,2024-07-22,2024,TBT 2024,Stars of Storrs,Happy Valley Hoopers,83,94,94,83,Greg Lee,Three,three
+482,528,2024-07-22,2024,TBT 2024,The Ville,Sideline Cancer,71,69,71,69,Montrezl Harrell,Free Throw,ft
+483,529,2024-07-22,2024,TBT 2024,Mass Street,Florida TNT,76,59,76,59,Lagerald Vick,Three,three
+484,530,2024-07-22,2024,TBT 2024,Red Scare,Carmen's Crew,60,71,71,60,Andre Wesson,Three,three
+485,531,2024-07-22,2024,TBT 2024,Zoo Crew,Best Virginia,91,79,91,79,Mike Young,Two-point jumper,two
+486,532,2024-07-22,2024,TBT 2024,Team Fredette,Team DRC,74,79,79,74,Deshawn Munson,Two-point layup,two
+487,533,2024-07-22,2024,TBT 2024,AfterShocks,Team Colorado,61,65,65,61,D'Shawn Schwartz,Three,three
+488,534,2024-07-23,2024,TBT 2024,Assembly Ball,Eberlein Drive,79,82,82,79,Jake Stephens,Two-point tip-in,two
+489,535,2024-07-23,2024,TBT 2024,Red Rose Thunder,Takeover BC,63,88,88,63,Samuel Idowu,Free Throw,ft
+490,536,2024-07-23,2024,TBT 2024,La Familia,Herd That,66,95,95,66,James Young,Three,three
+491,537,2024-07-23,2024,TBT 2024,Forever Coogs,Challenge ALS,75,70,75,70,Melvin Frazier,Free Throw,ft
+492,538,2024-07-24,2024,TBT 2024,The Ville,Team DRC,83,68,83,68,Chris Jones,Three,three
+493,539,2024-07-24,2024,TBT 2024,Zoo Crew,Happy Valley Hoopers,82,85,85,82,Samuel Sessoms,Two-point layup,two
+494,540,2024-07-24,2024,TBT 2024,HeartFIRE,Carmen's Crew,70,74,74,70,Jamel Morris,Three,three
+495,541,2024-07-24,2024,TBT 2024,Mass Street,Team Colorado,81,84,84,81,D'Shawn Schwartz,Two-point jumper,two
+496,542,2024-07-29,2024,TBT 2024,Carmen's Crew,Takeover BC,90,74,90,74,Desonta Bradford,Two-point jumper,two
+497,543,2024-07-24,2024,TBT 2024,The Ville,La Familia,61,70,70,61,Andrew Harrison,Three,three
+498,544,2024-07-30,2024,TBT 2024,Happy Valley Hoopers,Eberlein Drive,71,85,85,71,Jake Stephens,Two-point layup,two
+499,545,2024-07-30,2024,TBT 2024,Forever Coogs,Team Colorado,74,49,74,49,Fabian White,Dunk,two
+500,546,2024-08-02,2024,TBT 2024,Forever Coogs,Eberlein Drive,76,73,76,73,Rob Gray,Two-point jumper,two
+501,547,2024-08-02,2024,TBT 2024,La Familia,Carmen's Crew,70,76,76,70,Jamel Morris,Three,three
+502,548,2024-08-04,2024,TBT 2024,Forever Coogs,Carmen's Crew,65,69,69,65,Jared Sullinger,Two-point jumper,two
+503,549,2025-07-18,2025,TBT 2025,Red Rose Thunder,Magic Show,70,59,70,59,Anthony Smith,Free Throw,ft
+504,550,2025-07-18,2025,TBT 2025,Dunkin Dogs (Louisiana Tech),Tampa Florida Pickup Basketball,69,70,70,69,Isiah Adams,Two-point jumper,two
+505,551,2025-07-18,2025,TBT 2025,Happy Valley Hoopers (Penn State),Raleigh 919 Legends,75,79,79,75,Jeremiah Pope,Two-point jumper,two
+506,552,2025-07-18,2025,TBT 2025,Court Street Kings (Ohio),The Nawf,74,62,74,62,Ben Vander Plas,Two-point jumper,two
+507,553,2025-07-18,2025,TBT 2025,Eberlein Drive,Richards Elite,81,63,81,63,Anthony Clemmons,Two-point jumper,two
+508,554,2025-07-18,2025,TBT 2025,Fire Family,Run DFW,85,65,85,65,Willie Warrren,Two-point jumper,two
+509,555,2025-07-18,2025,TBT 2025,Shell Shock (Maryland),Love Virginia,75,74,75,74,Ronald March,Free Throw,ft
+510,556,2025-07-18,2025,TBT 2025,Herd That,Sikh Warriors,84,71,84,71,JP Tokoto,Free Throw,ft
+511,557,2025-07-18,2025,TBT 2025,War Ready (Auburn),X-Rayted,61,55,61,55,Laron Smith,Two-point jumper,two
+512,558,2025-07-18,2025,TBT 2025,Challenge ALS,Austin's Own (Texas),75,73,75,73,ordion Nicholas,Two-point jumper,two
+513,559,2025-07-18,2025,TBT 2025,Founding Fathers (JMU),NXT ERA ELITE,64,82,82,64,Ahmad Gilbert,Two-point jumper,two
+514,560,2025-07-18,2025,TBT 2025,Best Virginia,DuBois Dream,72,69,72,69,Toby Okani,Free Throw,ft
+515,561,2025-07-18,2025,TBT 2025,La Familia (Kentucky),Stroh's Squad (Bowling Green),105,52,105,52,Ansley Almonor,Three,three
+516,562,2025-07-18,2025,TBT 2025,Aftershocks (Wichita State),No Excuses,74,51,74,51,Trey Wade,Free Throw,ft
+517,563,2025-07-19,2025,TBT 2025,The Ville (Louisville),Boston v Cancer,91,71,91,71,Chris Jones,Three,three
+518,564,2025-07-19,2025,TBT 2025,D3,Layne's Hope,75,71,75,71,Ty Nichols,Free Throw,ft
+519,565,2025-07-19,2025,TBT 2025,All Good Dawgs (Butler),Shield 219 (Valparaiso),77,69,77,69,Ty Groce,Two-point jumper,two
+520,566,2025-07-19,2025,TBT 2025,Purple Reign (Kansas State),The Shine,85,84,85,84,Shaun Williams,Three,three
+521,567,2025-07-19,2025,TBT 2025,Sideline Cancer,Madd Katts,84,82,84,82,Alonzo Verge Jr,Two-point jumper,two
+522,568,2025-07-19,2025,TBT 2025,Green Mountain Men (Vermont),Rise and Grind,66,64,66,64,Robin Dunkin,Two-point jumper,two
+523,569,2025-07-19,2025,TBT 2025,Assembly Ball (Indiana),Fail Harder,76,89,89,76,Reginald Kissoonlal,Two-point jumper,two
+524,570,2025-07-19,2025,TBT 2025,JHX Hoops (Kansas),OffDaHook,91,78,91,78,Cliff Alexander,Two-point jumper,two
+525,571,2025-07-19,2025,TBT 2025,Team Diesel,LA Ignite,82,93,93,82,Rawle Alkins,Two-point jumper,two
+526,572,2025-07-19,2025,TBT 2025,Boeheim's Army (Syracuse),Herkimer Originals,97,71,97,71,Elijah Hughes,Three,three
+527,573,2025-07-19,2025,TBT 2025,Sheffield Sharks,DaGuys STL,70,64,70,64,Mervin James,Two-point jumper,two
+528,574,2025-07-19,2025,TBT 2025,Carmen's Crew,GoTime Green Machine,78,67,78,67,Jamel Morris,Two-point jumper,two
+529,575,2025-07-19,2025,TBT 2025,Florida DRC,Team 901,83,89,89,83,Chandler Lawson,Three,three
+530,576,2025-07-19,2025,TBT 2025,Stars of Storrs (UCONN),Brown Ballers,90,78,90,78,Ryan Boatright,Three,three
+531,577,2025-07-19,2025,TBT 2025,Locked In Elite,Fort Wayne Champs,56,103,103,56,Jitaurious Gordon,Two-point jumper,two
+532,578,2025-07-20,2025,TBT 2025,Eberlein Drive,Tampa Florida Pickup Basketball,86,68,86,68,Pedro Bradshaw,Two-point jumper,two
+533,579,2025-07-20,2025,TBT 2025,Shell Shock (Maryland),Red Rose Thunder,81,78,81,78,Darryl Morsell,Two-point jumper,two
+534,580,2025-07-20,2025,TBT 2025,La Familia (Kentucky),War Ready (Auburn),80,76,80,76,Archie Goodwin,Two-point jumper,two
+535,581,2025-07-20,2025,TBT 2025,Elite Nation,Court Street Kings,88,85,88,85,Malik Osborne,Two-point jumper,two
+536,582,2025-07-20,2025,TBT 2025,NXT ERA ELITE,Raleigh 919 Legends,70,44,70,44,Jordan Dingle,Two-point jumper,two
+537,583,2025-07-20,2025,TBT 2025,Herd That,Best Virginia,75,82,82,75,Tre Mitchell,Two-point jumper,two
+538,584,2025-07-20,2025,TBT 2025,The Ville,Sideline Cancer),63,73,73,63,Jermaine Marrow,Three,three
+539,585,2025-07-20,2025,TBT 2025,Forever Coogs,Fire Family,82,69,82,69,Nijal Pearson,Three,three
+540,586,2025-07-20,2025,TBT 2025,Team 901,LA Ignite,79,83,83,79,Dakari Tucker,Two-point jumper,two
+541,587,2025-07-20,2025,TBT 2025,Aftershocks (Wichita State),Challenge ALS,85,68,85,68,Chavez Goodwin,Two-point jumper,two
+542,588,2025-07-21,2025,TBT 2025,Stars of Storrs (UCONN),Green Mountain Men (Vermont),78,76,78,76,Ryan Boatright,Three,three
+543,589,2025-07-21,2025,TBT 2025,Carmen's Crew,Fort Wayne Champs,73,69,73,69,Desonta Bradford,Two-point jumper,two
+544,590,2025-07-21,2025,TBT 2025,Heartfire,Sheffield Sharks,89,70,89,70,DJ Kennedy,Two-point jumper,two
+545,591,2025-07-21,2025,TBT 2025,Boeheim's Army (Syracuse),We Are D3,78,81,81,78,Ty Nichols,Two-point jumper,two
+546,592,2025-07-21,2025,TBT 2025,All Good Dawgs (Butler),Fail Harder,77,80,80,77,Jordan Walker,Two-point jumper,two
+547,593,2025-07-21,2025,TBT 2025,JHX Hoops (Kansas),Purple Reign (Kansas State),59,57,59,57,LeGerald Vick,Two-point jumper,two
+548,594,2025-07-22,2025,TBT 2025,La Familia (Kentucky),Eberlein Drive,70,71,71,70,Anthony Clemmons,Three,three
+549,595,2025-07-22,2025,TBT 2025,Shell Shock (Maryland),NXT ERA ELITE,68,62,68,62,Ronald March,Three,three
+550,596,2025-07-22,2025,TBT 2025,Elite Nation,Best Virginia,68,79,79,68,James Reese V,Two-point jumper,two
+551,597,2025-07-22,2025,TBT 2025,Carmen's Crew,Fail Harder,62,68,68,62,Darius Adams,Two-point jumper,two
+552,598,2025-07-22,2025,TBT 2025,Forever Coogs (Houston),Aftershocks (Wichita State),63,66,66,63,Marcus Keene,Three,three
+553,599,2025-07-23,2025,TBT 2025,Stars of Storrs (UCONN),We Are D3,68,76,76,68,David Murray,Two-point jumper,two
+554,600,2025-07-23,2025,TBT 2025,Heartfire,JHX Hoops (Kansas),71,68,71,68,Eric Washington,Two-point jumper,two
+555,601,2025-07-23,2025,TBT 2025,Sideline Cancer,LA Ignite,74,71,74,71,Chris Coffey,Two-point jumper,two
+556,602,2025-07-27,2025,TBT 2025,We Are D3,Fail Harder,95,93,95,93,Christian Parker,Two-point jumper,two
+557,603,2025-07-27,2025,TBT 2025,Heartfire,Aftershocks (Wichita State),68,74,74,68,Nike Sibande,Two-point jumper,two
+558,604,2025-07-28,2025,TBT 2025,Shell Shock (Maryland),Best Virginia (West Virginia),61,74,74,61,DJ Weatherspoon,Two-point jumper,two
+559,605,2025-07-28,2025,TBT 2025,Eberlein Drive,Sideline Cancer,88,75,88,75,Gabe York,Two-point jumper,two
+560,606,2025-07-31,2025,TBT 2025,Eberlein Drive,Best Virginia,85,77,85,77,Gabe York,Three,three
+561,607,2025-07-31,2025,TBT 2025,Aftershocks,We Are D3,66,54,66,54,Marcus Keene,Free Throw,ft
+562,608,2025-08-03,2025,TBT 2025,Aftershocks,Eberlein Drive,82,67,82,67,Marcus Keene,Free Throw,ft
+563,609,2026-07-18,2026,TBT 2026,The Ville (Louisville),La Familia (Kentucky),68,72,72,68,Darryl Morsell,Dunk,two
+564,610,2026-07-20,2026,TBT 2026,La Familia (Kentucky),The Ville (Louisville),62,82,82,62,Montrezl Harrell,Lay-up,two
+565,611,2026-07-20,2026,TBT 2026,The Enchantment (New Mexico),AfterShocks,77,98,98,77,Rashard Kelly,Three,three
+566,612,2026-07-21,2026,TBT 2026,Boeheim's Army,Hall in,82,52,82,52,Ty Nichols,Two-point jumper,two
+567,613,2026-07-21,2026,TBT 2026,JHX Hoops,Purple Reign,80,61,80,61,Brandon Childress,Two-point jumper,two
+568,614,2026-07-22,2026,TBT 2026,The Ville,La Familia,57,63,63,57,Archie Goodwin,Two-point jumper,two
+569,615,2026-07-22,2026,TBT 2026,Red Rose War Ready,Heartfire Elite,75,72,75,72,Wendell Green Jr,Lay-up,two
+570,616,2026-07-22,2026,TBT 2026,Purple Reign,JHX Hoops,80,84,84,80,Frank Mason III,Lay-up,two
+571,617,2026-07-22,2026,TBT 2026,Gotham City Bockers,Davis Steel,76,79,79,76,Terrell Brown,Two-point jumper,two
+572,618,2026-07-23,2026,TBT 2026,Hall In,Boeheim's Army,76,81,81,76,Wes Brown,Free Throw,ft
+573,619,2026-07-23,2026,TBT 2026,Red Rose War Ready,The Mecca,64,68,68,64,Terrell Carter II,Free Throw,ft
+574,620,2026-07-23,2026,TBT 2026,The Enchantment,Aftershocks,74,68,74,68,Vance Jackson,Three,three
+575,621,2026-07-23,2026,TBT 2026,Gotham City Bockers,Knueppel Crew,64,77,77,64,Nick Mcglynn,Lay-up,two
+576,622,2026-07-24,2026,TBT 2026,JHX Hoops,Purple Reign,62,55,62,55,Frank Mason III,Lay-up,two
+577,623,2026-07-24,2026,TBT 2026,The Mecca,Heartfire Elite,84,90,90,84,Kerem Kanter,Lay-up,two
+578,624,2026-07-24,2026,TBT 2026,The Enchantment,Aftershocks,67,73,73,67,QJ Peterson,Three,three
+579,625,2026-07-24,2026,TBT 2026,Davis Steel,Knueppel Crew,86,59,86,59,James Reese,Lay-up,two
+580,626,2026-07-26,2026,TBT 2026,Boeheim's Army,La Familia,66,70,70,66,Kahlil Whitney,Dunk,two
+581,627,2026-07-26,2026,TBT 2026,The Mecca,Knueppel Crew,76,69,76,69,Marvelle Harris,Three,three
+582,628,2026-07-27,2026,TBT 2026,Gotham City Bockers,Red Rose War Ready,63,65,65,63,Ishmael Lane,Free Throw,ft
+583,629,2026-07-27,2026,TBT 2026,JHX Hoops,Aftershocks,64,59,64,59,Frank Mason III,Three,three
+584,630,2026-07-28,2026,TBT 2026,Red Rose War Ready,Davis Steel,67,83,83,67,Gabe York,Free Throw,ft
+585,631,2026-07-28,2026,TBT 2026,The Mecca,Heartfire Elite,84,80,84,80,Marvelle Harris,Lay-up,two
+586,632,2026-07-29,2026,TBT 2026,JHX Hoops,La Familia,65,78,78,65,Archie Goodwin,Two-point jumper,two
+587,633,2026-07-30,2026,TBT 2026,The Mecca,Davis Steel,69,71,71,69,Terrell Brown,Three,three
+588,634,2026-08-02,2026,TBT 2026,Davis Steel,La Familia,67,59,67,59,Terrell Brown,two-point jumper,two

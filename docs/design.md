@@ -205,3 +205,26 @@ an API that refuses requests without the site's key. Chester decided on
 December 8, 2026 to ask both for written consent, and both requests were
 emailed that day; either joins the study if it says yes. NBA All-Star target-score games are excluded by Chester's
 decision (December 8, 2026): exhibitions, not competitive play.
+
+### Real Elam endings from TBT (added December 9, 2026)
+
+TBT answered on December 8, 2026: "We consent." On December 9 Freddy
+Stanley of TBT sent its Elam Ending All-Time Catalogue (634 rows, one per
+ending, with the scorer and type of the final shot). Chester's decisions
+that day:
+
+- Sources: the catalogue for every TBT ending (2017 Jamboree, 2018 to
+  2026) plus the 2024 to 2026 play-by-play, which checks the catalogue's
+  shot types and adds the target, the points still needed, and the clock.
+  Where both exist, the play-by-play finish is used.
+- The catalogue's CEBL rows (2020-2021) are held out until TBT or CEBL
+  says they may be used. All-Star rows stay excluded.
+- Per-game rows are published with the scorer's name.
+- Shot types map to three finishes by an explicit table in
+  `python/15_tbt_catalogue.py`: free throw is ft; three and three-pointer
+  are three; every made two (lay-up, dunk, floater, jumper, tip-in,
+  goaltending, and the rest) is two. A spelling the table does not know
+  stops the import.
+- The catalogue was read from a PDF export; when TBT sends the
+  spreadsheet itself, the import switches to it after a row-by-row diff.
+
