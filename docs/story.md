@@ -262,9 +262,11 @@ to make free-throw finishes rarer.
 
 TBT is not the NBA or WNBA: it is a summer tournament with its own
 rosters, and teams with a season to play may close games differently. Its
-rules differ too: since 2020, a team fouled in the bonus during the Elam
+rules differ too: from 2020, a team fouled in the bonus during the Elam
 Ending gets one free throw and keeps the ball, not two free throws, a change
 ESPN reported on March 4, 2020 as aimed at fewer game-ending free throws.
+No later TBT rules page was found, so this study does not confirm that the
+rule still applies.
 The NBA and WNBA races here were played under each league's own foul
 rules. The catalogue's shot types for 2017 to 2023 are TBT's own record; only 2024 to
 2026 could be checked against play-by-play. Two 2024 play-by-play logs do
