@@ -271,9 +271,10 @@ and the first team to reach the leading score plus 8 wins. This study asks
 what that rule would have done to the last three seasons of both leagues:
 4,866 games, every regular-season and playoff game of NBA 2023-24 to 2025-26
 and WNBA 2024 to 2026. The short answer: under the TBT settings it would
-barely move the odds of the team ahead, and it would remove the
-clock-driven endings in which the last two minutes of a close NBA game take
-a median of 10.2 real minutes. How many winners it would change, this data
+barely move the odds of the team ahead, and it would turn off the clock
+that drives today's endings, in which the last two minutes of a close NBA
+game take a median of 10.2 real minutes. How long an Elam ending itself
+would take is not measured here. How many winners it would change, this data
 cannot pin down: a literal replay of the real play-by-play changes 3.0% of
 NBA regular-season games, and treating the Elam ending as independent of
 the real one changes 14.5%. In the replay, the changes fall on games that
@@ -287,7 +288,7 @@ a target inside games.</p>
 <div class="sub">NBA regular-season games whose real play-by-play, read under the rule, crowns the other team (111 of 3,690; 95% interval 2.5% to 3.6%). The replay cannot decide 38% of games; among the rest, 4.8% change winner.</div></div>
 <div class="tile"><div class="label">Leader's odds</div>
 <div class="value">90.7 vs 90.6</div>
-<div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model. Difference -0.2 points, 95% interval -1.0 to +0.7.</div></div>
+<div class="sub">Percent of NBA regular-season games won by the team ahead at the trigger: real games against the race model. Difference -0.16 points (from the unrounded rates), 95% interval -1.0 to +0.7.</div></div>
 <div class="tile"><div class="label">Model check</div>
 <div class="value">9,092</div>
 <div class="sub">Real races to leader + 8 inside games; the model is within about 1.3 points of the observed rate in every bin, though above it in 6 of 6.</div></div>
@@ -374,7 +375,7 @@ games whose possessions set the scoring rates, so this check is in-sample.</p>
 <figure class="figure-card"><iframe src="figures/fig3_calibration_py.html" loading="lazy" style="height:436px" title="Calibration"></iframe><figcaption>Predicted against observed on 9,092 real races to leader + 8 in the second and third quarters. Points on the dashed line would be perfect; every bin is within about 1.3 points of it, and every bin sits slightly on the favorite's side.</figcaption></figure>
 <p>Applied to the endings, it says the rule would barely change how often the
 team ahead at the trigger wins: 90.7% of NBA regular-season games under the
-clock, 90.6% under Elam, a difference of -0.2 points with a 95% interval of
+clock, 90.6% under Elam, a difference of -0.16 points with a 95% interval of
 -1.0 to +0.7. In the WNBA it is 90.0% against 89.3%, a difference of -0.8
 points (-2.6 to +1.1). Neither difference is distinguishable from zero in
 this data. Since endgame leaders sit in the model's top bins, where it runs
@@ -457,7 +458,10 @@ played the Elam Ending since 2017, keeps a catalogue of every one: the
 date, the final score, the player who hit the final shot, and the type of
 shot. TBT shared it for this study. Across 505 TBT games from 2017 to 2026,
 the winning point was a free throw in 93, or 18.4% (95% interval 15.3% to
-22.0%). Two-point baskets ended 251 games and threes 161.</p>
+22.0%). Two-point baskets ended 251 games and threes 161. TBT's target
+was the leading score plus 8 by 2020, as reported by ESPN on March 4,
+2020. Secondary sources say it was plus 7 in 2017 and 2018; that is
+unverified here, and those two years hold 82 of the 505 games.</p>
 <p>TBT's play-by-play for 2024 to 2026 checks the catalogue. In all 142 games
 where the play-by-play shows a clear target, it names the same kind of
 final shot as the catalogue. Those games give 15.5% (22 of 142; 10.5% to
@@ -496,11 +500,16 @@ guess: with a minute or more left its share is 30.5%, though the interval,
 24.8% to 36.8%, rests on 220 games. A worry going in was that a real
 ending, with the team-foul bonus on more often than in a mid-game race,
 might end at the line more often. TBT's games show it does not, at least
-not by enough to see.</p>
+not by enough to see, though TBT's own bonus-foul rule (below) is meant
+to make free-throw finishes rarer.</p>
 <figure class="figure-card"><iframe src="figures/fig5_prior_check_py.html" loading="lazy" style="height:516px" title="Prior check"></iframe><figcaption>Free-throw share of the final point by source, with 95% intervals, against the 25% guess (dashed). The top rows are TBT's real Elam endings: every game from 2017 to 2026 in TBT's catalogue, and the 2024 to 2026 games checked against play-by-play. Replay early means the target was reached with 1:00 or more left in the fourth quarter; late means the final minute. TBT, both mid-game estimates, and the NBA early replay sit below the guess; the WNBA early replay straddles it; the late replay, driven by clock-stopping fouls, sits far above it.</figcaption></figure>
 <p>TBT is not the NBA or WNBA: it is a summer tournament with its own
-rosters, and teams with a season to play may close games differently. The
-catalogue's shot types for 2017 to 2023 are TBT's own record; only 2024 to
+rosters, and teams with a season to play may close games differently. Its
+rules differ too: since 2020, a team fouled in the bonus during the Elam
+Ending gets one free throw and keeps the ball, not two free throws, a change
+ESPN reported on March 4, 2020 as aimed at fewer game-ending free throws.
+The NBA and WNBA races here were played under each league's own foul
+rules. The catalogue's shot types for 2017 to 2023 are TBT's own record; only 2024 to
 2026 could be checked against play-by-play. Two 2024 play-by-play logs do
 not show a target that fits the final score, so those games keep the
 catalogue's finish and add nothing to the play-by-play counts, and five
