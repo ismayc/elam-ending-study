@@ -55,6 +55,7 @@ TABLES = [
     ("tbt_games.csv", "tbt_games_r.csv", ["game_id"]),
     ("tbt_final_point_summary.csv", "tbt_final_point_summary_r.csv", ["source", "scope"]),
     ("tbt_final_point_need.csv", "tbt_final_point_need_r.csv", ["need", "finish"]),
+    ("tbt_rule_difference.csv", "tbt_rule_difference_r.csv", ["later", "earlier"]),
 ]
 EVENT_COLS = ["actionNumber", "period", "secs_left", "teamId", "location", "actionType",
               "subType", "description", "score_h", "score_a", "dead_ball", "feed"]

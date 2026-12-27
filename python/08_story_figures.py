@@ -143,22 +143,25 @@ CLOCK_LABELS = {"4": "2:00+", "3": "<2:00", "2": "<1:30", "1": "<1:00",
 def fig_prior(s: pl.DataFrame, tbt: pl.DataFrame) -> go.Figure:
     """Free-throw share of final points, one row per source and league, with
     95% Wilson intervals, against Chester's 25% guess. TBT's real endings
-    (all years, and the play-by-play years alone) are the top rows."""
+    are the top rows: 2020 to 2026 (the current bonus-foul rule, the main
+    TBT figure), 2017 to 2019 (the earlier rule), and the play-by-play years
+    alone (December 27, 2026)."""
     # Short row labels so the plot keeps its width at 390px; the caption
     # says early is 1:00 or more left in Q4 and late is the final minute.
     rows = [("mid_game", "all", "mid-game"),
             ("replay", "q4_before_last_minute", "replay, early"),
             ("replay", "q4_last_minute", "replay, late")]
     f = go.Figure()
-    tbt_rows = [("tbt", "TBT, all games"), ("tbt_pbp", "TBT, 2024-26")]
-    cats = [label for _, label in tbt_rows]
+    tbt_rows = [("tbt", "2020-2026", "TBT, 2020-26"), ("tbt", "2017-2019", "TBT, 2017-19"),
+                ("tbt_pbp", "all", "TBT pbp, 2024-26")]
+    cats = [label for _, _, label in tbt_rows]
     for src, window, label in rows:
         for lg, name in LEAGUES.items():
             cats.append(f"{name} {label}")
-    t = [tbt.filter((pl.col("source") == src) & (pl.col("scope") == "all")).row(0, named=True)
-         for src, _ in tbt_rows]
+    t = [tbt.filter((pl.col("source") == src) & (pl.col("scope") == scope)).row(0, named=True)
+         for src, scope, _ in tbt_rows]
     f.add_trace(go.Scatter(
-        x=[r["ft_share"] * 100 for r in t], y=[label for _, label in tbt_rows], mode="markers",
+        x=[r["ft_share"] * 100 for r in t], y=[label for _, _, label in tbt_rows], mode="markers",
         name="TBT, real games", marker=dict(size=11, color=TBT_COLOR, symbol="diamond"),
         error_x=dict(type="data", symmetric=False,
                      array=[(r["ft_hi"] - r["ft_share"]) * 100 for r in t],
@@ -190,7 +193,7 @@ def fig_prior(s: pl.DataFrame, tbt: pl.DataFrame) -> go.Figure:
                            line=dict(color=GREY, dash="dash", width=1.5), hoverinfo="skip"))
     f.update_layout(**base_layout("How often the winning point is a free throw",
                                   "Final point on a free throw (%, 95% interval)", "",
-                                  height=500))
+                                  height=530))
     f.update_layout(margin=dict(l=130, r=30, t=60, b=60))
     f.update_yaxes(type="category", categoryorder="array", categoryarray=cats[::-1])
     f.update_xaxes(range=[0, 65])
@@ -199,9 +202,11 @@ def fig_prior(s: pl.DataFrame, tbt: pl.DataFrame) -> go.Figure:
 
 def fig_tbt_year(t: pl.DataFrame) -> go.Figure:
     """TBT's free-throw share of final points by year, 2017 to 2026, with 95%
-    Wilson intervals, the pooled share, and the 25% guess."""
-    rows = t.filter((pl.col("source") == "tbt") & (pl.col("scope") != "all")).sort("scope")
-    pooled = t.filter((pl.col("source") == "tbt") & (pl.col("scope") == "all")).row(0, named=True)
+    Wilson intervals, each rule period's share as a dashed line over its own
+    years (2017 to 2019 and 2020 to 2026, December 27, 2026), and the 25%
+    guess."""
+    tbt = t.filter(pl.col("source") == "tbt")
+    rows = tbt.filter(pl.col("scope").str.contains(r"^\d{4}$")).sort("scope")
     # Two-digit years ("'17") so all ten fit at 390px.
     x = [f"'{y[2:]}" for y in rows["scope"].to_list()]
     f = go.Figure()
@@ -214,12 +219,15 @@ def fig_tbt_year(t: pl.DataFrame) -> go.Figure:
         customdata=list(zip(rows["scope"].to_list(), rows["ft"].to_list(), rows["races"].to_list())),
         hovertemplate="%{customdata[0]}: %{y:.1f}% (%{customdata[1]} of %{customdata[2]} games)"
                       "<extra></extra>"))
-    p = pooled["ft_share"] * 100
-    f.add_trace(go.Scatter(x=[x[0], x[-1]], y=[p, p], mode="lines",
-                           name=f"All years, {p:.1f}%",
-                           line=dict(color=TBT_COLOR, dash="dash", width=1.5),
-                           hovertemplate=f"All years: {p:.1f}% ({pooled['ft']} of "
-                                         f"{pooled['races']} games)<extra></extra>"))
+    for scope, dash in (("2017-2019", "dot"), ("2020-2026", "dash")):
+        r = tbt.filter(pl.col("scope") == scope).row(0, named=True)
+        a, b = scope.split("-")
+        p = r["ft_share"] * 100
+        f.add_trace(go.Scatter(x=[f"'{a[2:]}", f"'{b[2:]}"], y=[p, p], mode="lines",
+                               name=f"{a}-{b[2:]}, {p:.1f}%",
+                               line=dict(color=TBT_COLOR, dash=dash, width=1.5),
+                               hovertemplate=f"{a} to {b}: {p:.1f}% ({r['ft']} of "
+                                             f"{r['races']} games)<extra></extra>"))
     f.add_trace(go.Scatter(x=[x[0], x[-1]], y=[PRIOR, PRIOR], mode="lines",
                            name="The 25% guess",
                            line=dict(color=GREY, dash="dash", width=1.5), hoverinfo="skip"))

@@ -442,11 +442,12 @@ def hundred(counts: list[int]) -> list[int]:
 
 
 def waffle_panels() -> list[dict]:
+    # TBT 2020 to 2026, the current bonus-foul rule (TBT, December 27, 2026).
     t = pl.read_csv(OUT / "tbt_final_point_summary.csv", schema_overrides={"scope": pl.Utf8}
-                    ).filter((pl.col("source") == "tbt") & (pl.col("scope") == "all")).row(0, named=True)
-    years = pl.read_csv(OUT / "tbt_catalogue.csv")["year"]
+                    ).filter((pl.col("source") == "tbt") & (pl.col("scope") == "2020-2026")
+                             ).row(0, named=True)
     out = [{"head": "TBT, real Elam endings",
-            "sub": f"{years.min()} to {years.max()}, {n(t['races'])} games",
+            "sub": f"2020 to 2026, {n(t['races'])} games",
             "races": t["races"], "share": t["ft_share"],
             "squares": dict(zip(FIN_ORDER, hundred([t["ft"], t["two"], t["three"]])))}]
     s = pl.read_csv(OUT / "final_point_summary.csv").filter(

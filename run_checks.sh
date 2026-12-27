@@ -10,6 +10,10 @@ echo "=== unit tests: Python (pytest) ==="
 $PY -m pytest tests/python -q
 
 echo
+echo "=== unit tests: R (testthat) ==="
+Rscript -e 'r <- as.data.frame(testthat::test_dir("tests/R", reporter = "silent", stop_on_failure = TRUE)); cat(sum(r$nb), "R expectations passed\n")'
+
+echo
 echo "=== import: finals vs LeagueGameLog, endgame vs liveData ==="
 $PY -I python/01_import.py --check | tail -1
 

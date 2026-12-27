@@ -11,9 +11,19 @@ Two TBT sources (docs/design.md, December 9, 2026):
 The interval is the 95% Wilson interval used in 14_final_point.py, so R can
 match it to 1e-9.
 
-Writes output/tbt_final_point_summary.csv (source, scope = "all" or a year,
-races, ft, two, three, ft_share, ft_lo, ft_hi) and
-output/tbt_final_point_need.csv (need by finish, play-by-play games).
+Rule periods (December 27, 2026): TBT wrote to Chester that from 2020 a
+foul on the floor in the bonus during the Elam Ending gives one free throw
+and the ball, and that the data should only go back to 2020 (DATA_SOURCES.md).
+So the catalogue rows also get two period scopes, "2017-2019" (the earlier
+rule) and "2020-2026" (the current rule, the main TBT figure), and
+output/tbt_rule_difference.csv gives the current minus the earlier share
+with a Newcombe hybrid score interval (closed form, built from the two
+Wilson intervals; Newcombe 1998, method 10).
+
+Writes output/tbt_final_point_summary.csv (source, scope = "all", a year,
+or a rule period; races, ft, two, three, ft_share, ft_lo, ft_hi),
+output/tbt_rule_difference.csv, and output/tbt_final_point_need.csv (need
+by finish, play-by-play games).
 --check rebuilds in memory and compares.
 """
 from __future__ import annotations
@@ -32,7 +42,12 @@ CATALOGUE = ROOT / "output" / "tbt_catalogue.csv"
 GAMES = ROOT / "output" / "tbt_games.csv"
 OUT_SUMMARY = ROOT / "output" / "tbt_final_point_summary.csv"
 OUT_NEED = ROOT / "output" / "tbt_final_point_need.csv"
+OUT_DIFF = ROOT / "output" / "tbt_rule_difference.csv"
 Z = 1.96
+# TBT's rule periods: scope label -> first and last catalogue year. The
+# bonus-foul change took effect in 2020 (TBT, December 27, 2026).
+PERIODS = {"2017-2019": (2017, 2019), "2020-2026": (2020, 2026)}
+CURRENT, EARLIER = "2020-2026", "2017-2019"
 
 
 def wilson(k: pl.Expr, n: pl.Expr) -> tuple[pl.Expr, pl.Expr]:
@@ -42,11 +57,13 @@ def wilson(k: pl.Expr, n: pl.Expr) -> tuple[pl.Expr, pl.Expr]:
     return centre - half, centre + half
 
 
-def counts(frame: pl.DataFrame, source: str) -> pl.DataFrame:
+def counts(frame: pl.DataFrame, source: str, periods: dict | None = None) -> pl.DataFrame:
     lo, hi = wilson(pl.col("ft").cast(pl.Float64), pl.col("races").cast(pl.Float64))
     by_year = frame.with_columns(scope=pl.col("year").cast(pl.Utf8))
     pooled = frame.with_columns(scope=pl.lit("all"))
-    return (pl.concat([pooled, by_year])
+    by_period = [frame.filter(pl.col("year").is_between(a, b)).with_columns(scope=pl.lit(k))
+                 for k, (a, b) in (periods or {}).items()]
+    return (pl.concat([pooled, by_year, *by_period])
             .group_by("scope").agg(
                 races=pl.len(),
                 ft=(pl.col("finish") == "ft").sum().cast(pl.Int64),
@@ -57,6 +74,22 @@ def counts(frame: pl.DataFrame, source: str) -> pl.DataFrame:
             .select("source", "scope", "races", "ft", "two", "three", "ft_share", "ft_lo", "ft_hi"))
 
 
+def rule_difference(summary: pl.DataFrame, later: str = CURRENT,
+                    earlier: str = EARLIER) -> pl.DataFrame:
+    """Free-throw share of the later period minus the earlier one, with the
+    Newcombe hybrid score interval from the two Wilson intervals."""
+    tbt = summary.filter(pl.col("source") == "tbt")
+    a = tbt.filter(pl.col("scope") == later).row(0, named=True)
+    b = tbt.filter(pl.col("scope") == earlier).row(0, named=True)
+    d = a["ft_share"] - b["ft_share"]
+    lo = d - ((a["ft_share"] - a["ft_lo"]) ** 2 + (b["ft_hi"] - b["ft_share"]) ** 2) ** 0.5
+    hi = d + ((a["ft_hi"] - a["ft_share"]) ** 2 + (b["ft_share"] - b["ft_lo"]) ** 2) ** 0.5
+    return pl.DataFrame([{"later": later, "earlier": earlier,
+                          "later_ft": a["ft"], "later_races": a["races"],
+                          "earlier_ft": b["ft"], "earlier_races": b["races"],
+                          "diff": d, "diff_lo": lo, "diff_hi": hi}])
+
+
 def build(cat: pl.DataFrame, games: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
     ok = games.filter(pl.col("status") == "ok")
     pbp = ok.select(pl.col("cat_row").alias("row"), pl.col("finish").alias("pbp_finish"))
@@ -65,7 +98,7 @@ def build(cat: pl.DataFrame, games: pl.DataFrame) -> tuple[pl.DataFrame, pl.Data
                             catalogue_finish=pl.col("finish")))
     differ = merged.filter(pl.col("pbp_finish").is_not_null() &
                            (pl.col("pbp_finish") != pl.col("catalogue_finish")))
-    summary = pl.concat([counts(merged, "tbt"), counts(ok, "tbt_pbp")]).sort("source", "scope")
+    summary = pl.concat([counts(merged, "tbt", PERIODS), counts(ok, "tbt_pbp")]).sort("source", "scope")
     need = (ok.group_by("need", "finish").agg(races=pl.len().cast(pl.Int64))
             .sort("need", "finish"))
     return summary, need, differ
@@ -80,11 +113,14 @@ def main() -> int:
     summary, need, differ = build(cat, games)
     with pl.Config(tbl_rows=30, tbl_width_chars=160):
         print(summary)
+    diff = rule_difference(summary)
+    print(diff)
     print(f"play-by-play finishes that differ from the catalogue: {differ.height}")
     for r in differ.iter_rows(named=True):
         print(f"  row {r['row']} {r['date']}: catalogue {r['catalogue_finish']} "
               f"({r['shot_raw']}), play-by-play {r['pbp_finish']}")
-    outs = [(OUT_SUMMARY, summary, None), (OUT_NEED, need, {"need": pl.Utf8})]
+    outs = [(OUT_SUMMARY, summary, None), (OUT_DIFF, diff, None),
+            (OUT_NEED, need, {"need": pl.Utf8})]
     if args.check:
         probs = [why for path, fresh, so in outs if (why := checks.matches(path, fresh, so))]
         print("16_tbt_final_point check:", "FAILED" if probs else "PASSED",

@@ -15,9 +15,9 @@ cannot pin down: a literal replay of the real play-by-play changes 3.0% of
 NBA regular-season games, and treating the Elam ending as independent of
 the real one changes 14.5%. In the replay, the changes fall on games that
 were close at the trigger. And the winning point would seldom be a free
-throw: 18.4% of the 505 real Elam endings The Basketball Tournament has
-played since 2017 ended on one, close to the 18.0% of NBA and WNBA races to
-a target inside games.
+throw: 16.7% of the 360 real Elam endings The Basketball Tournament has
+played since 2020, under its current foul rule, ended on one, close to the
+18.0% of NBA and WNBA races to a target inside games.
 
 <div class="tiles">
 <div class="tile"><div class="label">Winners changed, literal replay</div>
@@ -201,25 +201,36 @@ needs just one point.
 Real Elam endings answer it. The Basketball Tournament (TBT), which has
 played the Elam Ending since 2017, keeps a catalogue of every one: the
 date, the final score, the player who hit the final shot, and the type of
-shot. TBT shared it for this study. Across 505 TBT games from 2017 to 2026,
-the winning point was a free throw in 93, or 18.4% (95% interval 15.3% to
-22.0%). Two-point baskets ended 251 games and threes 161. TBT's target
-was the leading score plus 8 by 2020, as reported by ESPN on March 4,
-2020. Secondary sources say it was plus 7 in 2017 and 2018; that is
-unverified here, and those two years hold 82 of the 505 games.
+shot. TBT shared it for this study. TBT also told this study, on December
+27, 2026, that from 2020 a foul on the floor in the bonus during the Elam
+Ending gives one free throw and the ball, a change that should leave fewer
+games ending at the line, so the data should only go back to 2020. Across
+the 360 TBT games from 2020 to 2026, the winning point was a free throw in
+60, or 16.7% (95% interval 13.2% to 20.9%). Two-point baskets ended 184
+games and threes 116.
+
+Under the earlier rule, 2017 to 2019, the share was 22.8% (33 of 145; 16.7%
+to 30.2%). The later share is 6.1 points lower, the direction TBT expected,
+but the 95% interval for the difference runs from 14.3 points lower to 1.3
+points higher, so this data cannot tell the two periods apart. The earlier
+years may also differ in the target: TBT's target was the leading score
+plus 8 by 2020, as reported by ESPN on March 4, 2020, and secondary sources
+say it was plus 7 in 2017 and 2018. That is unverified here, and those two
+years hold 82 of the 145 earlier games.
 
 TBT's play-by-play for 2024 to 2026 checks the catalogue. In all 142 games
 where the play-by-play shows a clear target, it names the same kind of
 final shot as the catalogue. Those games give 15.5% (22 of 142; 10.5% to
 22.3%).
 
-{{svg:dg4_every_finish|Every race to the target as 100 squares, colored by the kind of point that ended it. The dashed outline holds the first 25 squares, the guess going in. TBT's real Elam endings end on a free throw 18 times in 100, and so do the NBA and WNBA races to leader + 8 inside games, played with no clock to stop. In the literal replay, games whose target is reached before the final minute do about the same; games reached in the final minute, when trailing teams foul to stop the clock, end on one nearly half the time.}}
+{{svg:dg4_every_finish|Every race to the target as 100 squares, colored by the kind of point that ended it. The dashed outline holds the first 25 squares, the guess going in. TBT's real Elam endings from 2020 to 2026 end on a free throw 17 times in 100, close to the 18 in 100 of NBA and WNBA races to leader + 8 inside games, played with no clock to stop. In the literal replay, games whose target is reached before the final minute do about the same; games reached in the final minute, when trailing teams foul to stop the clock, end on one nearly half the time.}}
 
-The share holds from year to year. It runs from 11.1% in 2021 to 27.0% in
-2019, and every year's interval holds the all-years figure, so the
-differences between years are about what chance alone would give.
+The share holds from year to year within each rule. It runs from 11.1% in
+2021 to 27.0% in 2019, and every year's interval holds its own period's
+share, so the differences between years are about what chance alone would
+give.
 
-{{fig:fig7_tbt_by_year_py|Free-throw share of the final point in TBT's Elam endings by year, with 95% intervals, against the all-years share and the 25% guess (dashed lines). 2017 is TBT's Jamboree, 11 games, and 2020 has 22 games, so their intervals are the widest.}}
+{{fig:fig7_tbt_by_year_py|Free-throw share of the final point in TBT's Elam endings by year, with 95% intervals, against each rule period's share (dotted for 2017 to 2019, dashed for 2020 to 2026, when TBT's current bonus-foul rule began) and the 25% guess (grey dashed line). 2017 is TBT's Jamboree, 11 games, and 2020 has 22 games, so their intervals are the widest.}}
 
 The NBA and WNBA proxies land in the same place. The 9,092 mid-game races
 that checked the race model are races to leader + 8 that nobody plays to
@@ -248,25 +259,27 @@ three. The mid-game races show the same order on far more races: 21.7%,
 
 {{svg:dg5_need_flow|The NBA and WNBA mid-game races traced from the points the winner still needed before its final trip to how it finished. Bands are counts of races. Teams needing one point end on a free throw most often, but even there field goals end most races.}}
 
-So the guess is too high. TBT's real endings sit below 25%, interval
-included, and so do both leagues' mid-game races and the NBA replay before
-the final minute. The WNBA replay is the one estimate that reaches the
-guess: with a minute or more left its share is 30.5%, though the interval,
-24.8% to 36.8%, rests on 220 games. A worry going in was that a real
-ending, with the team-foul bonus on more often than in a mid-game race,
-might end at the line more often. TBT's games show it does not, at least
-not by enough to see, though TBT's own bonus-foul rule (below) is meant
-to make free-throw finishes rarer.
+So the guess is too high. TBT's real endings since 2020 sit below 25%,
+interval included, and so do both leagues' mid-game races and the NBA
+replay before the final minute. Two estimates reach the guess. The WNBA
+replay with a minute or more left gives 30.5%, though the interval, 24.8%
+to 36.8%, rests on 220 games. TBT's 2017 to 2019 interval, on 145 games,
+reaches 30.2%. A worry going in was that a real ending, with the team-foul
+bonus on more often than in a mid-game race, might end at the line more
+often. TBT's games since 2020 cannot test that worry on their own, since
+TBT's bonus-foul rule is meant to make free-throw finishes rarer. Under the
+earlier rule the share was higher, but not by enough to tell apart from
+chance.
 
-{{fig:fig5_prior_check_py|Free-throw share of the final point by source, with 95% intervals, against the 25% guess (dashed). The top rows are TBT's real Elam endings: every game from 2017 to 2026 in TBT's catalogue, and the 2024 to 2026 games checked against play-by-play. Replay early means the target was reached with 1:00 or more left in the fourth quarter; late means the final minute. TBT, both mid-game estimates, and the NBA early replay sit below the guess; the WNBA early replay straddles it; the late replay, driven by clock-stopping fouls, sits far above it.}}
+{{fig:fig5_prior_check_py|Free-throw share of the final point by source, with 95% intervals, against the 25% guess (dashed). The top rows are TBT's real Elam endings: the catalogue's 2020 to 2026 games (TBT's current bonus-foul rule), its 2017 to 2019 games (the earlier rule), and the 2024 to 2026 games checked against play-by-play (pbp). Replay early means the target was reached with 1:00 or more left in the fourth quarter; late means the final minute. TBT since 2020, both mid-game estimates, and the NBA early replay sit below the guess; TBT 2017 to 2019 and the WNBA early replay straddle it; the late replay, driven by clock-stopping fouls, sits far above it.}}
 
 TBT is not the NBA or WNBA: it is a summer tournament with its own
 rosters, and teams with a season to play may close games differently. Its
 rules differ too: from 2020, a team fouled in the bonus during the Elam
 Ending gets one free throw and keeps the ball, not two free throws, a change
 ESPN reported on March 4, 2020 as aimed at fewer game-ending free throws.
-No later TBT rules page was found, so this study does not confirm that the
-rule still applies.
+TBT confirmed the rule to this study on December 27, 2026, which is why the
+main TBT figure here starts in 2020.
 The NBA and WNBA races here were played under each league's own foul
 rules. The catalogue's shot types for 2017 to 2023 are TBT's own record; only 2024 to
 2026 could be checked against play-by-play. Two 2024 play-by-play logs do

@@ -292,3 +292,42 @@ A checker reviewed the round-one fixes and found two problems.
    not that the rule still holds. The story now says "from 2020" and that no
    later TBT rules page was found, so the study does not confirm it still
    applies.
+
+## TBT 2020 rule (December 27, 2026)
+
+Decision implemented: Chester, December 27, 2026 ("Restate and push", record
+in `../reviews/end-review-answers-2026-12-25.md`, "Fix batch follow-ups"):
+restate the TBT result as 2020 to 2026, show 2017 to 2019 apart, and cite
+TBT's confirmation of the rule. TBT wrote to Chester on December 27, 2026
+that from 2020 a foul on the floor in the bonus during the Elam Ending gives
+one free throw and the ball, that this should have meant fewer free-throw
+finishes, and that the data should go back only to 2020 (`DATA_SOURCES.md`).
+
+1. **New rows and table.** `python/16_tbt_final_point.py` and
+   `R/16_tbt_final_point.R` add two scopes to the catalogue rows of
+   `output/tbt_final_point_summary.csv`: `2020-2026` (the current rule, now
+   the main TBT figure) and `2017-2019` (the earlier rule), each with its
+   95% Wilson interval. The pooled `all` row stays as context in the table
+   only. New `output/tbt_rule_difference.csv`: the 2020 to 2026 share minus
+   the 2017 to 2019 share with the Newcombe hybrid score interval (method
+   10, built in closed form from the two Wilson intervals, so R matches to
+   1e-9). Both reconciled in `03_reconcile.py`.
+2. **Numbers.** Old main figure: 93 of 505, 18.4% (15.3% to 22.0%). New
+   main figure: 60 of 360, 16.7% (13.2% to 20.9%). Earlier rule: 33 of
+   145, 22.8% (16.7% to 30.2%). Difference -6.1 points (-14.3 to +1.3): in
+   the direction TBT expected, but not detectable in this data.
+3. **Story.** The lead, the TBT section, the waffle caption (now 17 of 100
+   for TBT), the by-year figure (one dashed line per rule period), the
+   prior-check figure (rows TBT 2020 to 2026, TBT 2017 to 2019, TBT pbp
+   2024 to 2026), and the "guess is too high" paragraph use the 2020 to 2026
+   figure. The sentence saying no later TBT rules page confirmed the rule is
+   replaced by TBT's confirmation. The leader + 7 note for 2017 and 2018
+   stays unverified and now counts 82 of the 145 earlier games.
+4. **Tests.** `tests/python/test_tbt_final_point.py` and
+   `tests/R/test_tbt_final_point.R` (first R tests here, now run by
+   `run_checks.sh`) check the period split, inclusive bounds, the period
+   rows in the built summary, and the Newcombe interval against the
+   published example (56/70 vs 48/80: 0.0524 to 0.3339). Eleven deliberate
+   breaks in a scratch copy (six Python, five R) were all caught.
+5. **Outside this repo.** The hub card and any hub or tools text that gives
+   the 18.4% or 505-game TBT figure are left to the main session.
